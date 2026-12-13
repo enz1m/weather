@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="340" viewBox="0 0 760 340">
+<title>Windward · storm · day</title>
+<defs>
+ <clipPath id="edge"><rect width="760" height="340" rx="36"/></clipPath>
+ <linearGradient id="type">
+  <stop stop-color="#292239" stop-opacity=".92"/>
+  <stop offset=".23" stop-color="#292239" stop-opacity=".84"/>
+  <stop offset=".32" stop-color="#292239" stop-opacity=".79"/>
+  <stop offset=".38" stop-color="#292239" stop-opacity=".74"/>
+  <stop offset=".42" stop-color="#292239" stop-opacity=".68"/>
+  <stop offset=".46" stop-color="#292239" stop-opacity=".58"/>
+  <stop offset=".55" stop-color="#292239" stop-opacity=".26"/>
+  <stop offset=".60" stop-color="#292239" stop-opacity=".12"/>
+  <stop offset=".64" stop-color="#292239" stop-opacity=".045"/>
+  <stop offset=".69" stop-color="#292239" stop-opacity=".008"/>
+  <stop offset=".73" stop-color="#292239" stop-opacity="0"/>
+ </linearGradient>
+</defs>
+<g clip-path="url(#edge)">
+  <path fill="#786589" d="M0 0H760V340H0Z"/>
+  <path fill="#96769b" d="M0 170Q330 87 487 133Q646 156 799 109V244H0Z"/>
+  <path fill="#c3938d" d="M0 173L442 196L656 149L787 154V280H0Z"/>
+  <path fill="#675578" d="M222 209L308 126L441 183L468 166L537 191L642 154L735 173L760 147V261H200Z"/>
+  <path fill="#ffdd82" d="M591 57L517 152L550 145L494 235L591 120L557 126L634 57Z M558 132L602 148L622 186L613 142L562 121Z"/>
+  <g>
+  <animateTransform attributeName="transform" type="translate" values="0 0;-20 0;0 0" dur="30s" repeatCount="indefinite"/>
+  <path fill="#443958" d="M-36 0H850V85Q777 121 695 94Q633 125 567 93Q486 128 417 94Q374 136 285 107L-36 155Z"/>
+</g>
+  <path fill="#4b425c" d="M0 184L327 151L432 174L481 215L590 201L739 172L760 157V218H0Z"/>
+  <path fill="#575077" d="M0 218H760V340H0Z"/>
+  <path fill="#80749b" opacity="0.63" d="M451 239L505 231L489 242Z M572 265L646 254L599 267Z M424 295L492 287L474 296Z M521 286L554 279L548 286Z"/>
+  <path fill="#282742" d="M760 168L685 194L645 225L568 246L711 247L651 261L760 298Z M0 144L240 176L347 220L421 231L350 268L522 340H0Z M489 340L706 269L760 253V340Z"/>
+  <g transform="rotate(-17 700 209)">
+  <g transform="translate(700 209) scale(1.14)">
+  <path fill="#282742" d="M0 -118L21 -64L14 -66L29 -38L21 -40L36 -8L6 -10V2H-6V-10L-36 -8L-21 -40L-29 -38L-14 -66L-21 -64Z"/>
+</g>
+  <g transform="translate(656 226) scale(0.72)">
+  <path fill="#282742" d="M0 -118L21 -64L14 -66L29 -38L21 -40L36 -8L6 -10V2H-6V-10L-36 -8L-21 -40L-29 -38L-14 -66L-21 -64Z"/>
+</g>
+  <g transform="translate(735 219) scale(0.87)">
+  <path fill="#282742" d="M0 -118L21 -64L14 -66L29 -38L21 -40L36 -8L6 -10V2H-6V-10L-36 -8L-21 -40L-29 -38L-14 -66L-21 -64Z"/>
+</g>
+</g>
+  <g opacity="0.32">
+  <animateTransform attributeName="transform" type="translate" values="0 0;-98 140" dur="1.75s" repeatCount="indefinite"/>
+  <g transform="translate(98 -140) scale(1)">
+  <path fill="none" stroke="#c1beec" stroke-width="2.5" opacity="1" stroke-linecap="round" stroke-linejoin="round" d="M385 82l-17 24M454 27l-23 32M504 72l-17 24M586 119l-12 17M674 66l-25 35M759 33l-20 28M823 85l-19 27M908 41l-23 32"/>
+</g>
+  <g transform="translate(0 0) scale(1)">
+  <path fill="none" stroke="#c1beec" stroke-width="2.5" opacity="1" stroke-linecap="round" stroke-linejoin="round" d="M385 82l-17 24M454 27l-23 32M504 72l-17 24M586 119l-12 17M674 66l-25 35M759 33l-20 28M823 85l-19 27M908 41l-23 32"/>
+</g>
+  <g transform="translate(-98 140) scale(1)">
+  <path fill="none" stroke="#c1beec" stroke-width="2.5" opacity="1" stroke-linecap="round" stroke-linejoin="round" d="M385 82l-17 24M454 27l-23 32M504 72l-17 24M586 119l-12 17M674 66l-25 35M759 33l-20 28M823 85l-19 27M908 41l-23 32"/>
+</g>
+  <g transform="translate(-196 280) scale(1)">
+  <path fill="none" stroke="#c1beec" stroke-width="2.5" opacity="1" stroke-linecap="round" stroke-linejoin="round" d="M385 82l-17 24M454 27l-23 32M504 72l-17 24M586 119l-12 17M674 66l-25 35M759 33l-20 28M823 85l-19 27M908 41l-23 32"/>
+</g>
+</g>
+  <rect width="760" height="340" fill="url(#type)"/>
+</g>
+</svg>

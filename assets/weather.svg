@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
+ <title>Weather · Lakeside</title>
+ <defs>
+  <filter id="shade" x="-22%" y="-22%" width="144%" height="148%" color-interpolation-filters="sRGB">
+   <feGaussianBlur in="SourceAlpha" stdDeviation="2"/>
+   <feOffset dy="2"/>
+   <feComponentTransfer><feFuncA type="linear" slope=".28"/></feComponentTransfer>
+   <feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge>
+  </filter>
+ </defs>
+ <g filter="url(#shade)">
+  <circle cx="59" cy="53" r="35" fill="#FFB130"/><circle cx="59" cy="50" r="32" fill="#FFD357"/>
+  <path fill="#53A9E3" d="M36 107a20 20 0 0 1-1-40 28 28 0 0 1 54-6 23 23 0 1 1 1 46Z"/>
+  <path fill="#EAF7FF" d="M36 100a19 19 0 0 1-1-38 28 28 0 0 1 54-6 22 22 0 1 1 1 44Z"/>
+  <path fill="#B1DDFB" d="M36 100a19 19 0 0 1-17-10h68a22 22 0 0 0 23-19 22 22 0 0 1-20 29Z"/>
+ </g>
+ <path d="M44 63Q48 47 63 47" stroke="#fff" stroke-width="6" stroke-linecap="round" fill="none"/>
+</svg>

@@ -1,0 +1,104 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="340" viewBox="0 0 760 340">
+<title>The skerries · hail · night</title>
+<defs>
+ <clipPath id="edge"><rect width="760" height="340" rx="36"/></clipPath>
+ <linearGradient id="type">
+  <stop stop-color="#102432" stop-opacity=".92"/>
+  <stop offset=".23" stop-color="#102432" stop-opacity=".84"/>
+  <stop offset=".32" stop-color="#102432" stop-opacity=".79"/>
+  <stop offset=".38" stop-color="#102432" stop-opacity=".74"/>
+  <stop offset=".42" stop-color="#102432" stop-opacity=".68"/>
+  <stop offset=".46" stop-color="#102432" stop-opacity=".58"/>
+  <stop offset=".55" stop-color="#102432" stop-opacity=".26"/>
+  <stop offset=".60" stop-color="#102432" stop-opacity=".12"/>
+  <stop offset=".64" stop-color="#102432" stop-opacity=".045"/>
+  <stop offset=".69" stop-color="#102432" stop-opacity=".008"/>
+  <stop offset=".73" stop-color="#102432" stop-opacity="0"/>
+ </linearGradient>
+</defs>
+<g clip-path="url(#edge)">
+  <path fill="#274752" d="M0 0H760V340H0Z"/>
+  <path fill="#3e626a" d="M0 65H760V182L564 160L265 196H0Z"/>
+  <path fill="#62717b" d="M0 141L507 146L760 119V238H0Z"/>
+  <path fill="#fff0b0" d="M664 60L626 126L647 122L610 188L678 106L650 110L708 60Z"/>
+  <g>
+  <animateTransform attributeName="transform" type="translate" values="0 0;11 2;0 0" dur="28s" repeatCount="indefinite"/>
+  <path fill="#193543" d="M-30 0H832V72L733 52Q633 100 570 78Q530 119 466 97Q439 136 357 125L-30 183Z"/>
+</g>
+  <path fill="#173142" d="M0 166L360 139L435 157L492 192L538 187L598 196L654 159L732 177L760 151V247H0Z"/>
+  <path fill="#294d57" d="M0 209H760V340H0Z"/>
+  <path fill="#102632" d="M241 273L460 253L505 265L560 291H334Z M625 245L653 208L730 197L777 224V243Z M0 227L296 238L492 310L649 280L781 312V350H0Z"/>
+  <path fill="#92bcbd" d="M394 259L460 253L505 265L449 261Z M653 208L730 197L759 214L722 213Z M492 310L651 280L725 298L647 291Z"/>
+  <path fill="#14606a" d="M717 341L651 287L613 341H660Z M335 339L346 290L380 285L410 340Z"/>
+  <g opacity="0.91">
+  <animateTransform attributeName="transform" type="translate" values="0 0;-71 171" dur="2.5s" repeatCount="indefinite"/>
+  <g transform="translate(71 -171) scale(1)">
+  <g>
+  <circle cx="301" cy="43" r="3" fill="#e1f7f6"/>
+  <circle cx="389" cy="129" r="5" fill="#e1f7f6"/>
+  <circle cx="415" cy="62" r="4" fill="#e1f7f6"/>
+  <circle cx="477" cy="8" r="6" fill="#e1f7f6"/>
+  <circle cx="501" cy="88" r="4" fill="#e1f7f6"/>
+  <circle cx="563" cy="30" r="4" fill="#e1f7f6"/>
+  <circle cx="615" cy="107" r="5" fill="#e1f7f6"/>
+  <circle cx="669" cy="61" r="5" fill="#e1f7f6"/>
+  <circle cx="721" cy="151" r="5" fill="#e1f7f6"/>
+  <circle cx="772" cy="76" r="5" fill="#e1f7f6"/>
+  <circle cx="828" cy="9" r="4" fill="#e1f7f6"/>
+  <circle cx="905" cy="105" r="5" fill="#e1f7f6"/>
+</g>
+</g>
+  <g transform="translate(0 0) scale(1)">
+  <g>
+  <circle cx="301" cy="43" r="3" fill="#e1f7f6"/>
+  <circle cx="389" cy="129" r="5" fill="#e1f7f6"/>
+  <circle cx="415" cy="62" r="4" fill="#e1f7f6"/>
+  <circle cx="477" cy="8" r="6" fill="#e1f7f6"/>
+  <circle cx="501" cy="88" r="4" fill="#e1f7f6"/>
+  <circle cx="563" cy="30" r="4" fill="#e1f7f6"/>
+  <circle cx="615" cy="107" r="5" fill="#e1f7f6"/>
+  <circle cx="669" cy="61" r="5" fill="#e1f7f6"/>
+  <circle cx="721" cy="151" r="5" fill="#e1f7f6"/>
+  <circle cx="772" cy="76" r="5" fill="#e1f7f6"/>
+  <circle cx="828" cy="9" r="4" fill="#e1f7f6"/>
+  <circle cx="905" cy="105" r="5" fill="#e1f7f6"/>
+</g>
+</g>
+  <g transform="translate(-71 171) scale(1)">
+  <g>
+  <circle cx="301" cy="43" r="3" fill="#e1f7f6"/>
+  <circle cx="389" cy="129" r="5" fill="#e1f7f6"/>
+  <circle cx="415" cy="62" r="4" fill="#e1f7f6"/>
+  <circle cx="477" cy="8" r="6" fill="#e1f7f6"/>
+  <circle cx="501" cy="88" r="4" fill="#e1f7f6"/>
+  <circle cx="563" cy="30" r="4" fill="#e1f7f6"/>
+  <circle cx="615" cy="107" r="5" fill="#e1f7f6"/>
+  <circle cx="669" cy="61" r="5" fill="#e1f7f6"/>
+  <circle cx="721" cy="151" r="5" fill="#e1f7f6"/>
+  <circle cx="772" cy="76" r="5" fill="#e1f7f6"/>
+  <circle cx="828" cy="9" r="4" fill="#e1f7f6"/>
+  <circle cx="905" cy="105" r="5" fill="#e1f7f6"/>
+</g>
+</g>
+</g>
+  <g opacity="0.44">
+  <animateTransform attributeName="transform" type="translate" values="0 0;-47 101" dur="1.4s" repeatCount="indefinite"/>
+  <g transform="translate(47 -101) scale(1)">
+  <path fill="none" stroke="#dee8e3" stroke-width="3" opacity="1" stroke-linecap="round" stroke-linejoin="round" d="M370 6l-7 16M430 60l-8 17M514 38l-7 15M587 90l-6 13M636 51l-7 15M713 13l-6 13M773 63l-7 16M820 78l-6 13M865 27l-6 13"/>
+</g>
+  <g transform="translate(0 0) scale(1)">
+  <path fill="none" stroke="#dee8e3" stroke-width="3" opacity="1" stroke-linecap="round" stroke-linejoin="round" d="M370 6l-7 16M430 60l-8 17M514 38l-7 15M587 90l-6 13M636 51l-7 15M713 13l-6 13M773 63l-7 16M820 78l-6 13M865 27l-6 13"/>
+</g>
+  <g transform="translate(-47 101) scale(1)">
+  <path fill="none" stroke="#dee8e3" stroke-width="3" opacity="1" stroke-linecap="round" stroke-linejoin="round" d="M370 6l-7 16M430 60l-8 17M514 38l-7 15M587 90l-6 13M636 51l-7 15M713 13l-6 13M773 63l-7 16M820 78l-6 13M865 27l-6 13"/>
+</g>
+  <g transform="translate(-94 202) scale(1)">
+  <path fill="none" stroke="#dee8e3" stroke-width="3" opacity="1" stroke-linecap="round" stroke-linejoin="round" d="M370 6l-7 16M430 60l-8 17M514 38l-7 15M587 90l-6 13M636 51l-7 15M713 13l-6 13M773 63l-7 16M820 78l-6 13M865 27l-6 13"/>
+</g>
+  <g transform="translate(-141 303) scale(1)">
+  <path fill="none" stroke="#dee8e3" stroke-width="3" opacity="1" stroke-linecap="round" stroke-linejoin="round" d="M370 6l-7 16M430 60l-8 17M514 38l-7 15M587 90l-6 13M636 51l-7 15M713 13l-6 13M773 63l-7 16M820 78l-6 13M865 27l-6 13"/>
+</g>
+</g>
+  <rect width="760" height="340" fill="url(#type)"/>
+</g>
+</svg>

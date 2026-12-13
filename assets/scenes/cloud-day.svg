@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="340" viewBox="0 0 760 340">
+<title>The ferry · cloud · day</title>
+<defs>
+ <clipPath id="edge"><rect width="760" height="340" rx="36"/></clipPath>
+ <linearGradient id="type">
+  <stop stop-color="#183449" stop-opacity=".92"/>
+  <stop offset=".23" stop-color="#183449" stop-opacity=".84"/>
+  <stop offset=".32" stop-color="#183449" stop-opacity=".79"/>
+  <stop offset=".38" stop-color="#183449" stop-opacity=".74"/>
+  <stop offset=".42" stop-color="#183449" stop-opacity=".68"/>
+  <stop offset=".46" stop-color="#183449" stop-opacity=".58"/>
+  <stop offset=".55" stop-color="#183449" stop-opacity=".26"/>
+  <stop offset=".60" stop-color="#183449" stop-opacity=".12"/>
+  <stop offset=".64" stop-color="#183449" stop-opacity=".045"/>
+  <stop offset=".69" stop-color="#183449" stop-opacity=".008"/>
+  <stop offset=".73" stop-color="#183449" stop-opacity="0"/>
+ </linearGradient>
+</defs>
+<g clip-path="url(#edge)">
+  <path fill="#d1ded9" d="M0 0H760V340H0Z"/>
+  <path fill="#adc9cf" d="M0 93Q158 126 319 102Q390 82 470 112Q622 41 760 81V194H0Z"/>
+  <g>
+  <animateTransform attributeName="transform" type="translate" values="0 0;-28 3;0 0" dur="23s" repeatCount="indefinite"/>
+  <path fill="#829eaf" d="M-15 0H803V82Q737 121 663 107Q585 135 503 95C431 113 428 74 362 79Q240 70 -15 97Z"/>
+</g>
+  <path fill="#dce1db" d="M273 157Q343 131 390 142L475 155L588 148L720 166H273Z"/>
+  <path fill="#77989c" d="M0 166Q209 143 323 193Q367 163 459 179L561 206Q647 166 760 173V242H0Z"/>
+  <path fill="#3c6a6b" d="M0 165L306 161Q417 182 462 213L526 220Q686 192 760 202V238H0Z"/>
+  <g transform="translate(669 222) scale(0.34)">
+  <path fill="#71494c" d="M32 -46V-73H42V-46Z"/>
+  <path fill="#db6247" d="M-43 0V-34L-15 -62L12 -34V0Z"/>
+  <path fill="#ab4236" d="M12 -34H57V0H12Z"/>
+  <path fill="#393648" d="M-53 -31L-18 -68H33L68 -31H5L-18 -55L-42 -31Z"/>
+  <path fill="#ffefb9" d="M-31 -30H-13V-12H-31Z M21 -27H30V-14H21Z M38 -27H47V-14H38Z"/>
+  <path fill="#633944" d="M-4 0V-21H6V0Z"/>
+</g>
+  <g transform="translate(704 222) scale(0.3)">
+  <path fill="#71494c" d="M32 -46V-73H42V-46Z"/>
+  <path fill="#db6247" d="M-43 0V-34L-15 -62L12 -34V0Z"/>
+  <path fill="#ab4236" d="M12 -34H57V0H12Z"/>
+  <path fill="#393648" d="M-53 -31L-18 -68H33L68 -31H5L-18 -55L-42 -31Z"/>
+  <path fill="#ffefb9" d="M-31 -30H-13V-12H-31Z M21 -27H30V-14H21Z M38 -27H47V-14H38Z"/>
+  <path fill="#633944" d="M-4 0V-21H6V0Z"/>
+</g>
+  <g transform="translate(740 223) scale(0.37)">
+  <path fill="#71494c" d="M32 -46V-73H42V-46Z"/>
+  <path fill="#db6247" d="M-43 0V-34L-15 -62L12 -34V0Z"/>
+  <path fill="#ab4236" d="M12 -34H57V0H12Z"/>
+  <path fill="#393648" d="M-53 -31L-18 -68H33L68 -31H5L-18 -55L-42 -31Z"/>
+  <path fill="#ffefb9" d="M-31 -30H-13V-12H-31Z M21 -27H30V-14H21Z M38 -27H47V-14H38Z"/>
+  <path fill="#633944" d="M-4 0V-21H6V0Z"/>
+</g>
+  <path fill="#254455" d="M500 230L606 220H760V251H500Z"/>
+  <path fill="#6e989e" d="M0 232H760V340H0Z"/>
+  <g>
+  <animateTransform attributeName="transform" type="translate" values="0 0;-30 0;0 0" dur="26s" repeatCount="indefinite"/>
+  <g transform="translate(559 274) scale(1)">
+  <path fill="none" stroke="#142839" stroke-width="3" opacity="1" stroke-linecap="round" stroke-linejoin="round" d="M-10 -46V-71 M-16 -65H-4"/>
+  <path fill="#bd5033" d="M12 -26V-56H27V-26Z"/>
+  <path fill="#ffefd7" d="M-41 -17V-32H-30V-47H4V-34H37V-17Z"/>
+  <path fill="none" stroke="#344d5a" stroke-width="7" opacity="1" stroke-linecap="round" stroke-linejoin="round" d="M-24 -40H-2 M-34 -26H29"/>
+  <path fill="#1e283d" d="M-80 -26L-37 -21H67L53 0H-47Z"/>
+  <path fill="#bd5033" d="M-54 -6H57L53 0H-47Z"/>
+</g>
+</g>
+  <path fill="#365351" d="M0 201L366 226L432 246H320L358 340H0Z M760 296L621 307L687 317L534 340H760Z"/>
+  <rect width="760" height="340" fill="url(#type)"/>
+</g>
+</svg>

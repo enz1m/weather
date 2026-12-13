@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="340" viewBox="0 0 760 340">
+<title>Cedar island · drizzle · night</title>
+<defs>
+ <clipPath id="edge"><rect width="760" height="340" rx="36"/></clipPath>
+ <linearGradient id="type">
+  <stop stop-color="#102932" stop-opacity=".92"/>
+  <stop offset=".23" stop-color="#102932" stop-opacity=".84"/>
+  <stop offset=".32" stop-color="#102932" stop-opacity=".79"/>
+  <stop offset=".38" stop-color="#102932" stop-opacity=".74"/>
+  <stop offset=".42" stop-color="#102932" stop-opacity=".68"/>
+  <stop offset=".46" stop-color="#102932" stop-opacity=".58"/>
+  <stop offset=".55" stop-color="#102932" stop-opacity=".26"/>
+  <stop offset=".60" stop-color="#102932" stop-opacity=".12"/>
+  <stop offset=".64" stop-color="#102932" stop-opacity=".045"/>
+  <stop offset=".69" stop-color="#102932" stop-opacity=".008"/>
+  <stop offset=".73" stop-color="#102932" stop-opacity="0"/>
+ </linearGradient>
+</defs>
+<g clip-path="url(#edge)">
+  <path fill="#67818a" d="M0 0H760V340H0Z"/>
+  <g>
+  <animateTransform attributeName="transform" type="translate" values="0 0;25 0;0 0" dur="34s" repeatCount="indefinite"/>
+  <path fill="#3e6272" d="M-40 0H840V112Q638 90 585 122Q471 137 340 115Q237 99 -40 150Z"/>
+</g>
+  <path fill="#51747b" d="M235 187Q362 104 517 158Q599 175 760 120V243H263Z"/>
+  <path fill="#365967" d="M260 185L443 179L633 200Q705 146 760 157V249H282Z"/>
+  <path fill="#3d656b" d="M0 214H760V340H0Z"/>
+  <g transform="translate(570 223) scale(0.94)">
+  <path fill="#1b444b" d="M0 -118L21 -64L14 -66L29 -38L21 -40L36 -8L6 -10V2H-6V-10L-36 -8L-21 -40L-29 -38L-14 -66L-21 -64Z"/>
+</g>
+  <g transform="translate(596 224) scale(1.26)">
+  <path fill="#1b444b" d="M0 -118L21 -64L14 -66L29 -38L21 -40L36 -8L6 -10V2H-6V-10L-36 -8L-21 -40L-29 -38L-14 -66L-21 -64Z"/>
+</g>
+  <g transform="translate(634 225) scale(0.86)">
+  <path fill="#1b444b" d="M0 -118L21 -64L14 -66L29 -38L21 -40L36 -8L6 -10V2H-6V-10L-36 -8L-21 -40L-29 -38L-14 -66L-21 -64Z"/>
+</g>
+  <g transform="translate(519 235) scale(0.52)">
+  <path fill="#112f3a" d="M0 -118L21 -64L14 -66L29 -38L21 -40L36 -8L6 -10V2H-6V-10L-36 -8L-21 -40L-29 -38L-14 -66L-21 -64Z"/>
+</g>
+  <g transform="translate(542 231) scale(0.81)">
+  <path fill="#112f3a" d="M0 -118L21 -64L14 -66L29 -38L21 -40L36 -8L6 -10V2H-6V-10L-36 -8L-21 -40L-29 -38L-14 -66L-21 -64Z"/>
+</g>
+  <g transform="translate(618 229) scale(1.02)">
+  <path fill="#112f3a" d="M0 -118L21 -64L14 -66L29 -38L21 -40L36 -8L6 -10V2H-6V-10L-36 -8L-21 -40L-29 -38L-14 -66L-21 -64Z"/>
+</g>
+  <g transform="translate(649 230) scale(0.57)">
+  <path fill="#112f3a" d="M0 -118L21 -64L14 -66L29 -38L21 -40L36 -8L6 -10V2H-6V-10L-36 -8L-21 -40L-29 -38L-14 -66L-21 -64Z"/>
+</g>
+  <path fill="#112f3a" d="M443 242Q508 226 565 217Q637 217 695 227L747 242Z"/>
+  <path fill="#1b444b" opacity="0.45" d="M461 243Q596 265 719 243Z"/>
+  <path fill="#163838" d="M0 103C234 147 321 224 430 286Q474 306 510 340H0Z M580 340Q664 286 760 291V340Z"/>
+  <g>
+  <animateTransform attributeName="transform" type="translate" values="0 0;5 0;0 0" dur="9s" repeatCount="indefinite"/>
+  <path fill="none" stroke="#987552" stroke-width="5" opacity="1" stroke-linecap="round" stroke-linejoin="round" d="M715 343L692 252M710 347L680 280M722 341L728 261M669 341L649 292 M409 312L390 253 M406 308L415 274"/>
+</g>
+  <g opacity="0.51">
+  <animateTransform attributeName="transform" type="translate" values="0 0;0 119" dur="3s" repeatCount="indefinite"/>
+  <g transform="translate(0 -119) scale(1)">
+  <path fill="none" stroke="#d3e5dc" stroke-width="2" opacity="1" stroke-linecap="round" stroke-linejoin="round" d="M339 41v10M398 85v13M450 13v11M482 89v9M509 51v14M539 75v9M587 38v12M632 6v11M687 87v8M710 41v15M752 58v10"/>
+</g>
+  <g transform="translate(0 0) scale(1)">
+  <path fill="none" stroke="#d3e5dc" stroke-width="2" opacity="1" stroke-linecap="round" stroke-linejoin="round" d="M339 41v10M398 85v13M450 13v11M482 89v9M509 51v14M539 75v9M587 38v12M632 6v11M687 87v8M710 41v15M752 58v10"/>
+</g>
+  <g transform="translate(0 119) scale(1)">
+  <path fill="none" stroke="#d3e5dc" stroke-width="2" opacity="1" stroke-linecap="round" stroke-linejoin="round" d="M339 41v10M398 85v13M450 13v11M482 89v9M509 51v14M539 75v9M587 38v12M632 6v11M687 87v8M710 41v15M752 58v10"/>
+</g>
+  <g transform="translate(0 238) scale(1)">
+  <path fill="none" stroke="#d3e5dc" stroke-width="2" opacity="1" stroke-linecap="round" stroke-linejoin="round" d="M339 41v10M398 85v13M450 13v11M482 89v9M509 51v14M539 75v9M587 38v12M632 6v11M687 87v8M710 41v15M752 58v10"/>
+</g>
+</g>
+  <rect width="760" height="340" fill="url(#type)"/>
+</g>
+</svg>

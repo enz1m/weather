@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
+<title>clear night</title>
+<g transform="translate(33 32) scale(0.505)">
+  <path fill="#ffe4a4" d="M8 -41A42 42 0 1 0 40 13A37 37 0 0 1 8 -41Z"/>
+  <path fill="none" stroke="#ad621b" stroke-width="7" opacity="1" stroke-linecap="round" stroke-linejoin="round" d="M8 -41A42 42 0 1 0 40 13A37 37 0 0 1 8 -41Z"/>
+</g>
+<path fill="#deb063" d="M47 8L50 16L57 19L50 22L47 30L44 22L36 19L44 16Z"/>
+</svg>

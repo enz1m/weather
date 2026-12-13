@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
+<title>storm night</title>
+<g transform="translate(6 7) scale(1)">
+  <path fill="#507ca4" d="M12 34A12 12 0 0 1 11 10A17 17 0 0 1 43 14A10 10 0 0 1 43 34Z"/>
+  <path fill="#94aec8" d="M1 26Q-2 13 11 10A17 17 0 0 1 43 14Q54 14 52 25L17 26Z"/>
+</g>
+<path fill="#fba936" d="M31 29L19 47H30L26 61L46 39H35L41 29Z"/>
+</svg>

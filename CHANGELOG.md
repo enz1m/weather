@@ -1,0 +1,5 @@
+# Weather changes
+
+## 0.5.0
+
+Find a city, compare hourly conditions and see the week ahead. Save favorite cities and review cached forecasts offline.

@@ -1,0 +1,106 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="340" viewBox="0 0 760 340">
+<title>Basalt · sleet · day</title>
+<defs>
+ <clipPath id="edge"><rect width="760" height="340" rx="36"/></clipPath>
+ <linearGradient id="type">
+  <stop stop-color="#172e42" stop-opacity=".92"/>
+  <stop offset=".23" stop-color="#172e42" stop-opacity=".84"/>
+  <stop offset=".32" stop-color="#172e42" stop-opacity=".79"/>
+  <stop offset=".38" stop-color="#172e42" stop-opacity=".74"/>
+  <stop offset=".42" stop-color="#172e42" stop-opacity=".68"/>
+  <stop offset=".46" stop-color="#172e42" stop-opacity=".58"/>
+  <stop offset=".55" stop-color="#172e42" stop-opacity=".26"/>
+  <stop offset=".60" stop-color="#172e42" stop-opacity=".12"/>
+  <stop offset=".64" stop-color="#172e42" stop-opacity=".045"/>
+  <stop offset=".69" stop-color="#172e42" stop-opacity=".008"/>
+  <stop offset=".73" stop-color="#172e42" stop-opacity="0"/>
+ </linearGradient>
+</defs>
+<g clip-path="url(#edge)">
+  <path fill="#869fac" d="M0 0H760V340H0Z"/>
+  <path fill="#a7babc" d="M0 147L254 92L431 122L643 104L762 78V237H0Z"/>
+  <g>
+  <animateTransform attributeName="transform" type="translate" values="0 0;18 1;0 0" dur="27s" repeatCount="indefinite"/>
+  <path fill="#708d9d" d="M-53 0H825V68L682 95L548 87L476 103L280 70L-50 130Z"/>
+</g>
+  <path fill="#6d909a" d="M226 216L336 151L375 138L467 170L529 131L584 142L653 93L735 143L760 125V228H284Z"/>
+  <path fill="#e7eeec" d="M467 170L529 131L584 142L653 93L735 143L681 127L647 132L638 122L608 156L547 155L531 145Z"/>
+  <path fill="#415963" d="M258 121L451 144L520 194L530 170L586 191L675 150L760 161V232H160Z"/>
+  <path fill="#8bafb4" d="M0 211H760V340H0Z"/>
+  <path fill="#233d49" d="M760 92L707 138L691 151L664 154L653 201L606 220L612 241H760Z M0 99L340 151L351 182L402 197L427 254H0Z"/>
+  <path fill="#dae7e9" d="M0 99L340 151L351 182L402 197L320 178L288 159Z M760 92L707 138L691 151L664 154L671 167L716 154Z M564 235L652 217L745 221L761 249L661 241Z"/>
+  <path fill="#d1dfe4" d="M217 243L436 237L493 250L411 264L290 262Z M542 262L608 251L694 275L613 281Z M372 304L563 279L612 319L598 340H350Z M729 275L622 323L736 340H760Z"/>
+  <path fill="#3b545e" d="M0 251L416 266L469 340H0Z M760 294L657 340H760Z"/>
+  <g opacity="0.6">
+  <animateTransform attributeName="transform" type="translate" values="0 0;-96 115" dur="2s" repeatCount="indefinite"/>
+  <g transform="translate(96 -115) scale(1)">
+  <path fill="none" stroke="#f9ffff" stroke-width="3" opacity="1" stroke-linecap="round" stroke-linejoin="round" d="M372 28l-10 12M437 97l-11 13M536 12l-12 14M617 62l-12 14M699 94l-11 13M764 42l-12 14M872 67l-11 13M953 87l-11 13"/>
+</g>
+  <g transform="translate(0 0) scale(1)">
+  <path fill="none" stroke="#f9ffff" stroke-width="3" opacity="1" stroke-linecap="round" stroke-linejoin="round" d="M372 28l-10 12M437 97l-11 13M536 12l-12 14M617 62l-12 14M699 94l-11 13M764 42l-12 14M872 67l-11 13M953 87l-11 13"/>
+</g>
+  <g transform="translate(-96 115) scale(1)">
+  <path fill="none" stroke="#f9ffff" stroke-width="3" opacity="1" stroke-linecap="round" stroke-linejoin="round" d="M372 28l-10 12M437 97l-11 13M536 12l-12 14M617 62l-12 14M699 94l-11 13M764 42l-12 14M872 67l-11 13M953 87l-11 13"/>
+</g>
+  <g transform="translate(-192 230) scale(1)">
+  <path fill="none" stroke="#f9ffff" stroke-width="3" opacity="1" stroke-linecap="round" stroke-linejoin="round" d="M372 28l-10 12M437 97l-11 13M536 12l-12 14M617 62l-12 14M699 94l-11 13M764 42l-12 14M872 67l-11 13M953 87l-11 13"/>
+</g>
+</g>
+  <g opacity="0.8">
+  <animateTransform attributeName="transform" type="translate" values="0 0;-64 122" dur="3s" repeatCount="indefinite"/>
+  <g transform="translate(64 -122) scale(1)">
+  <g>
+  <circle cx="369" cy="83" r="3.7" fill="#effaff"/>
+  <circle cx="426" cy="44" r="3.7" fill="#effaff"/>
+  <circle cx="489" cy="64" r="3.7" fill="#effaff"/>
+  <circle cx="587" cy="24" r="3.7" fill="#effaff"/>
+  <circle cx="667" cy="68" r="3.7" fill="#effaff"/>
+  <circle cx="694" cy="12" r="3.7" fill="#effaff"/>
+  <circle cx="753" cy="89" r="3.7" fill="#effaff"/>
+  <circle cx="835" cy="62" r="3.7" fill="#effaff"/>
+  <circle cx="897" cy="37" r="3.7" fill="#effaff"/>
+</g>
+</g>
+  <g transform="translate(0 0) scale(1)">
+  <g>
+  <circle cx="369" cy="83" r="3.7" fill="#effaff"/>
+  <circle cx="426" cy="44" r="3.7" fill="#effaff"/>
+  <circle cx="489" cy="64" r="3.7" fill="#effaff"/>
+  <circle cx="587" cy="24" r="3.7" fill="#effaff"/>
+  <circle cx="667" cy="68" r="3.7" fill="#effaff"/>
+  <circle cx="694" cy="12" r="3.7" fill="#effaff"/>
+  <circle cx="753" cy="89" r="3.7" fill="#effaff"/>
+  <circle cx="835" cy="62" r="3.7" fill="#effaff"/>
+  <circle cx="897" cy="37" r="3.7" fill="#effaff"/>
+</g>
+</g>
+  <g transform="translate(-64 122) scale(1)">
+  <g>
+  <circle cx="369" cy="83" r="3.7" fill="#effaff"/>
+  <circle cx="426" cy="44" r="3.7" fill="#effaff"/>
+  <circle cx="489" cy="64" r="3.7" fill="#effaff"/>
+  <circle cx="587" cy="24" r="3.7" fill="#effaff"/>
+  <circle cx="667" cy="68" r="3.7" fill="#effaff"/>
+  <circle cx="694" cy="12" r="3.7" fill="#effaff"/>
+  <circle cx="753" cy="89" r="3.7" fill="#effaff"/>
+  <circle cx="835" cy="62" r="3.7" fill="#effaff"/>
+  <circle cx="897" cy="37" r="3.7" fill="#effaff"/>
+</g>
+</g>
+  <g transform="translate(-128 244) scale(1)">
+  <g>
+  <circle cx="369" cy="83" r="3.7" fill="#effaff"/>
+  <circle cx="426" cy="44" r="3.7" fill="#effaff"/>
+  <circle cx="489" cy="64" r="3.7" fill="#effaff"/>
+  <circle cx="587" cy="24" r="3.7" fill="#effaff"/>
+  <circle cx="667" cy="68" r="3.7" fill="#effaff"/>
+  <circle cx="694" cy="12" r="3.7" fill="#effaff"/>
+  <circle cx="753" cy="89" r="3.7" fill="#effaff"/>
+  <circle cx="835" cy="62" r="3.7" fill="#effaff"/>
+  <circle cx="897" cy="37" r="3.7" fill="#effaff"/>
+</g>
+</g>
+</g>
+  <rect width="760" height="340" fill="url(#type)"/>
+</g>
+</svg>

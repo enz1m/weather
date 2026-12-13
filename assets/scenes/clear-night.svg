@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="340" viewBox="0 0 760 340">
+<title>Beacon · clear · night</title>
+<defs>
+ <clipPath id="edge"><rect width="760" height="340" rx="36"/></clipPath>
+ <linearGradient id="type">
+  <stop stop-color="#0d1e39" stop-opacity=".92"/>
+  <stop offset=".23" stop-color="#0d1e39" stop-opacity=".84"/>
+  <stop offset=".32" stop-color="#0d1e39" stop-opacity=".79"/>
+  <stop offset=".38" stop-color="#0d1e39" stop-opacity=".74"/>
+  <stop offset=".42" stop-color="#0d1e39" stop-opacity=".68"/>
+  <stop offset=".46" stop-color="#0d1e39" stop-opacity=".58"/>
+  <stop offset=".55" stop-color="#0d1e39" stop-opacity=".26"/>
+  <stop offset=".60" stop-color="#0d1e39" stop-opacity=".12"/>
+  <stop offset=".64" stop-color="#0d1e39" stop-opacity=".045"/>
+  <stop offset=".69" stop-color="#0d1e39" stop-opacity=".008"/>
+  <stop offset=".73" stop-color="#0d1e39" stop-opacity="0"/>
+ </linearGradient>
+</defs>
+<g clip-path="url(#edge)">
+  <path fill="#1d2b55" d="M0 0H760V340H0Z"/>
+  <g>
+  <circle cx="302" cy="81" r="2" fill="#ffebcc"/>
+  <circle cx="380" cy="142" r="2" fill="#ffebcc"/>
+  <circle cx="458" cy="33" r="2.3" fill="#ffebcc"/>
+  <circle cx="478" cy="46" r="1.6" fill="#ffebcc"/>
+  <circle cx="505" cy="102" r="2" fill="#ffebcc"/>
+  <circle cx="585" cy="148" r="1.7" fill="#ffebcc"/>
+  <circle cx="662" cy="22" r="1.6" fill="#ffebcc"/>
+  <circle cx="718" cy="71" r="2.4" fill="#ffebcc"/>
+  <circle cx="697" cy="126" r="1.7" fill="#ffebcc"/>
+  <path fill="#fff3d9" d="M408 67L411 79L420 82L411 85L408 96L405 85L396 82L405 79Z M682 72L684 79L690 81L684 83L682 90L680 83L674 81L680 79Z"/>
+</g>
+  <g transform="translate(568 82) scale(1.04)">
+  <path fill="#fff0ca" d="M8 -41A42 42 0 1 0 40 13A37 37 0 0 1 8 -41Z"/>
+</g>
+  <path fill="#415087" d="M0 171L301 166Q353 145 421 190L483 203Q529 176 557 186L608 190L682 153L762 177V273H0Z"/>
+  <path fill="#304270" d="M0 133L293 161L357 173L414 202L525 222H760V275H0Z"/>
+  <path fill="#23577b" d="M0 222H760V340H0Z"/>
+  <path fill="#182c4a" d="M582 246L610 237L635 214L663 210L666 194L760 174V246Z"/>
+  <path fill="#275267" d="M629 220Q651 186 714 184L762 149V184L716 203L667 200Z"/>
+  <g transform="translate(665 199) scale(1)">
+  <path fill="#d0d9ef" d="M-20 0L-12 -76H11L20 0Z"/>
+  <path fill="#bb4544" d="M-16 -34L-14 -52H14L16 -34Z M-20 -74V-80H-11V-98H11V-80H20V-74Z M-17 -98L0 -111L17 -98Z"/>
+  <path fill="#ffde73" d="M-8 -82V-94H7V-82Z"/>
+  <path fill="#39445d" d="M-4 -7V-20H4V-7Z"/>
+</g>
+  <g>
+  <animateTransform attributeName="transform" type="translate" values="0 0;0 6;0 0" dur="13s" repeatCount="indefinite"/>
+  <path fill="#ffe9aa" opacity="0.21" d="M656 105L383 155L344 208L656 116Z"/>
+</g>
+  <path fill="none" stroke="#a4dfdc" stroke-width="2" opacity="0.28" stroke-linecap="round" stroke-linejoin="round" d="M567 272h25M438 300h41M635 322h37"/>
+  <path fill="#15223f" d="M0 164Q228 212 336 281L435 340H0Z M760 272L711 291L690 309L599 340H760Z"/>
+  <rect width="760" height="340" fill="url(#type)"/>
+</g>
+</svg>

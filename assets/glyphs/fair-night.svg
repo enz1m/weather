@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
+<title>fair night</title>
+<g transform="translate(40 20) scale(0.35)">
+  <path fill="#ffe4a4" d="M8 -41A42 42 0 1 0 40 13A37 37 0 0 1 8 -41Z"/>
+  <path fill="none" stroke="#ad621b" stroke-width="7" opacity="1" stroke-linecap="round" stroke-linejoin="round" d="M8 -41A42 42 0 1 0 40 13A37 37 0 0 1 8 -41Z"/>
+</g>
+<g transform="translate(6 14) scale(1)">
+  <path fill="#507ca4" d="M12 34A12 12 0 0 1 11 10A17 17 0 0 1 43 14A10 10 0 0 1 43 34Z"/>
+  <path fill="#94aec8" d="M1 26Q-2 13 11 10A17 17 0 0 1 43 14Q54 14 52 25L17 26Z"/>
+</g>
+</svg>

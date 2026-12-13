@@ -1,0 +1,1 @@
+Run `cargo test --locked` from the repository root. Tests alongside the source exercise private state transitions and native widget behavior. The sample data comes from Open-Meteo and GeoNames under CC BY 4.0. See the attribution in the README.

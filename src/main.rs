@@ -1,0 +1,104 @@
+#![forbid(unsafe_code)]
+mod app;
+mod art;
+mod center;
+mod coast;
+mod deadline;
+mod model;
+mod provider;
+mod storage;
+#[cfg(test)]
+mod tests;
+mod view;
+const APP_ID: &str = "org.enzimos.Weather";
+fn main() -> iced::Result {
+    use enzui_widgets::{
+        app_shell::{DesktopApplicationIdentity, ShellLayout},
+        single_instance::{InstanceStart, SingleInstance},
+    };
+
+    let mut theme = None;
+    let mut offline = false;
+    let mut standalone = false;
+    let mut reduced = false;
+    for arg in std::env::args().skip(1) {
+        match arg.as_str() {
+            "--offline" => offline = true,
+            "--standalone" => standalone = true,
+            "--check-local" => {
+                center::diagnose();
+                return Ok(());
+            }
+            "--light" => theme = Some(false),
+            "--dark" => theme = Some(true),
+            "--reduce-motion" => reduced = true,
+            "--version" => {
+                println!("enz-weather {}", env!("CARGO_PKG_VERSION"));
+                return Ok(());
+            }
+            "--check" => {
+                if !provider::available()
+                    || jiff::tz::TimeZone::get("Europe/Oslo").is_err()
+                    || !art::Art::all_animated()
+                {
+                    eprintln!("Check curl HTTPS support, timezone data and scene assets.");
+                    std::process::exit(1)
+                }
+                println!(
+                    "Weather {} · HTTPS, timezone and 22 animated scenes ready · no requests made",
+                    env!("CARGO_PKG_VERSION")
+                );
+                return Ok(());
+            }
+            "-h" | "--help" => {
+                println!(
+                    "Usage: enz-weather [--offline] [--standalone] [--light | --dark] [--reduce-motion] [--check | --check-local | --version]"
+                );
+                return Ok(());
+            }
+            _ => {
+                eprintln!("Unknown option. Use enz-weather --help.");
+                std::process::exit(2)
+            }
+        }
+    }
+    let owner = match SingleInstance::start(APP_ID) {
+        InstanceStart::Forwarded => return Ok(()),
+        InstanceStart::Owner(o, _) => std::sync::Mutex::new(Some(o)),
+    };
+    let has = |name: &str| std::env::var_os(name).is_some_and(|s| !s.is_empty());
+    if !(has("WAYLAND_DISPLAY") || has("WAYLAND_SOCKET") || cfg!(feature = "x11") && has("DISPLAY"))
+    {
+        eprintln!(
+            "Weather needs a graphical session. Use enz-weather --check for a headless self-check."
+        );
+        std::process::exit(1)
+    }
+    let id = DesktopApplicationIdentity::new(APP_ID).expect("valid Weather identity");
+    let window = id.apply_to_window_settings(iced::window::Settings {
+        size: app::SIZE,
+        min_size: Some(app::MIN),
+        exit_on_close_request: false,
+        ..id.window_settings(ShellLayout::TitlebarContent)
+    });
+    enzui_widgets::app_setup::run(
+        iced::application(
+            move || {
+                let instance = owner
+                    .lock()
+                    .unwrap_or_else(std::sync::PoisonError::into_inner)
+                    .take()
+                    .unwrap_or_else(SingleInstance::standalone);
+                let (mut weather, task) = app::Weather::new(instance, theme, reduced, offline);
+                weather.local.standalone = standalone;
+                (weather, task)
+            },
+            app::Weather::update,
+            view::root,
+        )
+        .title("Weather")
+        .theme(app::Weather::theme)
+        .subscription(app::Weather::subscription)
+        .window(window),
+    )
+}

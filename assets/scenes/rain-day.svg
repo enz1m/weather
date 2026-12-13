@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="340" viewBox="0 0 760 340">
+<title>Last light · rain · day</title>
+<defs>
+ <clipPath id="edge"><rect width="760" height="340" rx="36"/></clipPath>
+ <linearGradient id="type">
+  <stop stop-color="#182c44" stop-opacity=".92"/>
+  <stop offset=".23" stop-color="#182c44" stop-opacity=".84"/>
+  <stop offset=".32" stop-color="#182c44" stop-opacity=".79"/>
+  <stop offset=".38" stop-color="#182c44" stop-opacity=".74"/>
+  <stop offset=".42" stop-color="#182c44" stop-opacity=".68"/>
+  <stop offset=".46" stop-color="#182c44" stop-opacity=".58"/>
+  <stop offset=".55" stop-color="#182c44" stop-opacity=".26"/>
+  <stop offset=".60" stop-color="#182c44" stop-opacity=".12"/>
+  <stop offset=".64" stop-color="#182c44" stop-opacity=".045"/>
+  <stop offset=".69" stop-color="#182c44" stop-opacity=".008"/>
+  <stop offset=".73" stop-color="#182c44" stop-opacity="0"/>
+ </linearGradient>
+</defs>
+<g clip-path="url(#edge)">
+  <path fill="#627e96" d="M0 0H760V340H0Z"/>
+  <path fill="#86a8b3" opacity="0.37" d="M790 2L668 246H500L620 0Z"/>
+  <g>
+  <animateTransform attributeName="transform" type="translate" values="0 0;-19 1;0 0" dur="25s" repeatCount="indefinite"/>
+  <path fill="#455a76" d="M-30 0H804V67Q725 103 656 85Q575 114 487 97Q377 122 312 82L0 123Z"/>
+</g>
+  <path fill="#607e91" d="M0 220L251 142L370 158L470 209L564 175L692 132L762 103V235H0Z"/>
+  <path fill="#39576b" d="M0 118L202 114L403 158L461 169L578 208H760V245H0Z"/>
+  <path fill="#537889" d="M0 212H760V340H0Z"/>
+  <path fill="#25455a" d="M485 256Q527 245 542 221L597 184L641 170L760 156V257Z"/>
+  <g transform="translate(739 206) scale(1.08)">
+  <path fill="#1c394a" d="M0 -118L21 -64L14 -66L29 -38L21 -40L36 -8L6 -10V2H-6V-10L-36 -8L-21 -40L-29 -38L-14 -66L-21 -64Z"/>
+</g>
+  <g transform="translate(699 213) scale(0.79)">
+  <path fill="#1c394a" d="M0 -118L21 -64L14 -66L29 -38L21 -40L36 -8L6 -10V2H-6V-10L-36 -8L-21 -40L-29 -38L-14 -66L-21 -64Z"/>
+</g>
+  <g transform="translate(629 224) scale(0.98)">
+  <path fill="#4c3f53" d="M32 -46V-73H42V-46Z"/>
+  <path fill="#a24d49" d="M-43 0V-34L-15 -62L12 -34V0Z"/>
+  <path fill="#743641" d="M12 -34H57V0H12Z"/>
+  <path fill="#342c43" d="M-53 -31L-18 -68H33L68 -31H5L-18 -55L-42 -31Z"/>
+  <path fill="#ffdc78" d="M-31 -30H-13V-12H-31Z M21 -27H30V-14H21Z M38 -27H47V-14H38Z"/>
+  <path fill="#633944" d="M-4 0V-21H6V0Z"/>
+</g>
+  <path fill="#263b46" d="M531 258H719L755 284H492Z M560 282H570V303H560Z M692 282H702V309H692Z"/>
+  <path fill="none" stroke="#bcd8e1" stroke-width="2" opacity="0.38" stroke-linecap="round" stroke-linejoin="round" d="M436 253q9 4 18 0 M598 325q15 4 30 0 M460 300q15 4 30 0 M655 301q9 4 18 0"/>
+  <path fill="#223547" d="M0 177L227 198L420 269L311 269L517 340H0Z M760 299L679 340H760Z"/>
+  <g opacity="0.57">
+  <animateTransform attributeName="transform" type="translate" values="0 0;-52 150" dur="1.75s" repeatCount="indefinite"/>
+  <g transform="translate(52 -150) scale(1)">
+  <path fill="none" stroke="#c4e0ea" stroke-width="3" opacity="1" stroke-linecap="round" stroke-linejoin="round" d="M365 7l-9 25M419 55l-8 23M448 101l-6 17M482 29l-10 27M518 76l-7 21M563 18l-7 21M589 127l-9 25M632 71l-8 23M669 33l-7 21M693 105l-7 20M723 56l-9 25M759 8l-7 20M793 84l-8 21M830 47l-7 20M862 110l-10 28"/>
+</g>
+  <g transform="translate(0 0) scale(1)">
+  <path fill="none" stroke="#c4e0ea" stroke-width="3" opacity="1" stroke-linecap="round" stroke-linejoin="round" d="M365 7l-9 25M419 55l-8 23M448 101l-6 17M482 29l-10 27M518 76l-7 21M563 18l-7 21M589 127l-9 25M632 71l-8 23M669 33l-7 21M693 105l-7 20M723 56l-9 25M759 8l-7 20M793 84l-8 21M830 47l-7 20M862 110l-10 28"/>
+</g>
+  <g transform="translate(-52 150) scale(1)">
+  <path fill="none" stroke="#c4e0ea" stroke-width="3" opacity="1" stroke-linecap="round" stroke-linejoin="round" d="M365 7l-9 25M419 55l-8 23M448 101l-6 17M482 29l-10 27M518 76l-7 21M563 18l-7 21M589 127l-9 25M632 71l-8 23M669 33l-7 21M693 105l-7 20M723 56l-9 25M759 8l-7 20M793 84l-8 21M830 47l-7 20M862 110l-10 28"/>
+</g>
+  <g transform="translate(-104 300) scale(1)">
+  <path fill="none" stroke="#c4e0ea" stroke-width="3" opacity="1" stroke-linecap="round" stroke-linejoin="round" d="M365 7l-9 25M419 55l-8 23M448 101l-6 17M482 29l-10 27M518 76l-7 21M563 18l-7 21M589 127l-9 25M632 71l-8 23M669 33l-7 21M693 105l-7 20M723 56l-9 25M759 8l-7 20M793 84l-8 21M830 47l-7 20M862 110l-10 28"/>
+</g>
+</g>
+  <rect width="760" height="340" fill="url(#type)"/>
+</g>
+</svg>

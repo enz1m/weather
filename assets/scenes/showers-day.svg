@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="340" viewBox="0 0 760 340">
+<title>A break · showers · day</title>
+<defs>
+ <clipPath id="edge"><rect width="760" height="340" rx="36"/></clipPath><clipPath id="shower"><rect x="294" y="165" width="183" height="82"/></clipPath>
+ <linearGradient id="type">
+  <stop stop-color="#193448" stop-opacity=".92"/>
+  <stop offset=".23" stop-color="#193448" stop-opacity=".84"/>
+  <stop offset=".32" stop-color="#193448" stop-opacity=".79"/>
+  <stop offset=".38" stop-color="#193448" stop-opacity=".74"/>
+  <stop offset=".42" stop-color="#193448" stop-opacity=".68"/>
+  <stop offset=".46" stop-color="#193448" stop-opacity=".58"/>
+  <stop offset=".55" stop-color="#193448" stop-opacity=".26"/>
+  <stop offset=".60" stop-color="#193448" stop-opacity=".12"/>
+  <stop offset=".64" stop-color="#193448" stop-opacity=".045"/>
+  <stop offset=".69" stop-color="#193448" stop-opacity=".008"/>
+  <stop offset=".73" stop-color="#193448" stop-opacity="0"/>
+ </linearGradient>
+</defs>
+<g clip-path="url(#edge)">
+  <path fill="#81c8d8" d="M0 0H760V340H0Z"/>
+  <circle cx="669" cy="83" r="49" fill="#ffdb65"/>
+  <g>
+  <path fill="none" stroke="#ed8d61" stroke-width="13" opacity="1" stroke-linecap="round" stroke-linejoin="round" d="M393 229a146 146 0 0 1 292 0"/>
+  <path fill="none" stroke="#f7d478" stroke-width="13" opacity="1" stroke-linecap="round" stroke-linejoin="round" d="M405 229a134 134 0 0 1 268 0"/>
+  <path fill="none" stroke="#97c6a7" stroke-width="13" opacity="1" stroke-linecap="round" stroke-linejoin="round" d="M417 229a122 122 0 0 1 244 0"/>
+</g>
+  <g>
+  <animateTransform attributeName="transform" type="translate" values="0 0;24 2;0 0" dur="26s" repeatCount="indefinite"/>
+  <path fill="#e8f2eb" d="M160 157C194 114 287 123 332 118C389 51 488 53 505 121Q565 121 576 157Z"/>
+  <path fill="#7a9ab0" d="M108 165Q160 117 235 112Q264 56 342 64Q425 73 430 139Q497 136 503 165Z"/>
+</g>
+  <path fill="#83b3a9" d="M210 214Q301 137 401 194Q527 153 607 202Q723 105 766 132V253H231Z"/>
+  <path fill="#b7c554" d="M390 245Q537 155 774 187V270H390Z"/>
+  <path fill="#60884c" d="M0 193Q318 129 506 210Q627 262 776 217V304H0Z"/>
+  <path fill="#4e9eaf" d="M0 249H760V340H0Z"/>
+  <path fill="#486838" d="M0 191C304 165 396 245 529 264L459 273L310 274L464 340H0Z M533 340Q611 293 766 265V340Z"/>
+  <g transform="translate(693 307) scale(0.66)">
+  <path fill="#60884c" d="M0 -118L21 -64L14 -66L29 -38L21 -40L36 -8L6 -10V2H-6V-10L-36 -8L-21 -40L-29 -38L-14 -66L-21 -64Z"/>
+</g>
+  <g transform="translate(734 299) scale(1)">
+  <path fill="#60884c" d="M0 -118L21 -64L14 -66L29 -38L21 -40L36 -8L6 -10V2H-6V-10L-36 -8L-21 -40L-29 -38L-14 -66L-21 -64Z"/>
+</g>
+  <g clip-path="url(#shower)">
+  <g opacity="0.84">
+  <animateTransform attributeName="transform" type="translate" values="0 0;-44 100" dur="2s" repeatCount="indefinite"/>
+  <g transform="translate(44 -100) scale(1)">
+  <path fill="none" stroke="#bfe8ea" stroke-width="3" opacity="1" stroke-linecap="round" stroke-linejoin="round" d="M335 21l-8 17M384 51l-7 15M419 88l-8 17M464 35l-7 15M485 74l-8 18M507 11l-8 17"/>
+</g>
+  <g transform="translate(0 0) scale(1)">
+  <path fill="none" stroke="#bfe8ea" stroke-width="3" opacity="1" stroke-linecap="round" stroke-linejoin="round" d="M335 21l-8 17M384 51l-7 15M419 88l-8 17M464 35l-7 15M485 74l-8 18M507 11l-8 17"/>
+</g>
+  <g transform="translate(-44 100) scale(1)">
+  <path fill="none" stroke="#bfe8ea" stroke-width="3" opacity="1" stroke-linecap="round" stroke-linejoin="round" d="M335 21l-8 17M384 51l-7 15M419 88l-8 17M464 35l-7 15M485 74l-8 18M507 11l-8 17"/>
+</g>
+  <g transform="translate(-88 200) scale(1)">
+  <path fill="none" stroke="#bfe8ea" stroke-width="3" opacity="1" stroke-linecap="round" stroke-linejoin="round" d="M335 21l-8 17M384 51l-7 15M419 88l-8 17M464 35l-7 15M485 74l-8 18M507 11l-8 17"/>
+</g>
+  <g transform="translate(-132 300) scale(1)">
+  <path fill="none" stroke="#bfe8ea" stroke-width="3" opacity="1" stroke-linecap="round" stroke-linejoin="round" d="M335 21l-8 17M384 51l-7 15M419 88l-8 17M464 35l-7 15M485 74l-8 18M507 11l-8 17"/>
+</g>
+</g>
+</g>
+  <rect width="760" height="340" fill="url(#type)"/>
+</g>
+</svg>

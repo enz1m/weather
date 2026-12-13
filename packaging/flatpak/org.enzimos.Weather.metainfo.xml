@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>org.enzimos.Weather</id>
+  <metadata_license>MIT</metadata_license>
+  <project_license>MIT</project_license>
+  <name>Weather</name>
+  <summary>Check hourly and seven-day forecasts</summary>
+  <description><p>Find a city, compare hourly conditions and see the week ahead. Save favorite cities and review cached forecasts offline.</p><p>Search sends the submitted city name to Open-Meteo. Selecting a result or refreshing sends rounded city coordinates. The provider also sees your IP address. Favorites and forecasts stay in local app storage.</p></description>
+  <developer id="io.github.enz1m"><name>enzUI contributors</name></developer>
+  <launchable type="desktop-id">org.enzimos.Weather.desktop</launchable>
+  <url type="homepage">https://github.com/enz1m/weather</url>
+  <url type="bugtracker">https://github.com/enz1m/weather/issues</url>
+  <screenshots>
+    <screenshot type="default"><caption>City search in light mode</caption><image>https://raw.githubusercontent.com/enz1m/weather/v0.5.0/docs/screenshots/light.png</image></screenshot>
+    <screenshot><caption>City search in dark mode</caption><image>https://raw.githubusercontent.com/enz1m/weather/v0.5.0/docs/screenshots/dark.png</image></screenshot>
+    <screenshot><caption>City search with a green accent</caption><image>https://raw.githubusercontent.com/enz1m/weather/v0.5.0/docs/screenshots/green.png</image></screenshot>
+    <screenshot><caption>City search with a purple accent</caption><image>https://raw.githubusercontent.com/enz1m/weather/v0.5.0/docs/screenshots/purple.png</image></screenshot>
+  </screenshots>
+  <content_rating type="oars-1.1"/>
+  <releases>
+    <release version="0.5.0" date="2026-12-13"><description><p>Find a city, compare hourly conditions and see the week ahead. Save favorite cities and review cached forecasts offline.</p></description></release>
+  </releases>
+</component>
