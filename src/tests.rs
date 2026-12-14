@@ -1,6 +1,7 @@
 use super::*;
 use crate::{
     app::{Msg, Page, Weather},
+    metrics::Mark,
     model::*,
     provider::{Error, Reply, Request},
     storage::Store,
@@ -99,6 +100,64 @@ fn archived_public_data() {
     assert_eq!(f.current.temperature_2m, -7.);
     assert_eq!(fmt(f.hourly.time[f.start()], &f.tz(), "%H:%M"), "07:00");
     assert_eq!(condition(f.current.weather_code, false).1, "Clear");
+}
+#[test]
+fn arabic_layout_mirrors_forecast_rows_and_navigation_icons() {
+    use enzui_core::placement::Direction;
+    use enzui_widgets::icon::icon_name_for_direction;
+    let localizer = crate::i18n::localizer(vec!["ar".parse().unwrap()]);
+    localizer.scope(|| {
+        assert_eq!(Mark::wind(20., Some(45)).1.as_deref(), Some("شق"));
+        assert_eq!(
+            icon_name_for_direction("navigation.back", Direction::RightToLeft),
+            "chevron-right"
+        );
+        assert_eq!(
+            icon_name_for_direction("navigation.forward", Direction::RightToLeft),
+            "chevron-left"
+        );
+        let mut a = sample(false);
+        a.tab = 0;
+        for size in [app::SIZE, Size::new(1280., 850.)] {
+            a.window = size;
+            let mut ui = iced_test::Simulator::with_size(Default::default(), size, view::root(&a));
+            ui.draw(&a.theme());
+            let mut bounds = |id| ui.find(Id::new(id)).unwrap().bounds();
+            let facts = bounds("facts-row");
+            let humidity = bounds("metric-humidity");
+            let daylight = bounds("metric-daylight");
+            assert!(humidity.x > daylight.x);
+            assert!(humidity.x > facts.x);
+        }
+        a.tab = 1;
+        a.window = app::SIZE;
+        let mut ui = iced_test::Simulator::with_size(Default::default(), a.window, view::root(&a));
+        ui.draw(&a.theme());
+        let mut bounds = |id| ui.find(Id::new(id)).unwrap().bounds();
+        assert!(bounds("daily-date").x > bounds("daily-glyph").x);
+        drop(ui);
+        a.tab = 0;
+        a.window = app::SIZE;
+        let mut ui = iced_test::Simulator::with_size(Default::default(), a.window, view::root(&a));
+        ui.draw(&a.theme());
+        let mut bounds = |id| ui.find(Id::new(id)).unwrap().bounds();
+        let hero = bounds("temperature-unit");
+        assert!(hero.width > 0.);
+        assert!(bounds("temperature-value").x > bounds("temperature-symbol").x);
+        let controls = bounds("hourly-controls");
+        let previous = bounds("prev");
+        let next = bounds("next");
+        assert!(previous.x < next.x);
+        assert!(previous.x >= controls.x);
+        assert!(next.x + next.width <= controls.x + controls.width);
+        drop(ui);
+        a.tab = 1;
+        let mut ui = iced_test::Simulator::with_size(Default::default(), a.window, view::root(&a));
+        ui.draw(&a.theme());
+        assert!(ui.find(Id::new("condition-summary")).is_ok());
+        let mut bounds = |id| ui.find(Id::new(id)).unwrap().bounds();
+        assert!(bounds("condition-glyph").x > bounds("condition-text").x);
+    });
 }
 #[test]
 fn fixed_endpoints_and_encoding() {

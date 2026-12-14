@@ -201,7 +201,7 @@ pub fn root(a: &Weather) -> El<'_> {
 
             if a.can_go_back() {
                 bar = bar.leading(
-                    enz_toolbar_icon("chevron-left", Msg::Back)
+                    enz_toolbar_icon("navigation.back", Msg::Back)
                         .size(30., 16.)
                         .hover_fill_inset(2.)
                         .label(tr("Back"))
@@ -456,7 +456,7 @@ fn places(a: &Weather) -> El<'_> {
                 column![title(&p.name, 15.), sub(p.area())]
                     .width(Fill)
                     .spacing(2),
-                enz_icon("chevron-right")
+                enz_icon("navigation.forward")
                     .size(14.)
                     .tint_theme_tone(IconTone::Muted)
                     .into_element()
@@ -627,12 +627,17 @@ fn home(a: &Weather, layout: ForecastLayout) -> El<'_> {
             &condition(c.weather_code, c.is_day == 1).1,
         );
         column![
-            row![
-                glyph(a, c.weather_code, c.is_day == 1, 32.),
-                title(summary, 16.)
-            ]
-            .spacing(7)
-            .align_y(Alignment::Center),
+            container(
+                row![
+                    container(glyph(a, c.weather_code, c.is_day == 1, 32.))
+                        .id(Id::new("condition-glyph")),
+                    container(title(summary, 16.)).id(Id::new("condition-text"))
+                ]
+                .spacing(7)
+                .align_y(Alignment::Center)
+                .mirrored(i18n::rtl()),
+            )
+            .id(Id::new("condition-summary")),
             status
         ]
         .spacing(4)
@@ -692,13 +697,18 @@ fn hero<'a>(a: &'a Weather, f: &Forecast, w: f32) -> El<'a> {
     let t = temp(c.temperature_2m, us);
     let scale = (w / 380.).clamp(0.79, 1.45);
     let text = column![
-        row![
-            postcard(t, 51. * scale, true, day),
-            container(postcard(unit, 18. * scale, true, day))
-                .padding(iced::Padding::ZERO.top(5. * scale))
-        ]
-        .spacing(2.)
-        .align_y(Alignment::Start),
+        container(
+            row![
+                container(postcard(t, 51. * scale, true, day)).id(Id::new("temperature-value")),
+                container(postcard(unit, 18. * scale, true, day))
+                    .padding(iced::Padding::ZERO.top(5. * scale))
+                    .id(Id::new("temperature-symbol"))
+            ]
+            .spacing(2.)
+            .align_y(Alignment::Start)
+            .mirrored(i18n::rtl()),
+        )
+        .id(Id::new("temperature-unit")),
         postcard(&name, 20. * scale, true, day),
         postcard(
             i18n::feels_like(&temp(c.apparent_temperature, us)),
@@ -753,22 +763,26 @@ fn facts<'a>(a: &Weather, f: &Forecast, layout: ForecastLayout) -> El<'a> {
     let mut speed = wind(f.current.wind_speed_10m, a.saved.us);
     if let Some(direction) = direction {
         speed.push(' ');
-        speed.push_str(direction);
+        speed.push_str(&direction);
     }
     let (sun, label, value) = Mark::daylight(f);
     panel(
-        row![
-            cell(
-                "humidity",
-                Mark::humidity(h),
-                tr("Humidity"),
-                format!("{h}%")
-            ),
-            cell("wind", wind_icon, tr("Wind"), speed),
-            cell("daylight", sun, label, value)
-        ]
-        .align_y(Alignment::Center)
-        .spacing(3),
+        container(
+            row![
+                cell(
+                    "humidity",
+                    Mark::humidity(h),
+                    tr("Humidity"),
+                    format!("{h}%")
+                ),
+                cell("wind", wind_icon, tr("Wind"), speed),
+                cell("daylight", sun, label, value)
+            ]
+            .align_y(Alignment::Center)
+            .spacing(3)
+            .mirrored(i18n::rtl()),
+        )
+        .id(Id::new("facts-row")),
     )
 }
 fn glyph<'a>(a: &Weather, code: u8, day: bool, size: f32) -> El<'a> {
@@ -832,24 +846,27 @@ fn hourly<'a>(a: &Weather, f: &Forecast, layout: ForecastLayout) -> El<'a> {
     let day = column![title(range, 14.)]
         .width(Fill)
         .align_x(Alignment::Center);
-    let controls = row![
-        icon(
-            "chevron-left",
-            &tr("Previous hours"),
-            "prev",
-            Msg::Move(false),
-            a.hour > 0
-        ),
-        day,
-        icon(
-            "chevron-right",
-            &tr("Next hours"),
-            "next",
-            Msg::Move(true),
-            a.hour + n < 24
-        )
-    ]
-    .align_y(Alignment::Center);
+    let controls = container(
+        row![
+            icon(
+                "navigation.back",
+                &tr("Previous hours"),
+                "prev",
+                Msg::Move(false),
+                a.hour > 0
+            ),
+            day,
+            icon(
+                "navigation.forward",
+                &tr("Next hours"),
+                "next",
+                Msg::Move(true),
+                a.hour + n < 24
+            )
+        ]
+        .align_y(Alignment::Center),
+    )
+    .id(Id::new("hourly-controls"));
     let gap = if layout.mode == Mode::Tabs { 4. } else { 8. };
     container(panel(column![controls, r].spacing(gap + room / 6.)))
         .id(Id::new("hourly-panel"))
@@ -869,11 +886,14 @@ fn week<'a>(a: &Weather, f: &Forecast, layout: ForecastLayout) -> El<'a> {
             i18n::day_number(d.time[i] + 43200, &tz)
         );
         let mut r = row![
-            container(title(date, text_size)).width(63),
-            glyph(a, d.weather_code[i], true, glyph_size)
+            container(title(date, text_size))
+                .width(63)
+                .id(Id::new("daily-date")),
+            container(glyph(a, d.weather_code[i], true, glyph_size)).id(Id::new("daily-glyph"))
         ]
         .spacing(5)
-        .align_y(Alignment::Center);
+        .align_y(Alignment::Center)
+        .mirrored(i18n::rtl());
         if layout.daily >= 357. {
             r = r.push(container(fine(condition(d.weather_code[i], true).1)).width(Fill))
         } else {

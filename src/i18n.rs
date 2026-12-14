@@ -124,6 +124,14 @@ pub(crate) fn tr(source: &str) -> String {
         "Sunrise" => "weather-sunrise",
         "Sunset" => "weather-sunset",
         "Daylight" => "weather-daylight",
+        "N" => "weather-direction-n",
+        "NE" => "weather-direction-ne",
+        "E" => "weather-direction-e",
+        "SE" => "weather-direction-se",
+        "S" => "weather-direction-s",
+        "SW" => "weather-direction-sw",
+        "W" => "weather-direction-w",
+        "NW" => "weather-direction-nw",
         "Previous hours" => "weather-previous-hours",
         "Next hours" => "weather-next-hours",
         "Precipitation %" => "weather-precipitation-percent",
@@ -367,6 +375,7 @@ mod tests {
             assert_eq!(tr("Done"), "Fertig");
             assert_eq!(tr("Weather"), "Wetter");
             assert_eq!(tr("Heavy rain"), "Starker Regen");
+            assert_eq!(tr("NE"), "NO");
             assert!(unsave("Berlin").contains("Berlin"));
             assert_eq!(feels_like("12°"), "Gefühlt \u{2068}12°\u{2069}");
             assert!(forecast_for("Berlin", "Deutschland").contains("Deutschland"));

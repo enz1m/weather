@@ -2,7 +2,7 @@
 <component type="desktop-application">
   <id>org.enzimos.Weather</id>
   <metadata_license>MIT</metadata_license>
-  <project_license>MIT</project_license>
+  <project_license>MIT AND OFL-1.1</project_license>
   <name>Weather</name>
   <name xml:lang="ar">الطقس</name>
   <name xml:lang="de">Wetter</name>

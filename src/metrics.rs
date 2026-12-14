@@ -50,7 +50,7 @@ impl Mark {
         })
     }
 
-    pub fn wind(kmh: f32, bearing: Option<u16>) -> (Self, Option<&'static str>) {
+    pub fn wind(kmh: f32, bearing: Option<u16>) -> (Self, Option<String>) {
         let speed = if kmh < 2. {
             0
         } else if kmh < 20. {
@@ -69,7 +69,8 @@ impl Mark {
         };
         (
             Self::Wind(WindMark { speed, bearing }),
-            DIR.get(usize::from(bearing)).copied(),
+            DIR.get(usize::from(bearing))
+                .map(|&direction| tr(direction)),
         )
     }
 
@@ -265,7 +266,7 @@ mod tests {
             check(Mark::precip(n))
         }
         assert!(keys.iter().all(|&x| x < Marks::new().0.len()));
-        assert_eq!(Mark::wind(20., Some(360)).1, Some("N"));
+        assert_eq!(Mark::wind(20., Some(360)).1.as_deref(), Some("N"));
         assert_eq!(Mark::wind(0., Some(90)).1, None);
         assert_eq!(Mark::wind(40., None).1, None);
     }
