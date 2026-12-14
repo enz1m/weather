@@ -78,6 +78,7 @@ pub struct Weather {
     pub menu: bool,
     pub confirm: bool,
     pub page: Page,
+    info_from: Page,
     pub tab: usize,
     pub hour: usize,
     pub query: String,
@@ -86,7 +87,7 @@ pub struct Weather {
     pub focused: bool,
     pub now: i64,
     pub offline: bool,
-    pub note: Option<String>,
+    pub note: Option<&'static str>,
     pub store_warning: bool,
     pub job: Option<Job>,
     forced_reduce: bool,
@@ -154,6 +155,7 @@ impl Weather {
                 menu: false,
                 confirm: false,
                 page,
+                info_from: Page::Places,
                 tab: 0,
                 hour: 0,
                 query: String::new(),
@@ -218,13 +220,10 @@ impl Weather {
         self.saved.favorites.iter().any(|p| p.id == id)
     }
     pub fn count(&self) -> usize {
-        if self.window.width < 373. {
-            5
-        } else if self.window.width >= 487. && self.window.width < 770. {
-            8
-        } else {
-            6
-        }
+        crate::layout::ForecastLayout::new(self.window).hour_count()
+    }
+    pub fn can_go_back(&self) -> bool {
+        self.page == Page::Info || (self.page == Page::Places && self.saved.current.is_some())
     }
     fn stop(&mut self) {
         self.job = None;
@@ -243,11 +242,11 @@ impl Weather {
         }
         self.stop();
         if self.offline {
-            self.note = Some(crate::i18n::tr(Error::Offline.message()));
+            self.note = Some(Error::Offline.message());
             return;
         }
         if !self.budget.allow(self.now) {
-            self.note = Some(crate::i18n::tr(Error::Traffic.message()));
+            self.note = Some(Error::Traffic.message());
             return;
         }
         self.serial = self.serial.wrapping_add(1);
@@ -257,7 +256,7 @@ impl Weather {
         let live = true;
         match Job::start(self.serial, request, live) {
             Ok(job) => self.job = Some(job),
-            Err(e) => self.note = Some(crate::i18n::tr(e.message())),
+            Err(e) => self.note = Some(e.message()),
         }
     }
     pub fn accept(&mut self, tag: u64, result: Result<Reply, Error>) {
@@ -281,7 +280,7 @@ impl Weather {
                     at: self.now,
                 };
                 if !s.valid() {
-                    self.note = Some(crate::i18n::tr(Error::Format.message()));
+                    self.note = Some(Error::Format.message());
                     return;
                 }
                 self.saved.cache.retain(|old| s.place.id != old.place.id);
@@ -293,7 +292,7 @@ impl Weather {
                 if e == Error::Traffic {
                     self.budget.slow(self.now)
                 }
-                self.note = Some(crate::i18n::tr(e.message()))
+                self.note = Some(e.message())
             }
             _ => {}
         }
@@ -374,26 +373,35 @@ impl Weather {
                 self.saved.reduced = !self.saved.reduced;
                 self.save()
             }
-            Msg::Info => {
+            Msg::Info if self.page != Page::Info => {
+                self.info_from = self.page;
                 self.open(Page::Info);
                 self.local.inspect();
                 task = focus("back")
             }
-            Msg::Back => {
-                self.open(if self.saved.current.is_some() {
-                    Page::Home
-                } else {
-                    Page::Places
-                });
-                task = focus(if self.page == Page::Home {
-                    "star"
-                } else {
-                    "query"
+            Msg::Back if self.can_go_back() => {
+                let from = self.page;
+                let to = match from {
+                    Page::Info => self.info_from,
+                    Page::Places => Page::Home,
+                    Page::Home => unreachable!(),
+                };
+                self.open(to);
+                task = focus(match (from, to, self.offline) {
+                    (Page::Places, Page::Home, _) => "open-places",
+                    (_, Page::Places, false) => "query",
+                    _ => "weather-overflow",
                 })
             }
             Msg::Places => {
-                self.open(Page::Places);
-                task = focus("query")
+                if self.page != Page::Places {
+                    self.open(Page::Places);
+                }
+                task = focus(if self.offline {
+                    "weather-overflow"
+                } else {
+                    "query"
+                })
             }
             Msg::Query(s) if self.page == Page::Places => {
                 self.stop();
@@ -405,7 +413,7 @@ impl Weather {
                     self.results = None;
                     self.start(Request::Find(self.query.trim().to_string()))
                 } else {
-                    self.note = Some(crate::i18n::tr("Enter a city name using 2–64 characters."))
+                    self.note = Some("Enter a city name using 2–64 characters.")
                 }
             }
             Msg::Select(p)
@@ -439,14 +447,10 @@ impl Weather {
                 task = focus("star")
             }
             Msg::Refresh if self.page == Page::Home => {
-                if let Some(p) = &self.saved.current {
-                    if self.saved.selected().is_some_and(|s| s.just_received(t)) {
-                        self.note = Some(crate::i18n::tr(
-                            "Just checked. Try refreshing again in a minute.",
-                        ))
-                    } else {
-                        self.start(Request::Weather(p.clone()))
-                    }
+                if let Some(p) = &self.saved.current
+                    && !self.saved.selected().is_some_and(|s| s.just_received(t))
+                {
+                    self.start(Request::Weather(p.clone()))
                 }
             }
             Msg::Cancel => self.stop(),
@@ -460,9 +464,7 @@ impl Weather {
                         self.note = None;
                         self.save()
                     } else {
-                        self.note = Some(crate::i18n::tr(
-                            "Eight saved places. Remove one to save another.",
-                        ))
+                        self.note = Some("Eight saved places. Remove one to save another.")
                     }
                 }
             }

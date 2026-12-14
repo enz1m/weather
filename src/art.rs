@@ -1,5 +1,9 @@
 //! Only bundled art is parsed. All SVG references resolve inside their own files.
 use iced::widget::svg::Handle;
+pub const POSTCARD_FONTS: [&[u8]; 2] = [
+    include_bytes!("../assets/fonts/Fredoka-500.ttf"),
+    include_bytes!("../assets/fonts/Fredoka-600.ttf"),
+];
 type Pair = [&'static [u8]; 2];
 const IMAGES: [(&str, Pair, Pair); 11] = [
     (
@@ -126,12 +130,23 @@ const IMAGES: [(&str, Pair, Pair); 11] = [
 ];
 pub struct Art {
     glyphs: [[std::cell::OnceCell<Handle>; 2]; 11],
+    pub marks: crate::metrics::Marks,
+    star_filled: std::cell::OnceCell<Handle>,
 }
 impl Art {
     pub fn new() -> Self {
         Self {
             glyphs: Default::default(),
+            marks: crate::metrics::Marks::new(),
+            star_filled: std::cell::OnceCell::new(),
         }
+    }
+    pub fn star_filled(&self) -> Handle {
+        self.star_filled
+            .get_or_init(|| {
+                Handle::from_memory(include_bytes!("../assets/star-filled.svg").as_slice())
+            })
+            .clone()
     }
     pub fn all_animated() -> bool {
         IMAGES

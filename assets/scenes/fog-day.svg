@@ -1,47 +1,20 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="760" height="340" viewBox="0 0 760 340">
-<title>The crossing · fog · day</title>
-<defs>
- <clipPath id="edge"><rect width="760" height="340" rx="36"/></clipPath>
- <linearGradient id="type">
-  <stop stop-color="#253b4b" stop-opacity=".92"/>
-  <stop offset=".23" stop-color="#253b4b" stop-opacity=".84"/>
-  <stop offset=".32" stop-color="#253b4b" stop-opacity=".79"/>
-  <stop offset=".38" stop-color="#253b4b" stop-opacity=".74"/>
-  <stop offset=".42" stop-color="#253b4b" stop-opacity=".68"/>
-  <stop offset=".46" stop-color="#253b4b" stop-opacity=".58"/>
-  <stop offset=".55" stop-color="#253b4b" stop-opacity=".26"/>
-  <stop offset=".60" stop-color="#253b4b" stop-opacity=".12"/>
-  <stop offset=".64" stop-color="#253b4b" stop-opacity=".045"/>
-  <stop offset=".69" stop-color="#253b4b" stop-opacity=".008"/>
-  <stop offset=".73" stop-color="#253b4b" stop-opacity="0"/>
- </linearGradient>
-</defs>
+<title>Coast friends · fog · day</title>
+<defs><clipPath id="edge"><rect width="760" height="340" rx="34"/></clipPath><clipPath id="shower"><rect x="430" y="146" width="330" height="127"/></clipPath></defs>
 <g clip-path="url(#edge)">
-  <path fill="#b8cbc9" d="M0 0H760V340H0Z"/>
-  <circle cx="521" cy="108" r="45" fill="#fff2d2"/>
-  <g>
-  <animateTransform attributeName="transform" type="translate" values="0 0;35 0;0 0" dur="23s" repeatCount="indefinite"/>
-  <path fill="#c6d5cc" d="M293 85C388 61 471 76 548 94Q684 103 761 93L798 130Q488 88 293 109Z"/>
+<rect x="0" y="0" width="760" height="340" rx="0" fill="#edf0e7"/><path d="M335 318q88-81 167-83 62-2 107 8 76-22 151-38v135H335Z" fill="#c7d6cf"/><path d="M359 311Q448 242 507 242q90 0 138-18 45-21 115-19v135H359Z" fill="#a7beb6"/><path d="M0 316q107-17 230-16 129 1 252-43 107-38 278-27v110H0Z" fill="#c0d0cb"/><path d="M0 334Q143 317 292 322q77 4 176-27 93-30 118-29-43 18-79 42 65 21 253-17v49H0Z" fill="#8ca8a1"/><path d="M369 253q77-15 203-9 112 6 188-19v13q-94 24-199 17-106-4-192 7Z" fill="#edf0e7" opacity=".79"/><path d="M441 275q56-14 158-9 73 4 161-16v10q-77 19-163 17-83-4-156 7Z" fill="#edf0e7" opacity=".64"/><g transform="translate(706 272) scale(0.57)">
+<path d="M0-62q4 1 19 28h-8l13 17H7v10H-7v-10h-17l13-17h-8Q-4-61 0-62Z" fill="#677f7b"/>
 </g>
-  <path fill="#9bbab9" d="M192 181L439 134Q532 143 598 191Q691 153 760 157V270H0Z"/>
-  <path fill="#8eaeb1" d="M0 215H760V340H0Z"/>
-  <path fill="#9bbab9" d="M451 209L462 71H473L481 209Z"/>
-  <path fill="none" stroke="#57767e" stroke-width="5" opacity="0.6" stroke-linecap="round" stroke-linejoin="round" d="M290 207Q423 183 467 73Q512 151 622 184"/>
-  <path fill="#cedbd6" opacity="0.27" d="M200 201Q354 163 506 186Q661 209 760 163V224H220Z"/>
-  <path fill="#96584a" d="M610 226L624 47H645L659 226Z"/>
-  <path fill="none" stroke="#775455" stroke-width="7" opacity="1" stroke-linecap="round" stroke-linejoin="round" d="M250 221Q566 203 633 55Q680 149 783 161"/>
-  <path fill="none" stroke="#6e6162" stroke-width="3" opacity="0.85" stroke-linecap="round" stroke-linejoin="round" d="M466 195V180M507 194V166M551 192V143M592 192V109M676 191V109M725 189V142"/>
-  <path fill="#4a5d5f" d="M248 212L760 178V192L229 224Z"/>
-  <circle cx="634" cy="44" r="4" fill="#ff846b"/>
-  <g>
-  <animateTransform attributeName="transform" type="translate" values="0 0;-30 2;0 0" dur="25s" repeatCount="indefinite"/>
-  <path fill="#d9e1d6" opacity="0.79" d="M268 198C410 224 477 178 578 201Q690 227 837 194V236H300Z"/>
+<circle cx="681" cy="62" r="3.8" fill="#f8f6e8"/><circle cx="715" cy="84" r="3.2" fill="#faf7ed"/><path d="M383 171h55m-14-13h26m223-24h52" fill="none" stroke="#ffffff" stroke-width="3.3" stroke-linecap="round" stroke-linejoin="round" opacity=".56"/>
+
+<g data-bounds="475 28 240 246">
+<animateTransform attributeName="transform" type="translate" values="0 0;0 -5;0 0" dur="5s" repeatCount="indefinite"/>
+<g transform="translate(478 41) scale(1.43)">
+<path d="M33 109C14 109 10 92 14 81c4-11 14-16 27-16 8-20 23-32 44-31 22 0 36 14 40 33 18-1 30 8 31 21 0 12-10 21-25 21Z" fill="#e6f4f3" stroke="#334157" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M56 59q10-12 23-12" fill="none" stroke="#ffffff" stroke-width="3.7" stroke-linecap="round" stroke-linejoin="round" opacity=".62"/><ellipse cx="66" cy="87" rx="6" ry="3.2" fill="#f29bac"/><ellipse cx="104" cy="87" rx="6" ry="3.2" fill="#f29bac"/><g transform="translate(85 82)">
+<path d="M-15 -1q4 4 8 0m14 0q4 4 8 0" fill="none" stroke="#334157" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+</g><g transform="translate(85 82)">
+<path d="M-3 5q3 -2 6 0" fill="none" stroke="#334157" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+</g><path d="M46 123h50m15 0h14m-68 13h63" fill="none" stroke="#334157" stroke-width="3.1" stroke-linecap="round" stroke-linejoin="round"/>
 </g>
-  <path fill="#487078" d="M0 182L268 240L420 267L416 278H282L440 340H0Z M760 261L684 278L580 300L760 302Z"/>
-  <g>
-  <animateTransform attributeName="transform" type="translate" values="0 0;40 0;0 0" dur="23s" repeatCount="indefinite"/>
-  <path fill="#dbe8da" opacity="0.55" d="M320 281Q420 249 498 257T801 265V286L681 263L421 281Z"/>
 </g>
-  <rect width="760" height="340" fill="url(#type)"/>
-</g>
-</svg>
+</g></svg>

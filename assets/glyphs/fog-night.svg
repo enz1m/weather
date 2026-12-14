@@ -1,8 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
-<title>fog night</title>
-<g transform="translate(6 7) scale(1)">
-  <path fill="#507ca4" d="M12 34A12 12 0 0 1 11 10A17 17 0 0 1 43 14A10 10 0 0 1 43 34Z"/>
-  <path fill="#94aec8" d="M1 26Q-2 13 11 10A17 17 0 0 1 43 14Q54 14 52 25L17 26Z"/>
-</g>
-<path fill="none" stroke="#507ca4" stroke-width="4.6" opacity="1" stroke-linecap="round" stroke-linejoin="round" d="M9 47H54M21 56H47"/>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 164 160"><title>fog night</title><path d="M33 109C14 109 10 92 14 81c4-11 14-16 27-16 8-20 23-32 44-31 22 0 36 14 40 33 18-1 30 8 31 21 0 12-10 21-25 21Z" fill="#cbd8e9" stroke="#334157" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M56 59q10-12 23-12" fill="none" stroke="#ffffff" stroke-width="3.7" stroke-linecap="round" stroke-linejoin="round" opacity=".62"/><ellipse cx="66" cy="87" rx="6" ry="3.2" fill="#f29bac"/><ellipse cx="104" cy="87" rx="6" ry="3.2" fill="#f29bac"/><g transform="translate(85 82)">
+<path d="M-15 -1q4 4 8 0m14 0q4 4 8 0" fill="none" stroke="#334157" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+</g><g transform="translate(85 82)">
+<path d="M-3 5q3 -2 6 0" fill="none" stroke="#334157" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+</g><path d="M46 123h50m15 0h14m-68 13h63" fill="none" stroke="#334157" stroke-width="3.1" stroke-linecap="round" stroke-linejoin="round"/></svg>

@@ -1,48 +1,22 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="760" height="340" viewBox="0 0 760 340">
-<title>Beacon · clear · day</title>
-<defs>
- <clipPath id="edge"><rect width="760" height="340" rx="36"/></clipPath>
- <linearGradient id="type">
-  <stop stop-color="#103249" stop-opacity=".92"/>
-  <stop offset=".23" stop-color="#103249" stop-opacity=".84"/>
-  <stop offset=".32" stop-color="#103249" stop-opacity=".79"/>
-  <stop offset=".38" stop-color="#103249" stop-opacity=".74"/>
-  <stop offset=".42" stop-color="#103249" stop-opacity=".68"/>
-  <stop offset=".46" stop-color="#103249" stop-opacity=".58"/>
-  <stop offset=".55" stop-color="#103249" stop-opacity=".26"/>
-  <stop offset=".60" stop-color="#103249" stop-opacity=".12"/>
-  <stop offset=".64" stop-color="#103249" stop-opacity=".045"/>
-  <stop offset=".69" stop-color="#103249" stop-opacity=".008"/>
-  <stop offset=".73" stop-color="#103249" stop-opacity="0"/>
- </linearGradient>
-</defs>
+<title>Coast friends · clear · day</title>
+<defs><clipPath id="edge"><rect width="760" height="340" rx="34"/></clipPath><clipPath id="shower"><rect x="430" y="146" width="330" height="127"/></clipPath></defs>
 <g clip-path="url(#edge)">
-  <path fill="#75c2da" d="M0 0H760V340H0Z"/>
-  <circle cx="560" cy="94" r="58" fill="#ffe18a"/>
-  <g>
-  <animateTransform attributeName="transform" type="translate" values="0 0;28 -7;0 0" dur="14s" repeatCount="indefinite"/>
-  <path fill="none" stroke="#324857" stroke-width="4" opacity="1" stroke-linecap="round" stroke-linejoin="round" d="M402 136Q413 135 419 144Q422 134 434 130 M448 109Q455 108 460 114Q463 105 472 104"/>
-</g>
-  <path fill="#98c4bf" d="M0 171L301 166Q353 145 421 190L483 203Q529 176 557 186L608 190L682 153L762 177V273H0Z"/>
-  <path fill="#548d9d" d="M0 133L293 161L357 173L414 202L525 222H760V275H0Z"/>
-  <path fill="#3a9caa" d="M0 222H760V340H0Z"/>
-  <path fill="#305968" d="M582 246L610 237L635 214L663 210L666 194L760 174V246Z"/>
-  <path fill="#7ca244" d="M629 220Q651 186 714 184L762 149V184L716 203L667 200Z"/>
-  <g transform="translate(665 199) scale(1)">
-  <path fill="#fff4d4" d="M-20 0L-12 -76H11L20 0Z"/>
-  <path fill="#eb5735" d="M-16 -34L-14 -52H14L16 -34Z M-20 -74V-80H-11V-98H11V-80H20V-74Z M-17 -98L0 -111L17 -98Z"/>
-  <path fill="#313f54" d="M-8 -82V-94H7V-82Z"/>
-  <path fill="#39445d" d="M-4 -7V-20H4V-7Z"/>
-</g>
-  <g>
-  <animateTransform attributeName="transform" type="translate" values="0 0;-16 0;0 0" dur="19s" repeatCount="indefinite"/>
-  <g transform="translate(473 273) scale(1)">
-  <path fill="#fff8de" d="M4 -79V-16H41Z M-4 -60L-35 -16H-4Z"/>
-  <path fill="#c94035" d="M-48 -11H48L35 0H-31Z"/>
+<rect x="0" y="0" width="760" height="340" rx="0" fill="#ffe9d4"/><path d="M350 288Q440 197 499 188q39-8 74 13 54-84 99-84 45 0 88 52V340H350Z" fill="#edbb98"/><path d="M359 311Q448 242 507 242q90 0 138-18 45-21 115-19v135H359Z" fill="#81a68c"/><path d="M0 316q107-17 230-16 129 1 252-43 107-38 278-27v110H0Z" fill="#91c5b7"/><path d="M0 334Q143 317 292 322q77 4 176-27 93-30 118-29-43 18-79 42 65 21 253-17v49H0Z" fill="#64947d"/><g transform="translate(726 265) scale(1.03)">
+<path d="M0-62q4 1 19 28h-8l13 17H7v10H-7v-10h-17l13-17h-8Q-4-61 0-62Z" fill="#3f7367"/>
+</g><g transform="translate(680 264) scale(0.68)">
+<path d="M0-62q4 1 19 28h-8l13 17H7v10H-7v-10h-17l13-17h-8Q-4-61 0-62Z" fill="#3f7367"/>
+</g><g transform="translate(631 266) scale(0.82)">
+<path d="M-24 0v-24l20-21 25 20V0Z" fill="#e5aa8b"/><path d="M-30-23-8-49H8l22 24h-8L-5-42l-19 19Z" fill="#986b65"/><rect x="-15" y="-19" width="10" height="9" rx="2" fill="#ffe2a1"/><rect x="3" y="-15" width="8" height="15" rx="2" fill="#986b65"/>
+</g><path d="M467 290q20-6 42-2m50 6q14-5 31-3m50 6q18-6 31-3" fill="none" stroke="#3f7367" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" opacity=".52"/>
+<circle cx="681" cy="62" r="3.8" fill="#f8f6e8"/><circle cx="715" cy="84" r="3.2" fill="#faf7ed"/>
+
+<g data-bounds="475 28 240 246">
+<animateTransform attributeName="transform" type="translate" values="0 0;0 -6;0 0" dur="7s" repeatCount="indefinite"/>
+<g transform="translate(478 41) scale(1.43)">
+<path d="M82 13v11m0 118v-11m-65-53h11m108 0h11m-111-44 8 8m76 76 8 8m0-92-8 8m-76 76-8 8" fill="none" stroke="#cc8b52" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="82" cy="78" r="42" fill="#ffda85" stroke="#334157" stroke-width="4"/><path d="M57 55q11-12 24-12" fill="none" stroke="#ffedba" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="63" cy="86" rx="6" ry="3.2" fill="#f29bac"/><ellipse cx="101" cy="86" rx="6" ry="3.2" fill="#f29bac"/><circle cx="71" cy="80" r="2.9" fill="#334157"/><circle cx="93" cy="80" r="2.9" fill="#334157"/><g transform="translate(82 81)">
+<path d="M-4 3q4 6 8 0" fill="none" stroke="#334157" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
 </g>
 </g>
-  <path fill="none" stroke="#a4dfdc" stroke-width="2" opacity="0.28" stroke-linecap="round" stroke-linejoin="round" d="M567 272h25M438 300h41M635 322h37"/>
-  <path fill="#1c4853" d="M0 164Q228 212 336 281L435 340H0Z M760 272L711 291L690 309L599 340H760Z"/>
-  <rect width="760" height="340" fill="url(#type)"/>
 </g>
-</svg>
+</g></svg>

@@ -1,7 +1,13 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
-<title>cloud night</title>
-<g transform="translate(6 14) scale(1)">
-  <path fill="#507ca4" d="M12 34A12 12 0 0 1 11 10A17 17 0 0 1 43 14A10 10 0 0 1 43 34Z"/>
-  <path fill="#94aec8" d="M1 26Q-2 13 11 10A17 17 0 0 1 43 14Q54 14 52 25L17 26Z"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 164 160"><title>cloud night</title><g transform="translate(60 -2) scale(.56)">
+<path d="M33 109C14 109 10 92 14 81c4-11 14-16 27-16 8-20 23-32 44-31 22 0 36 14 40 33 18-1 30 8 31 21 0 12-10 21-25 21Z" fill="#a5b6d2" stroke="#334157" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M56 59q10-12 23-12" fill="none" stroke="#ffffff" stroke-width="3.7" stroke-linecap="round" stroke-linejoin="round" opacity=".62"/><ellipse cx="66" cy="87" rx="6" ry="3.2" fill="#f29bac"/><ellipse cx="104" cy="87" rx="6" ry="3.2" fill="#f29bac"/><g transform="translate(85 82)">
+<path d="M-15 -1q4 4 8 0m14 0q4 4 8 0" fill="none" stroke="#334157" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+</g><g transform="translate(85 82)">
+<path d="M-3 5q3 -2 6 0" fill="none" stroke="#334157" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
 </g>
-</svg>
+</g><g transform="translate(1 15) scale(.94)">
+<path d="M33 106C14 106 9 88 16 75c5-10 15-15 26-15 5-24 24-39 47-37 23 1 42 21 43 47 15 0 25 9 25 19 0 10-8 17-22 17Z" fill="#c8d3e6" stroke="#334157" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M56 59q10-12 23-12" fill="none" stroke="#ffffff" stroke-width="3.7" stroke-linecap="round" stroke-linejoin="round" opacity=".62"/><ellipse cx="66" cy="87" rx="6" ry="3.2" fill="#f29bac"/><ellipse cx="104" cy="87" rx="6" ry="3.2" fill="#f29bac"/><g transform="translate(85 82)">
+<path d="M-15 -1q4 4 8 0m14 0q4 4 8 0" fill="none" stroke="#334157" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+</g><g transform="translate(85 82)">
+<path d="M-3 5q3 -2 6 0" fill="none" stroke="#334157" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+</g></svg>

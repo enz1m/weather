@@ -1,8 +1,9 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
-<title>clear night</title>
-<g transform="translate(33 32) scale(0.505)">
-  <path fill="#ffe4a4" d="M8 -41A42 42 0 1 0 40 13A37 37 0 0 1 8 -41Z"/>
-  <path fill="none" stroke="#ad621b" stroke-width="7" opacity="1" stroke-linecap="round" stroke-linejoin="round" d="M8 -41A42 42 0 1 0 40 13A37 37 0 0 1 8 -41Z"/>
-</g>
-<path fill="#deb063" d="M47 8L50 16L57 19L50 22L47 30L44 22L36 19L44 16Z"/>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 164 160"><title>clear night</title><path d="M103 25C82 28 68 45 68 65c0 25 24 44 49 37 10-3 18-11 24-20-2 28-23 50-52 50-33 0-58-25-58-56 0-34 29-59 61-55 4 1 8 2 11 4Z" fill="#f7e3ae" stroke="#334157" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M48 53q5-10 14-16" fill="none" stroke="#fff4d5" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="67" cy="113" rx="6" ry="3.2" fill="#f29bac"/><ellipse cx="105" cy="113" rx="6" ry="3.2" fill="#f29bac"/><g transform="translate(86 108)">
+<path d="M-15 -1q4 4 8 0m14 0q4 4 8 0" fill="none" stroke="#334157" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+</g><g transform="translate(86 108)">
+<path d="M-3 5q3 -2 6 0" fill="none" stroke="#334157" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+</g><g transform="translate(123 47) scale(1.1)">
+<path d="M0 -8Q2 -2 8 0Q2 2 0 8Q-2 2 -8 0Q-2 -2 0 -8Z" fill="#eee8ff"/>
+</g><g transform="translate(147 63) scale(0.65)">
+<path d="M0 -8Q2 -2 8 0Q2 2 0 8Q-2 2 -8 0Q-2 -2 0 -8Z" fill="#c4d2f3"/>
+</g></svg>

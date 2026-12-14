@@ -1,8 +1,3 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
-<title>storm night</title>
-<g transform="translate(6 7) scale(1)">
-  <path fill="#507ca4" d="M12 34A12 12 0 0 1 11 10A17 17 0 0 1 43 14A10 10 0 0 1 43 34Z"/>
-  <path fill="#94aec8" d="M1 26Q-2 13 11 10A17 17 0 0 1 43 14Q54 14 52 25L17 26Z"/>
-</g>
-<path fill="#fba936" d="M31 29L19 47H30L26 61L46 39H35L41 29Z"/>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 164 160"><title>storm night</title><path d="M33 106C14 106 9 88 16 75c5-10 15-15 26-15 5-24 24-39 47-37 23 1 42 21 43 47 15 0 25 9 25 19 0 10-8 17-22 17Z" fill="#cbb9ef" stroke="#334157" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M56 59q10-12 23-12" fill="none" stroke="#ffffff" stroke-width="3.7" stroke-linecap="round" stroke-linejoin="round" opacity=".62"/><ellipse cx="66" cy="87" rx="6" ry="3.2" fill="#f29bac"/><ellipse cx="104" cy="87" rx="6" ry="3.2" fill="#f29bac"/><circle cx="74" cy="81" r="2.9" fill="#334157"/><circle cx="96" cy="81" r="2.9" fill="#334157"/><g transform="translate(85 82)">
+<path d="M-2 5a2 2 0 1 0 4 0a2 2 0 1 0 -4 0" fill="none" stroke="#334157" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+</g><path d="m90 101-26 35h18l-7 22 31-37H89l10-20Z" fill="#ffc867" stroke="#334157" stroke-width="3.7" stroke-linecap="round" stroke-linejoin="round"/></svg>

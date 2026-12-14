@@ -27,6 +27,10 @@ cargo run --locked -- --check
 
 See [Contributing](CONTRIBUTING.md) for checks and [the changelog](CHANGELOG.md) for releases.
 
+## Illustration assets
+
+The original **Coast Friends** SVGs are bundled and rendered locally; regenerate the 22 postcard scenes and 22 forecast glyphs with <code>python3 tools/draw-weather.py</code>. Weather uses the enzimOS lock screen’s rounded [Fredoka](https://github.com/enz1m/enzimos-shell/blob/f4787ba3716441b6a7abe241bb293bf507134356/docs/login-personalization.md) only on postcard text. The exact bundled 500/600 faces are from [the shell’s pinned font bundle](https://github.com/enz1m/enzimos-shell/tree/f4787ba3716441b6a7abe241bb293bf507134356/shell/assets/lock-fonts) under the [SIL Open Font License](assets/fonts/Fredoka-OFL.txt). Other text uses the regular framework font; glyphs outside the postcard subset can fall back to installed fonts.
+
 ## License
 
 [MIT](LICENSE)

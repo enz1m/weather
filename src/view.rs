@@ -1,27 +1,34 @@
 //! The illustrated sky is local artwork. Temperature, condition and controls are native widgets.
 use crate::{
     app::{Credit, Msg, Page, Weather},
-    i18n::{self, tr},
+    layout::{ForecastLayout, Mode, SPLIT_GAP, gutter},
+    metrics::Mark,
     model::*,
+};
+use enzui_core::{
+    action_overflow::Descriptor,
+    semantics::{Role, Semantics, Toggle},
 };
 use enzui_widgets::{
     action_bar::ActionItem,
     app_shell::{ShellLayout, ShellTokens, enz_app_shell},
     button::{ButtonKind as Kind, ButtonSize, enz_button},
-    icon::{IconTone, enz_icon},
+    focus_button::{FocusStatus, focus_button},
+    icon::{IconTone, enz_icon, enz_icon_from_handle},
     link::{LinkSize, enz_link},
+    list_row_surface::enz_list_row_surface,
     scroll_view::enz_scroll_view,
     text_field::{TextFieldSize, enz_text_field_owned},
     theme_lookup::palette,
     title_bar::enz_title_bar,
-    toolbar_icon::enz_toolbar_icon,
+    toolbar_icon::{ToolbarIconTokens, enz_toolbar_icon},
     view_switcher::{SwitcherPage, enz_view_switcher},
 };
 use iced::{
     Alignment, Color, Element, Fill, Font, Length,
     advanced::widget::Id,
     font,
-    widget::{Space, column, container, row, rule, stack, svg, text},
+    widget::{Space, button, column, container, rich_text, row, rule, span, stack, svg, text},
 };
 type El<'a> = Element<'a, Msg>;
 fn title<'a>(s: impl Into<String>, size: f32) -> El<'a> {
@@ -64,22 +71,22 @@ fn panel<'a>(content: impl Into<El<'a>>) -> El<'a> {
         })
         .into()
 }
-fn btn<'a>(s: impl Into<String>, id: &'static str, msg: Msg, accent: bool) -> El<'a> {
-    enz_button(s.into(), msg)
+fn btn<'a>(s: &str, id: &'static str, msg: Msg, accent: bool) -> El<'a> {
+    enz_button(s.to_owned(), msg)
         .kind(if accent { Kind::Accent } else { Kind::Ghost })
         .size(ButtonSize::Lg)
         .id(Id::new(id))
         .into_element()
 }
-fn icon<'a>(glyph: String, label: String, id: &'static str, msg: Msg, on: bool) -> El<'a> {
+fn icon<'a>(glyph: &'static str, label: &str, id: &'static str, msg: Msg, on: bool) -> El<'a> {
     enz_toolbar_icon(glyph, msg)
-        .aria_label(label.clone())
+        .aria_label(label.to_owned())
         .tooltip(label.to_owned())
         .enabled(on)
         .id(Id::new(id))
         .into_element()
 }
-fn credit<'a>(a: &Weather, c: Credit, name: impl Into<String>, id: &'static str) -> El<'a> {
+fn credit<'a>(a: &Weather, c: Credit, name: &'static str, id: &'static str) -> El<'a> {
     enz_link(name, c.url(), move |_| Msg::Link(c))
         .size(LinkSize::Sm)
         .enabled(!a.offline)
@@ -96,99 +103,163 @@ fn footer(a: &Weather) -> El<'_> {
             credit(a, Credit::Licence, "CC BY 4.0", "licence")
         ]
         .align_y(Alignment::Center)
-        .spacing(7)
-        .mirrored(i18n::rtl()),
+        .spacing(7),
     )
     .center_x(Fill)
     .padding([6, 0])
     .into()
 }
+fn pinned<'a>(id: &'static str, control: impl Fn() -> El<'a> + 'a) -> ActionItem<'a, Msg> {
+    ActionItem::new(Descriptor::new(id).pinned(), move || {
+        container(control()).center(32.).into()
+    })
+}
+
 pub fn root(a: &Weather) -> El<'_> {
     enz_app_shell(move || body(a))
         .layout(ShellLayout::TitlebarContent)
         .tokens(ShellTokens::default().gap(0.))
         .titlebar(move || {
-            let items = vec![
-                ActionItem::icon("weather.places", "search", tr("Find a city"), Msg::Places),
+            let mut items = Vec::new();
+            if a.page == Page::Home
+                && let Some(place) = &a.saved.current
+            {
+                items.push(pinned("weather.favorite", move || {
+                    favorite(a, a.favorite(place.id))
+                }));
+                items.push(pinned("weather.refresh", move || {
+                    if a.job.is_some() {
+                        icon("x", "Cancel forecast refresh", "cancel", Msg::Cancel, true)
+                    } else {
+                        icon(
+                            "refresh-cw",
+                            "Refresh forecast",
+                            "refresh",
+                            Msg::Refresh,
+                            !a.offline,
+                        )
+                    }
+                }));
+                items.push(pinned("weather.places", move || {
+                    icon("search", "Find a city", "open-places", Msg::Places, true)
+                }));
+            }
+            items.extend([
                 ActionItem::icon(
                     "weather.units",
                     "thermometer",
-                    tr(if a.saved.us {
+                    if a.saved.us {
                         "Use °C & km/h"
                     } else {
                         "Use °F & mph"
-                    }),
+                    },
                     Msg::Units,
                 ),
                 ActionItem::icon(
                     "weather.motion",
                     "wind",
-                    tr(if a.saved.reduced {
+                    if a.saved.reduced {
                         "Follow system motion"
                     } else {
                         "Reduce motion"
-                    }),
+                    },
                     Msg::Reduce,
                 ),
                 ActionItem::icon(
                     "weather.info",
                     "info",
-                    tr(if a.local.state == crate::center::State::Active {
+                    if a.local.state == crate::center::State::Active {
                         "Data & privacy · Agent access on"
                     } else {
                         "Data & privacy"
-                    }),
+                    },
                     Msg::Info,
                 ),
-            ];
-            enz_title_bar()
-                .title(tr("Weather"))
+            ]);
+            let mut bar = enz_title_bar()
                 .actions(items, Msg::Menu)
-                .action_inline_limit(1)
+                .action_inline_limit(0)
                 .overflow_open(a.menu)
                 .action_dismiss(Msg::HideMenu)
                 .action_menu_id_prefix("weather-menu")
                 .action_overflow_trigger_id(Id::new("weather-overflow"))
-                .id("weather-titlebar")
-                .into_element()
+                .id("weather-titlebar");
+
+            if a.can_go_back() {
+                bar = bar.leading(
+                    enz_toolbar_icon("chevron-left", Msg::Back)
+                        .size(30., 16.)
+                        .hover_fill_inset(2.)
+                        .label("Back")
+                        .id(Id::new("back"))
+                        .into_element(),
+                );
+            }
+
+            match (a.page, &a.saved.current) {
+                (Page::Home, Some(p)) => {
+                    let emphasized = Font {
+                        weight: font::Weight::Semibold,
+                        ..Font::default()
+                    };
+                    let ink = palette(&a.theme()).text_muted;
+                    let location: iced::widget::text::Rich<'_, (), Msg> = rich_text![
+                        span(p.name.clone()).font(emphasized).size(16.),
+                        span("  "),
+                        span(p.country.clone()).size(12.).color(ink)
+                    ]
+                    .width(Fill)
+                    .wrapping(text::Wrapping::None)
+                    .ellipsis(text::Ellipsis::End);
+                    let location = container(location)
+                        .id(Id::new("location-title"))
+                        .width(Fill);
+                    let full = format!("{}, {}", p.name, p.country);
+                    if full.chars().count() > 19 {
+                        bar = bar.push(
+                            iced::widget::tooltip(
+                                location,
+                                container(text(full).size(12.))
+                                    .width(Length::Shrink.max(260.))
+                                    .padding(8.),
+                                iced::widget::tooltip::Position::Bottom,
+                            )
+                            .style(container::rounded_box),
+                        );
+                    } else {
+                        bar = bar.push(location);
+                    }
+                    bar.fluid_content(62.).into_element()
+                }
+                (Page::Info, _) => bar.title("Data & privacy").into_element(),
+                (_, _) => bar.title("Find a city").into_element(),
+            }
         })
         .on_close(Msg::Close)
         .on_window_gesture(Msg::Window)
         .into_element()
 }
-// Keep edge controls clear of the native scrollbar's independent hit target.
-// Both the SVG and its native text layer use this same content rectangle.
-fn gutter() -> f32 {
-    enzui_theme::text_defaults::scrollbar()
-        .normalized()
-        .hit_width
-        .max(14.)
-}
-fn column_width(a: &Weather, wide: bool) -> f32 {
-    let available = a.window.width - 2. * gutter();
-    if wide {
-        (available.min(1016.) - 20.) / 2.
-    } else {
-        available.min(512.)
-    }
-}
+
 fn body(a: &Weather) -> El<'_> {
     let mut main = column![].spacing(9).width(Fill);
     if a.store_warning {
-        main = main.push(sub(tr("Session only · local storage unavailable")))
+        main = main.push(sub("Session only · local storage unavailable"))
     }
     if a.offline {
-        main = main.push(sub(tr("Offline mode · saved forecasts only")))
+        main = main.push(sub("Offline mode · saved forecasts only"))
     }
-    let wide = a.window.width >= 770. && a.page == Page::Home;
+    let layout = ForecastLayout::new(a.window);
+    let content_width = if a.page == Page::Home {
+        layout.total
+    } else {
+        ForecastLayout::page_width(a.window)
+    };
     main = main.push(match a.page {
         Page::Places => places(a),
         Page::Info => info(a),
-        Page::Home => home(a, wide),
+        Page::Home => home(a, layout),
     });
-    let content =
-        container(container(main).width(Length::Fill.max(if wide { 1016. } else { 512. })))
-            .center_x(Fill);
+    let content = container(container(main).width(Length::Fill.max(content_width))).center_x(Fill);
     let id = match a.page {
         Page::Home => "forecast-view",
         Page::Info => "info-view",
@@ -196,7 +267,12 @@ fn body(a: &Weather) -> El<'_> {
     };
     let scroll = enz_scroll_view(content)
         .id(Id::new(id))
-        .insets(gutter(), gutter(), 5., 5.)
+        .insets(
+            gutter(),
+            gutter(),
+            if a.page == Page::Home { 1. } else { 6. },
+            5.,
+        )
         .into_element();
     column![scroll, footer(a)].height(Fill).into()
 }
@@ -204,58 +280,50 @@ fn center_panel(a: &Weather) -> Option<El<'_>> {
     use crate::center::State;
     let (label, button, enable) = match a.local.state {
         State::Hidden => return None,
-        State::Off => (tr("Agent access · Off"), tr("Allow requests"), true),
-        State::Connecting => (tr("Connecting…"), tr("Cancel"), false),
-        State::Active => (tr("Agent access · On"), tr("Turn off"), false),
-        State::Lost => (tr("Disconnected"), tr("Retry"), true),
+        State::Off => ("Agent access · Off", "Allow requests", true),
+        State::Connecting => ("Connecting…", "Cancel", false),
+        State::Active => ("Agent access · On", "Turn off", false),
+        State::Lost => ("Disconnected", "Retry", true),
     };
     let action = btn(button, "agent-access", Msg::Share(enable), false);
     Some(panel(column![
         row![title(label,14.),Space::new().width(Fill),action].align_y(Alignment::Center),
-        sub(tr("MCP Center asks before each read. Agents get this forecast, not place names or coordinates. They may send it elsewhere.")),
-        sub(tr("Access ends when you switch places or quit."))
+        sub("MCP Center asks before each read. Agents get this forecast, not place names or coordinates. They may send it elsewhere."),
+        sub("Access ends when you switch places or quit.")
     ].spacing(5)))
 }
 fn info(a: &Weather) -> El<'_> {
     let clear = if a.confirm {
         let actions = row![
-            btn(tr("Cancel"), "keep", Msg::Confirm(false), false),
-            btn(tr("Clear all"), "forget", Msg::Forget, true)
+            btn("Cancel", "keep", Msg::Confirm(false), false),
+            btn("Clear all", "forget", Msg::Forget, true)
         ]
         .spacing(8);
         panel(
             column![
-                sub(tr(
-                    "Remove all saved places and forecasts from this device?"
-                )),
+                sub("Remove all saved places and forecasts from this device?"),
                 actions,
             ]
             .spacing(7),
         )
     } else {
         btn(
-            tr("Clear saved places & forecasts…"),
+            "Clear saved places & forecasts…",
             "clear",
             Msg::Confirm(true),
             false,
         )
     };
-    column![
-        row![
-            title(tr("Data & privacy"), 18.),
-            Space::new().width(Fill),
-            btn(tr("Done"), "back", Msg::Back, false)
-        ].align_y(Alignment::Center),
-        ].extend(center_panel(a)).extend([
-        title(tr("Forecasts by Open-Meteo"),15.),
-        sub(tr("Model estimates, not station readings. Values are rounded and converted locally. Times follow the forecast location. Place names come from GeoNames. Data: CC BY 4.0.")),
-        sub(tr("The free service is for noncommercial use. This is not an emergency alert service.")),
-        credit(a, Credit::Terms, tr("Service terms"), "terms"),
+    column![].extend(center_panel(a)).extend([
+        title("Forecasts by Open-Meteo",15.),
+        sub("Model estimates, not station readings. Values are rounded and converted locally. Times follow the forecast location. Place names come from GeoNames. Data: CC BY 4.0."),
+        sub("The free service is for noncommercial use. This is not an emergency alert service."),
+        credit(a, Credit::Terms, "Service terms", "terms"),
         rule::horizontal(1).into(),
-        title(tr("Only when you ask"),15.),
-        sub(tr("Search sends the city name. Choosing a place or refreshing sends its coordinates rounded to two decimals. No GPS, IP lookup or analytics. The service sees your connection address.")),
-        sub(tr(if a.local.state == crate::center::State::Hidden {"Cities and forecasts stay on this device. Refresh manually. A forecast is marked old 30 minutes after download or 45 minutes after model time, whichever comes first. Expired data is hidden."}else{"Weather stores forecasts locally. Refresh manually. A forecast is marked old 30 minutes after download or 45 minutes after model time, whichever comes first. Expired data is hidden."})),
-        sub(tr("Ctrl+F  Find city     Ctrl+R  Refresh     Ctrl+U  Units")),
+        title("Only when you ask",15.),
+        sub("Search sends the city name. Choosing a place or refreshing sends its coordinates rounded to two decimals. No GPS, IP lookup or analytics. The service sees your connection address."),
+        sub(if a.local.state == crate::center::State::Hidden {"Cities and forecasts stay on this device. Refresh manually. A forecast is marked old 30 minutes after download or 45 minutes after model time, whichever comes first. Expired data is hidden."}else{"Weather stores forecasts locally. Refresh manually. A forecast is marked old 30 minutes after download or 45 minutes after model time, whichever comes first. Expired data is hidden."}),
+        sub("Ctrl+F  Find city     Ctrl+R  Refresh     Ctrl+U  Units"),
         clear,
     ]).spacing(11).into()
 }
@@ -266,23 +334,23 @@ fn places(a: &Weather) -> El<'_> {
     let empty = a.results.is_none() && a.saved.favorites.is_empty() && a.saved.current.is_none();
     let mut all = column![].spacing(11);
     if empty {
-        let w = column_width(a, false);
+        let w = ForecastLayout::page_width(a.window);
         let daylight = !palette(&a.theme()).is_dark();
         let pic = scene(
             a,
             "fair",
             daylight,
             w,
-            &tr(if daylight {
+            if daylight {
                 "Sun and cloud over the lake"
             } else {
                 "Moon and cloud over the lake"
-            }),
+            },
         );
         let front = container(
             column![
-                white(tr("Weather"), if w < 345. { 21. } else { 26. }, true),
-                white(tr("Choose a city"), 14., false)
+                postcard("Weather", if w < 345. { 25. } else { 31. }, true, daylight),
+                postcard("Choose a city", 15., false, daylight)
             ]
             .spacing(3),
         )
@@ -290,46 +358,25 @@ fn places(a: &Weather) -> El<'_> {
         .center_y(w * 340. / 760.)
         .width(Fill);
         all = all.push(stack![pic, front]);
-    } else {
-        let mut top =
-            row![title(tr("Places"), 19.), Space::new().width(Fill)].align_y(Alignment::Center);
-        if a.saved.current.is_some() {
-            top = top.push(btn(tr("Done"), "back", Msg::Back, false))
-        }
-        all = all.push(top);
     }
     if !a.offline {
         let action = if a.job.is_some() {
-            enz_button(tr("Cancel"), Msg::Cancel)
+            enz_toolbar_icon("x", Msg::Cancel)
+                .label("Cancel city search")
                 .id(Id::new("cancel"))
-                .kind(Kind::Ghost)
-                .aria_label(tr("Cancel city search"))
         } else {
-            enz_button(tr("Search"), Msg::Submit)
+            enz_toolbar_icon("search", Msg::Submit)
+                .label("Search for this city")
                 .id(Id::new("submit"))
-                .kind(Kind::Accent)
-                .aria_label(tr("Search for this city"))
         }
-        .size(ButtonSize::Lg)
+        .size(30., 16.)
+        .hover_fill_inset(2.)
         .into_element();
-        let field = enz_text_field_owned("", tr("City name"), a.query.clone(), Msg::Query)
+        let field = enz_text_field_owned("", "City name", a.query.clone(), Msg::Query)
             .id(Id::new("query"))
-            .aria_label(tr("City name"))
+            .aria_label("City name")
             .size(TextFieldSize::Lg)
-            .padding_x(5.)
-            .leading(
-                container(
-                    enz_icon("search")
-                        .size(16.)
-                        .tint_theme_tone(IconTone::Muted)
-                        .into_element(),
-                )
-                .padding(if i18n::rtl() {
-                    iced::padding::right(6)
-                } else {
-                    iced::padding::left(6)
-                }),
-            )
+            .padding_x(7.)
             .trailing(action)
             .on_submit(if a.job.is_some() {
                 Msg::Cancel
@@ -339,13 +386,13 @@ fn places(a: &Weather) -> El<'_> {
             .into_element();
         all = all.push(container(field).id(Id::new("search-frame")).width(Fill));
         if empty {
-            all=all.push(sub(tr("Search sends a city name to Open-Meteo. Choose a result to share its rounded city coordinates.")))
+            all=all.push(sub("Search sends a city name to Open-Meteo. Choose a result to share its rounded city coordinates."))
         }
         if a.job.is_some() {
-            all = all.push(sub(tr("Looking up places…")))
+            all = all.push(sub("Looking up places…"))
         }
     }
-    if let Some(note) = &a.note {
+    if let Some(note) = a.note {
         all = all.push(sub(note))
     }
     let search = a.results.is_some();
@@ -354,169 +401,195 @@ fn places(a: &Weather) -> El<'_> {
         if search {
             all = all.push(panel(
                 column![
-                    title(tr("No places found"), 15.),
-                    sub(tr("Check the spelling or try a nearby city."))
+                    title("No places found", 15.),
+                    sub("Check the spelling or try a nearby city.")
                 ]
                 .spacing(4),
             ))
         } else if a.offline {
-            all = all.push(sub(tr(
-                "No saved places. Restart without --offline to search.",
-            )))
+            all = all.push(sub("No saved places. Restart without --offline to search."))
         }
     } else if a.job.is_none() {
-        all = all.push(title(
-            tr(if search { "Choose a city" } else { "Saved" }),
-            14.,
-        ));
-        let mut list = column![].spacing(6);
-        for (i, p) in items.iter().enumerate() {
-            let mut result = row![
+        all = all.push(title(if search { "Choose a city" } else { "Saved" }, 14.));
+        let mut list = column![].spacing(3);
+        for p in items {
+            let content = row![
                 column![title(&p.name, 15.), sub(p.area())]
                     .width(Fill)
-                    .spacing(2)
+                    .spacing(2),
+                enz_icon("chevron-right")
+                    .size(14.)
+                    .tint_theme_tone(IconTone::Muted)
+                    .into_element()
             ]
             .align_y(Alignment::Center)
-            .mirrored(i18n::rtl())
-            .spacing(5);
-            if !search {
-                result = result.push(
+            .spacing(6)
+            .padding([6., 0.]);
+            let city = enz_list_row_surface(content, Msg::Select(p.clone()))
+                .id(Id::from(format!("place-{}", p.id)))
+                .label(format!("Forecast for {}, {}", p.name, p.area()))
+                .outer_gutter(0.)
+                .content_padding(5.)
+                .content_height(true)
+                .into_element();
+            list = list.push(if search {
+                city
+            } else {
+                // Remove and select are siblings, so neither captures the other's press.
+                row![
+                    city,
                     enz_toolbar_icon("star-off", Msg::Remove(p.id))
-                        .aria_label(i18n::unsave(&p.name))
-                        .tooltip(tr("Remove from favorites"))
-                        .id(Id::from(format!("remove-{i}")))
+                        .aria_label(format!("Unsave {}", p.name))
+                        .tooltip("Remove from favorites")
+                        .id(Id::from(format!("remove-{}", p.id)))
                         .into_element(),
-                )
-            }
-            result = result.push(
-                enz_toolbar_icon("navigation.forward", Msg::Select(p.clone()))
-                    .aria_label(i18n::forecast_for(&p.name, &p.area()))
-                    .tooltip(tr("View forecast"))
-                    .id(Id::from(format!("place-{i}")))
-                    .into_element(),
-            );
-            if i > 0 {
-                list = list.push(rule::horizontal(1))
-            }
-            list = list.push(result)
+                ]
+                .align_y(Alignment::Center)
+                .spacing(4)
+                .into()
+            });
         }
         all = all.push(panel(list));
         if search {
-            all = all.push(sub(tr(
+            all = all.push(sub(
                 "Selecting a city sends its rounded coordinates to Open-Meteo.",
-            )))
+            ))
         }
     }
     all.into()
 }
-fn white<'a>(s: impl Into<String>, size: f32, bold: bool) -> El<'a> {
+fn postcard<'a>(s: impl Into<String>, size: f32, bold: bool, day: bool) -> El<'a> {
     text(s.into())
         .size(size)
-        .color(Color::WHITE)
+        .color(if day {
+            Color::from_rgb8(35, 51, 72)
+        } else {
+            Color::from_rgb8(253, 247, 235)
+        })
         .font(Font {
+            family: font::Family::Name("Fredoka"),
             weight: if bold {
                 font::Weight::Semibold
             } else {
-                font::Weight::Normal
+                font::Weight::Medium
             },
             ..Font::default()
         })
         .line_height(text::LineHeight::Relative(1.12))
         .into()
 }
-fn home(a: &Weather, wide: bool) -> El<'_> {
-    let Some(p) = &a.saved.current else {
-        return places(a);
+
+fn favorite<'a>(a: &'a Weather, saved: bool) -> El<'a> {
+    let shape = if saved {
+        enz_icon_from_handle(a.art.star_filled())
+            .size(17.)
+            .into_element()
+    } else {
+        enz_icon("star").size(17.).into_element()
     };
-    let saved = a.favorite(p.id);
-    let active = a.job.is_some();
-    let star_label = tr(if saved {
+    let label = if saved {
         "Remove from favorites"
     } else {
         "Save place"
-    });
-    let star = enz_toolbar_icon("star", Msg::Star)
-        .active(saved)
-        .aria_label(star_label.clone())
-        .tooltip(star_label)
+    };
+    let star = focus_button(shape, Msg::Star)
+        .outset_focus_ring(true)
+        .reduced_motion(a.reduce())
         .id(Id::new("star"))
-        .into_element();
-    let mut head = row![
-        column![title(&p.name, 20.), fine(p.area())]
-            .width(Fill)
-            .spacing(1),
-        star
-    ]
-    .align_y(Alignment::Center)
-    .spacing(6);
-    if active {
-        head = head.push(btn(tr("Cancel"), "cancel", Msg::Cancel, false))
-    } else {
-        head = head.push(icon(
-            "refresh-cw".into(),
-            tr("Refresh forecast"),
-            "refresh",
-            Msg::Refresh,
-            !a.offline,
-        ))
+        .padding(6.5)
+        .semantics(
+            Semantics::new(Role::Button)
+                .label(label)
+                .toggled(if saved { Toggle::True } else { Toggle::False })
+                .default_action(),
+        )
+        .style_focus(|t, state| {
+            let tokens = ToolbarIconTokens::from_palette(&palette(t));
+            let ink = match state {
+                FocusStatus::Pressed => tokens.pressed_background,
+                FocusStatus::Hovered => tokens.hover_background,
+                _ => Color::TRANSPARENT,
+            };
+            button::Style {
+                background: Some(ink.into()),
+                border: iced::border::rounded(15.),
+                text_color: tokens.icon_color,
+                ..Default::default()
+            }
+        });
+    iced::widget::tooltip(
+        star,
+        container(text(label).size(12.)).padding(5),
+        iced::widget::tooltip::Position::Top,
+    )
+    .style(iced::widget::container::rounded_box)
+    .into()
+}
+
+fn home(a: &Weather, layout: ForecastLayout) -> El<'_> {
+    if a.saved.current.is_none() {
+        return places(a);
     }
-    let mut all = column![head].spacing(9);
-    if let Some(note) = &a.note {
+    let active = a.job.is_some();
+    let mut all = column![].spacing(9);
+    if let Some(note) = a.note {
         all = all.push(sub(note))
     }
     let cache = a.saved.selected();
     let Some(s) = cache.filter(|s| s.age(a.now) < EXPIRED) else {
-        let label = tr(if active {
+        let label = if active {
             "Getting the weather…"
         } else if cache.is_some() {
             "Forecast expired"
         } else {
             "No forecast yet"
-        });
+        };
         let mut flow = column![title(label, 17.)].spacing(8);
         if !active {
             flow = flow
-                .push(sub(tr(if a.offline {
+                .push(sub(if a.offline {
                     "Connect to refresh this city."
                 } else {
                     "Refresh, or use search to choose another city."
-                })))
-                .push(btn(tr("Find a city"), "find", Msg::Places, false))
+                }))
+                .push(btn("Find a city", "find", Msg::Places, false))
         }
         return all.push(panel(flow)).into();
     };
-    if active {
-        all = all.push(sub(tr("Updating forecast…")))
-    }
     let f = &s.forecast;
     let tz = f.tz();
     let is_old = s.age(a.now) >= FRESH;
-    let w = column_width(a, wide);
+    let w = layout.current;
     let timestamp = if is_old {
-        i18n::old_forecast(&i18n::time(f.current.time, &tz))
+        format!(
+            "Old forecast  ·  {}",
+            fmt(f.current.time, &tz, "%d %b, %H:%M")
+        )
     } else {
-        i18n::forecast_time(
-            &i18n::date_time(f.current.time, &tz),
-            &i18n::time(f.current.time, &tz),
+        format!(
+            "{}  ·  {} local",
+            fmt(f.current.time, &tz, "%a, %d %b"),
+            fmt(f.current.time, &tz, "%H:%M")
         )
     };
     let updated = if is_old {
-        i18n::saved_at(&i18n::time(s.at, &tz))
+        format!("Saved {}", fmt(s.at, &tz, "%H:%M"))
     } else {
-        i18n::updated_at(&i18n::time(s.at, &tz))
+        format!("Updated {}", fmt(s.at, &tz, "%H:%M"))
     };
     let status =
         row![fine(timestamp), Space::new().width(Fill), fine(updated)].align_y(Alignment::Center);
-    let mut current = if wide || a.tab == 0 {
-        column![hero(a, f, w), status, facts(a, f)]
+    let mut current = if layout.mode != Mode::Tabs || a.tab == 0 {
+        column![hero(a, f, w), status, facts(a, f, layout)]
             .spacing(9)
             .width(Fill)
     } else {
         let c = &f.current;
-        let summary = i18n::current_summary(
-            &temp(c.temperature_2m, a.saved.us),
+        let summary = format!(
+            "{}{}   {}",
+            temp(c.temperature_2m, a.saved.us),
             if a.saved.us { "F" } else { "C" },
-            &condition(c.weather_code, c.is_day == 1).1,
+            condition(c.weather_code, c.is_day == 1).1
         );
         column![
             row![
@@ -524,139 +597,173 @@ fn home(a: &Weather, wide: bool) -> El<'_> {
                 title(summary, 16.)
             ]
             .spacing(7)
-            .align_y(Alignment::Center)
-            .mirrored(i18n::rtl()),
+            .align_y(Alignment::Center),
             status
         ]
         .spacing(4)
         .width(Fill)
     };
-    if wide {
-        current = current.push(hourly(a, f));
-        all.push(
-            row![
-                current,
-                column![title(tr("Seven days"), 16.), week(a, f)]
-                    .spacing(9)
-                    .width(Fill)
-            ]
-            .spacing(20),
-        )
-        .into()
-    } else {
-        let switch = enz_view_switcher(
-            vec![
-                SwitcherPage::new("hours", tr("Hourly")),
-                SwitcherPage::new("days", tr("7 days")),
-            ],
-            a.tab,
-            Msg::Tab,
-        )
-        .tab_id_prefix("forecast")
-        .size(TextFieldSize::Sm)
-        .stretch(true)
-        .aria_label(tr("Forecast view"));
-        all.push(current)
-            .push(switch)
-            .push(if a.tab == 0 { hourly(a, f) } else { week(a, f) })
+    match layout.mode {
+        Mode::Split => {
+            current = current.push(hourly(a, f, layout));
+            all.push(
+                row![
+                    container(current).width(layout.current),
+                    container(column![title("Seven days", 16.), week(a, f, layout)].spacing(9))
+                        .width(Fill),
+                ]
+                .spacing(SPLIT_GAP),
+            )
             .into()
+        }
+        Mode::Stack => all
+            .push(current)
+            .push(hourly(a, f, layout))
+            .push(title("Seven days", 16.))
+            .push(week(a, f, layout))
+            .into(),
+        Mode::Tabs => {
+            let switch = enz_view_switcher(
+                vec![
+                    SwitcherPage::new("hours", "Hourly"),
+                    SwitcherPage::new("days", "7 days"),
+                ],
+                a.tab,
+                Msg::Tab,
+            )
+            .tab_id_prefix("forecast")
+            .size(TextFieldSize::Sm)
+            .stretch(true)
+            .aria_label("Forecast view");
+            all.push(current)
+                .push(switch)
+                .push(if a.tab == 0 {
+                    hourly(a, f, layout)
+                } else {
+                    week(a, f, layout)
+                })
+                .into()
+        }
     }
 }
 fn hero<'a>(a: &'a Weather, f: &Forecast, w: f32) -> El<'a> {
     let c = &f.current;
     let d = &f.daily;
     let us = a.saved.us;
-    let (k, name) = condition(c.weather_code, c.is_day == 1);
+    let day = c.is_day == 1;
+    let (k, name) = condition(c.weather_code, day);
     let small = w < 350.;
     let unit = if us { "F" } else { "C" };
     let t = temp(c.temperature_2m, us);
+    let scale = (w / 380.).clamp(0.79, 1.45);
     let text = column![
         row![
-            white(t, if small { 42. } else { 54. }, true),
-            container(white(unit, if small { 16. } else { 19. }, true))
-                .padding(iced::Padding::ZERO.top(6.))
+            postcard(t, 51. * scale, true, day),
+            container(postcard(unit, 18. * scale, true, day))
+                .padding(iced::Padding::ZERO.top(5. * scale))
         ]
-        .align_y(Alignment::Start)
-        .mirrored(i18n::rtl()),
-        white(&name, if small { 17. } else { 21. }, true),
-        white(
-            i18n::feels_like(&temp(c.apparent_temperature, us)),
-            if small { 12. } else { 14. },
-            false
+        .spacing(2.)
+        .align_y(Alignment::Start),
+        postcard(name, 20. * scale, true, day),
+        postcard(
+            format!("Feels like {}", temp(c.apparent_temperature, us)),
+            14. * scale,
+            false,
+            day
         ),
-        white(
-            i18n::high_low(
-                &temp(d.temperature_2m_max[0], us),
-                &temp(d.temperature_2m_min[0], us)
+        postcard(
+            format!(
+                "H {}    L {}",
+                temp(d.temperature_2m_max[0], us),
+                temp(d.temperature_2m_min[0], us)
             ),
-            if small { 12. } else { 14. },
-            true
+            13. * scale,
+            true,
+            day
         )
     ]
-    .spacing(if small { 3 } else { 5 });
+    .spacing(if small { 3. } else { 5. });
     let front = container(text)
-        .padding([0, if small { 14 } else { 19 }])
+        .padding(iced::Padding::ZERO.left(if small { 13. } else { 19. }))
         .center_y(w * 340. / 760.)
-        .width(Fill);
-    stack![scene(a, k, c.is_day == 1, w, &name), front].into()
+        .width(w * 0.53);
+    container(stack![scene(a, k, day, w, name), front])
+        .id(Id::new("postcard"))
+        .width(Fill)
+        .into()
 }
-fn facts<'a>(a: &Weather, f: &Forecast) -> El<'a> {
-    let cell = |label: String, data: String| {
-        container(
-            column![fine(label), title(data, 14.)]
-                .spacing(2)
-                .align_x(Alignment::Center),
+fn facts<'a>(a: &Weather, f: &Forecast, layout: ForecastLayout) -> El<'a> {
+    let cell = |key: &'static str, glyph, label: &'static str, data: String| {
+        let size = (layout.current / 23.).clamp(14., 18.);
+        let r = container(
+            row![
+                a.art
+                    .marks
+                    .icon(glyph, if layout.current < 350. { 21. } else { 24. }),
+                fine(label)
+            ]
+            .spacing(4)
+            .align_y(Alignment::Center),
         )
-        .center_x(Fill)
+        .id(Id::from(format!("metric-{key}-label")));
+        let r = container(r).center_x(Fill);
+        let val =
+            container(container(title(data, size)).id(Id::from(format!("metric-{key}-value"))))
+                .center_x(Fill);
+        container(column![r, val].spacing(3).width(Fill))
+            .width(Length::FillPortion(1))
+            .id(Id::from(format!("metric-{key}")))
     };
-    let (label, sun) = if f.daily.sunrise[0].is_some_and(|t| t > f.current.time) {
-        (tr("Sunrise"), f.daily.sunrise[0])
-    } else if f.daily.sunset[0].is_some_and(|t| t > f.current.time) {
-        (tr("Sunset"), f.daily.sunset[0])
-    } else {
-        (tr("Sunrise"), f.daily.sunrise[1])
-    };
+    let h = f.current.relative_humidity_2m;
+    let (wind_icon, direction) = Mark::wind(f.current.wind_speed_10m, f.current.wind_direction_10m);
+    let mut speed = wind(f.current.wind_speed_10m, a.saved.us);
+    if let Some(direction) = direction {
+        speed.push(' ');
+        speed.push_str(direction);
+    }
+    let (sun, label, value) = Mark::daylight(f);
     panel(
         row![
-            cell(
-                tr("Humidity"),
-                format!("{}%", f.current.relative_humidity_2m)
-            ),
-            cell(tr("Wind"), wind(f.current.wind_speed_10m, a.saved.us)),
-            cell(label, sun.map_or("—".into(), |t| i18n::time(t, &f.tz())))
+            cell("humidity", Mark::humidity(h), "Humidity", format!("{h}%")),
+            cell("wind", wind_icon, "Wind", speed),
+            cell("daylight", sun, label, value)
         ]
         .align_y(Alignment::Center)
-        .mirrored(i18n::rtl()),
+        .spacing(3),
     )
 }
 fn glyph<'a>(a: &Weather, code: u8, day: bool, size: f32) -> El<'a> {
     let (k, _) = condition(code, day);
     svg(a.art.glyph(k, day)).width(size).height(size).into()
 }
-fn hourly<'a>(a: &Weather, f: &Forecast) -> El<'a> {
+fn hourly<'a>(a: &Weather, f: &Forecast, layout: ForecastLayout) -> El<'a> {
     let h = &f.hourly;
     let start = f.start() + a.hour;
     let n = a.count();
     let tz = f.tz();
     let mut r = row![].align_y(Alignment::Center);
+    let room = layout.hour_room;
     for i in start..start + n {
-        let t = i18n::compact_hour(h.time[i], &tz);
+        let t = fmt(h.time[i], &tz, "%H:%M");
         let col = column![
             fine(t),
-            glyph(a, h.weather_code[i], h.is_day[i] == 1, 31.),
-            title(temp(h.temperature_2m[i], a.saved.us), 15.),
-            sub(chance(h.precipitation_probability[i]))
+            glyph(a, h.weather_code[i], h.is_day[i] == 1, layout.hour_glyph),
+            title(temp(h.temperature_2m[i], a.saved.us), 15. + room / 37.),
+            row![
+                a.art
+                    .marks
+                    .icon(Mark::precip(h.precipitation_probability[i]), 12.),
+                sub(chance(h.precipitation_probability[i]))
+            ]
+            .spacing(2)
+            .align_y(Alignment::Center)
         ]
         .align_x(Alignment::Center)
-        .spacing(2);
-        let tip = i18n::hourly_tooltip(
-            &format!(
-                "{} {} {}",
-                i18n::weekday(h.time[i], &tz),
-                i18n::time(h.time[i], &tz),
-                fmt(h.time[i], &tz, "%Z")
-            ),
-            &condition(h.weather_code[i], h.is_day[i] == 1).1,
+        .spacing(2. + room / 10.);
+        let tip = format!(
+            "{}  ·  {}",
+            fmt(h.time[i], &tz, "%a %H:%M %Z"),
+            condition(h.weather_code[i], h.is_day[i] == 1).1
         );
         let hover = iced::widget::tooltip(
             col,
@@ -666,79 +773,103 @@ fn hourly<'a>(a: &Weather, f: &Forecast) -> El<'a> {
         .style(iced::widget::container::rounded_box);
         r = r.push(container(hover).center_x(Fill))
     }
-    let date = i18n::weekday(h.time[start], &tz);
-    let end = i18n::weekday(h.time[start + n - 1], &tz);
+    let date = weekday(h.time[start], &tz);
+    let end = weekday(h.time[start + n - 1], &tz);
     let range = if date == end {
         date
     } else {
-        i18n::hourly_range(&date, &end)
+        format!("{date} → {end}")
     };
     let offset = fmt(h.time[start], &tz, "%Z");
     let last = fmt(h.time[start + n - 1], &tz, "%Z");
-    let range = if offset != last {
-        i18n::timezone_range(&range, &offset, &last)
+    let day = if offset == last {
+        column![title(range, 14.)]
     } else {
-        range
-    };
+        column![title(range, 14.), fine(format!("{offset} → {last}"))].spacing(1)
+    }
+    .width(Fill)
+    .align_x(Alignment::Center);
     let controls = row![
         icon(
-            "navigation.back".into(),
-            tr("Previous hours"),
+            "chevron-left",
+            "Previous hours",
             "prev",
             Msg::Move(false),
             a.hour > 0
         ),
-        Space::new().width(Fill),
-        fine(format!("{range}  ·  {}", tr("Precipitation %"))),
-        Space::new().width(Fill),
+        day,
         icon(
-            "navigation.forward".into(),
-            tr("Next hours"),
+            "chevron-right",
+            "Next hours",
             "next",
             Msg::Move(true),
             a.hour + n < 24
         )
     ]
     .align_y(Alignment::Center);
-    column![r, controls].spacing(5).into()
+    let gap = if layout.mode == Mode::Tabs { 4. } else { 8. };
+    container(panel(column![controls, r].spacing(gap + room / 6.)))
+        .id(Id::new("hourly-panel"))
+        .width(Fill)
+        .into()
 }
-fn week<'a>(a: &Weather, f: &Forecast) -> El<'a> {
+fn week<'a>(a: &Weather, f: &Forecast, layout: ForecastLayout) -> El<'a> {
     let d = &f.daily;
-    let mut c = column![].spacing(5);
+    let mut c = column![].spacing(if layout.mode == Mode::Tabs { 3 } else { 1 });
+    let glyph_size = (layout.daily_row * 0.62).clamp(23., 44.);
+    let text_size = (12. + (layout.daily_row - 28.) / 10.).clamp(13., 17.);
     let tz = f.tz();
     for i in 0..7 {
-        let date = format!(
-            "{} {}",
-            i18n::weekday(d.time[i] + 43200, &tz),
-            i18n::day_number(d.time[i] + 43200, &tz)
-        );
+        let date = fmt(d.time[i] + 43200, &tz, "%a %d");
         let mut r = row![
-            container(title(date, 13.)).width(55),
-            glyph(a, d.weather_code[i], true, 25.)
+            container(title(date, text_size)).width(63),
+            glyph(a, d.weather_code[i], true, glyph_size)
         ]
         .spacing(5)
-        .align_y(Alignment::Center)
-        .mirrored(i18n::rtl());
-        if a.window.width >= 393. {
+        .align_y(Alignment::Center);
+        if layout.daily >= 357. {
             r = r.push(container(fine(condition(d.weather_code[i], true).1)).width(Fill))
         } else {
             r = r.push(Space::new().width(Fill))
         }
         r = r
-            .push(container(sub(chance(d.precipitation_probability_max[i]))).align_right(37))
+            .push(
+                container(
+                    row![
+                        a.art
+                            .marks
+                            .icon(Mark::precip(d.precipitation_probability_max[i]), 12.),
+                        sub(chance(d.precipitation_probability_max[i]))
+                    ]
+                    .spacing(2)
+                    .align_y(Alignment::Center),
+                )
+                .align_right(43),
+            )
             .push(container(sub(temp(d.temperature_2m_min[i], a.saved.us))).align_right(39))
-            .push(container(title(temp(d.temperature_2m_max[i], a.saved.us), 14.)).align_right(39));
+            .push(
+                container(title(
+                    temp(d.temperature_2m_max[i], a.saved.us),
+                    text_size + 1.,
+                ))
+                .align_right(39),
+            );
         if i > 0 {
             c = c.push(rule::horizontal(1))
         }
-        c = c.push(r)
+        c = c.push(
+            container(r)
+                .center_y(layout.daily_row)
+                .width(Fill)
+                .id(Id::from(format!("daily-{i}"))),
+        )
     }
     panel(
         column![
             row![
-                fine(tr("Day")),
+                fine("Day"),
                 Space::new().width(Fill),
-                fine(i18n::week_columns())
+                fine("Precip.       Low      High")
             ],
             c
         ]

@@ -265,7 +265,7 @@ fn search_select_refresh_and_stale_ui() {
     click(&mut a, "submit");
     reply(&mut a, Ok(Reply::Places(places())));
     assert!(a.saved.current.is_none());
-    click(&mut a, "place-0");
+    click(&mut a, "place-3143244");
     assert_eq!(a.page, Page::Home);
     assert!(matches!(
         a.job.as_ref().unwrap().request,
@@ -297,7 +297,7 @@ fn starred_switch_cache_and_erase() {
     let mut a = sample(false);
     send(&mut a, Msg::Star);
     send(&mut a, Msg::Places);
-    click(&mut a, "place-0");
+    click(&mut a, "place-3143244");
     assert!(a.job.is_none());
     assert!(a.saved.selected().is_some());
     send(&mut a, Msg::Places);
@@ -307,7 +307,7 @@ fn starred_switch_cache_and_erase() {
     assert_eq!(a.saved.cache.len(), 1);
     let old = a.job.as_ref().unwrap().tag;
     send(&mut a, Msg::Places);
-    click(&mut a, "place-0");
+    click(&mut a, "place-3143244");
     a.accept(old, Err(Error::Network));
     assert!(a.note.is_none());
     assert_eq!(a.saved.current, Some(oslo()));
@@ -537,8 +537,8 @@ fn search_action_occupies_trailing_slot_and_activates_once() {
                             && button.x >= frame.x + frame.width * 0.6
                     );
                     assert!(
-                        button.height >= 28.
-                            && button.width >= 44.
+                        button.height == 30.
+                            && button.width == 30.
                             && button.y >= frame.y
                             && button.y + button.height <= frame.y + frame.height
                     );
@@ -611,7 +611,7 @@ fn narrow_scroll_navigation_reveals_content_but_keeps_credits_still() {
                     send(&mut a, Msg::Query("Oslo".into()));
                     send(&mut a, Msg::Submit);
                     reply(&mut a, Ok(Reply::Places(places())));
-                    ("places-view", "place-4", "results")
+                    ("places-view", "place-4167241", "results")
                 }
             };
             let mut ui =
@@ -898,4 +898,148 @@ fn deadline_delivers_once() {
             assert!(now() >= at);
             assert!(rx.next().await.is_none());
         })
+}
+
+#[test]
+fn whole_city_row_activates_once_with_mouse_touch_and_keyboard() {
+    use iced::{
+        Event, Point,
+        advanced::widget::{Operation, operation::Outcome},
+        mouse::{Button, Event as Mouse},
+        touch::{Event as Touch, Finger},
+    };
+    for method in 0..5 {
+        let mut a = empty(method % 2 == 1);
+        a.window = app::MIN;
+        send(&mut a, Msg::Query("Oslo".into()));
+        send(&mut a, Msg::Submit);
+        reply(&mut a, Ok(Reply::Places(places())));
+        let mut ui = iced_test::Simulator::with_size(Default::default(), a.window, view::root(&a));
+        ui.draw(&a.theme());
+        let target = Id::new("place-3143244");
+        let bounds = ui.find(target.clone()).unwrap().bounds();
+        assert!(bounds.width >= 242. && bounds.height >= 44.);
+        if method < 2 {
+            ui.point_at(Point::new(
+                if method == 0 {
+                    bounds.x + 5.
+                } else {
+                    bounds.x + bounds.width - 5.
+                },
+                bounds.center().y,
+            ));
+            ui.simulate([
+                Event::Mouse(Mouse::ButtonPressed(Button::Left)),
+                Event::Mouse(Mouse::ButtonReleased(Button::Left)),
+            ]);
+        } else if method == 2 {
+            let position = bounds.center();
+            let id = Finger(0);
+            ui.simulate([
+                Event::Touch(Touch::FingerPressed { id, position }),
+                Event::Touch(Touch::FingerLifted { id, position }),
+            ]);
+        } else {
+            let mut op: Box<dyn Operation> = enzui_core::focus::focus_and_reveal_id::<()>(target);
+            loop {
+                ui.operate(&mut *op);
+                match op.finish() {
+                    Outcome::Chain(next) => op = next,
+                    _ => break,
+                }
+            }
+            ui.tap_key(if method == 3 {
+                Named::Enter
+            } else {
+                Named::Space
+            });
+        }
+        let m = ui.into_messages().collect::<Vec<_>>();
+        assert_eq!(
+            m.iter()
+                .filter(|x| matches!(x,Msg::Select(p) if p.id==3143244))
+                .count(),
+            1,
+            "{method} {m:?}"
+        );
+        for m in m {
+            send(&mut a, m)
+        }
+        assert_eq!(a.page, Page::Home);
+        assert!(
+            matches!(a.job.as_ref().map(|j|&j.request),Some(Request::Weather(p)) if p.id==3143244)
+        );
+    }
+    let mut a = sample(false);
+    send(&mut a, Msg::Star);
+    send(&mut a, Msg::Places);
+    click(&mut a, "remove-3143244");
+    assert_eq!(a.page, Page::Places);
+    assert!(!a.favorite(oslo().id) && a.job.is_none());
+}
+
+#[test]
+fn refresh_success_and_cooldown_are_silent_but_failure_keeps_cache() {
+    let mut a = sample(true);
+    a.now += 3600;
+    click(&mut a, "refresh");
+    assert!(a.job.is_some());
+    reply(&mut a, Ok(Reply::Report(Box::new(report()))));
+    assert!(a.note.is_none() && a.job.is_none());
+    let saved = a.saved.selected().unwrap().at;
+    click(&mut a, "refresh");
+    assert!(a.note.is_none() && a.job.is_none());
+    a.now += 3600;
+    click(&mut a, "refresh");
+    reply(&mut a, Err(Error::Timeout));
+    assert_eq!(a.note, Some(Error::Timeout.message()));
+    assert_eq!(a.saved.selected().unwrap().at, saved);
+}
+
+#[test]
+fn weekday_respects_forecast_zone_and_desktop_language() {
+    use enzui_core::localization::{Catalog, Localizer};
+    let now = "2026-12-13T23:45:00Z"
+        .parse::<jiff::Timestamp>()
+        .unwrap()
+        .as_second();
+    let tz = jiff::tz::TimeZone::get("Europe/Oslo").unwrap();
+    let english = Localizer::new(
+        Catalog::default(),
+        vec!["en-US".parse().unwrap()],
+        "en-US".parse().unwrap(),
+    );
+    assert_eq!(english.scope(|| weekday(now, &tz)), "Monday");
+    assert_eq!(
+        english.scope(|| weekday(now, &jiff::tz::TimeZone::UTC)),
+        "Sunday"
+    );
+    let french = Localizer::new(
+        Catalog::default(),
+        vec!["fr-FR".parse().unwrap()],
+        "en-US".parse().unwrap(),
+    );
+    assert_eq!(french.scope(|| weekday(now, &tz)), "lundi");
+}
+
+#[test]
+fn optional_wind_direction_uses_same_provider_and_validates_units() {
+    let p = oslo();
+    assert!(report().current.wind_direction_10m.is_none());
+    let mut f: serde_json::Value = serde_json::from_slice(FORECAST).unwrap();
+    f["current"]["wind_direction_10m"] = 88.into();
+    f["current_units"]["wind_direction_10m"] = "°".into();
+    let parse = |x: &serde_json::Value| Forecast::parse(&serde_json::to_vec(x).unwrap(), &p, T);
+    assert_eq!(parse(&f).unwrap().current.wind_direction_10m, Some(88));
+    f["current"]["wind_direction_10m"] = 361.into();
+    assert!(parse(&f).is_none());
+    f["current"]["wind_direction_10m"] = 90.into();
+    f["current_units"]["wind_direction_10m"] = "rad".into();
+    assert!(parse(&f).is_none());
+    assert!(
+        Request::Weather(p)
+            .url()
+            .unwrap()
+            .contains("wind_speed_10m,wind_direction_10m&hourly=")
+    );
 }

@@ -15,7 +15,7 @@ const MAX: usize = 128 * 1024;
 const LIMIT: Duration = Duration::from_secs(14);
 const HOST: &str = "https://api.open-meteo.com/v1/forecast?";
 const FIND: &str = "https://geocoding-api.open-meteo.com/v1/search?name=";
-const FIELDS: &str = "current=temperature_2m,apparent_temperature,weather_code,is_day,relative_humidity_2m,wind_speed_10m&hourly=temperature_2m,weather_code,precipitation_probability,is_day&daily=temperature_2m_max,temperature_2m_min,weather_code,precipitation_probability_max,sunrise,sunset&timezone=auto&forecast_days=7&timeformat=unixtime";
+const FIELDS: &str = "current=temperature_2m,apparent_temperature,weather_code,is_day,relative_humidity_2m,wind_speed_10m,wind_direction_10m&hourly=temperature_2m,weather_code,precipitation_probability,is_day&daily=temperature_2m_max,temperature_2m_min,weather_code,precipitation_probability_max,sunrise,sunset&timezone=auto&forecast_days=7&timeformat=unixtime";
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub enum Request {
     Find(String),
