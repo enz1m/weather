@@ -1043,3 +1043,169 @@ fn optional_wind_direction_uses_same_provider_and_validates_units() {
             .contains("wind_speed_10m,wind_direction_10m&hourly=")
     );
 }
+
+#[test]
+fn titlebar_keeps_long_city_and_native_actions_separate() {
+    for dark in [false, true] {
+        let _scope = enzui_core::widget_runtime::WidgetRuntimeScope::new();
+        for size in [app::MIN, app::SIZE, Size::new(984., 680.)] {
+            let mut a = sample(dark);
+            send(&mut a, Msg::Resize(size));
+            let p = a.saved.current.as_mut().unwrap();
+            p.name = "Saint-Jean-de-la-Rivière-du-Nord".into();
+            p.country = "Very long display country for a narrow title band".into();
+            a.saved.cache[0].place = p.clone();
+            visible(
+                &a,
+                &[
+                    "location-title",
+                    "star",
+                    "refresh",
+                    "open-places",
+                    "weather-overflow",
+                ],
+            );
+            let mut ui = iced_test::Simulator::with_size(Default::default(), size, view::root(&a));
+            ui.draw(&a.theme());
+            let mut bounds = |k| ui.find(Id::new(k)).unwrap().bounds();
+            let top = bounds("forecast-view").y;
+            let title = bounds("location-title");
+            let postcard = bounds("postcard");
+            assert!(postcard.y >= top && postcard.y < top + 8.);
+            let mut earlier = title.x + title.width;
+            for k in ["star", "refresh", "open-places", "weather-overflow"] {
+                let b = bounds(k);
+                assert!(
+                    b.width >= 24. && b.height >= 24. && b.x >= earlier - 0.1,
+                    "{k}: {b:?}, earlier={earlier}, title={title:?}"
+                );
+                assert!(b.y >= 0. && b.y + b.height <= top + 1.);
+                earlier = b.x + b.width;
+            }
+            assert!(title.width > 44. && title.height <= 26.);
+            assert!(ui.find("Weather").is_err());
+            drop(ui);
+            click(&mut a, "star");
+            assert!(a.favorite(oslo().id));
+            click(&mut a, "open-places");
+            assert_eq!(a.page, Page::Places);
+            visible(&a, &["back", "query", "weather-overflow"]);
+        }
+    }
+}
+
+#[test]
+fn back_button_cancels_stale_search_and_escape_unwinds_the_current_layer() {
+    use iced::advanced::widget::{Operation, operation::Outcome};
+    let mut a = sample(false);
+    click(&mut a, "open-places");
+    send(&mut a, Msg::Query("Oslo".into()));
+    click(&mut a, "submit");
+    let (tag, flag) = a.job.as_ref().map(|j| (j.tag, j.token())).unwrap();
+    click(&mut a, "back");
+    assert_eq!(a.page, Page::Home);
+    assert!(a.job.is_none() && flag.load(Ordering::Acquire));
+    a.accept(tag, Ok(Reply::Places(places())));
+    assert!(a.results.is_none() && a.saved.current.as_ref() == Some(&oslo()));
+    a.now += 3600;
+    click(&mut a, "refresh");
+    assert!(matches!(
+        a.job.as_ref().map(|j| &j.request),
+        Some(Request::Weather(_))
+    ));
+    click(&mut a, "cancel");
+    assert!(a.job.is_none());
+    click(&mut a, "open-places");
+    send(&mut a, Msg::Query("Oslo".into()));
+    click(&mut a, "submit");
+    send(&mut a, Msg::Key(Key::Named(Named::Escape), false));
+    assert!(a.job.is_none() && a.page == Page::Places);
+    send(&mut a, Msg::Info);
+    send(&mut a, Msg::Confirm(true));
+    send(&mut a, Msg::Key(Key::Named(Named::Escape), false));
+    assert!(!a.confirm && a.page == Page::Info);
+    let mut ui = iced_test::Simulator::with_size(Default::default(), a.window, view::root(&a));
+    ui.draw(&a.theme());
+    let mut op: Box<dyn Operation> = enzui_core::focus::focus_and_reveal_id::<()>(Id::new("back"));
+    loop {
+        ui.operate(&mut *op);
+        match op.finish() {
+            Outcome::Chain(next) => op = next,
+            _ => break,
+        }
+    }
+    ui.tap_key(Named::Space);
+    let m = ui.into_messages().collect::<Vec<_>>();
+    assert_eq!(m.iter().filter(|x| matches!(x, Msg::Back)).count(), 1);
+    for m in m {
+        send(&mut a, m);
+    }
+    assert_eq!(a.page, Page::Places);
+    send(&mut a, Msg::Key(Key::Named(Named::Escape), false));
+    assert_eq!(a.page, Page::Home);
+    let mut first = empty(true);
+    assert!(!first.can_go_back());
+    send(&mut first, Msg::Info);
+    click(&mut first, "back");
+    assert_eq!(first.page, Page::Places);
+    let mut ui =
+        iced_test::Simulator::with_size(Default::default(), first.window, view::root(&first));
+    ui.draw(&first.theme());
+    assert!(ui.find(Id::new("back")).is_err());
+}
+
+#[test]
+fn roomy_windows_show_more_forecast_and_keep_metric_values_centered() {
+    use crate::layout::{ForecastLayout, Mode};
+    for (size, mode) in [
+        (app::MIN, Mode::Tabs),
+        (app::SIZE, Mode::Tabs),
+        (Size::new(440., 850.), Mode::Stack),
+        (Size::new(984., 680.), Mode::Split),
+        (Size::new(1280., 850.), Mode::Split),
+    ] {
+        let mut a = sample(mode == Mode::Split);
+        send(&mut a, Msg::Resize(size));
+        let layout = ForecastLayout::new(size);
+        assert!(layout.mode == mode);
+        let mut ui = iced_test::Simulator::with_size(Default::default(), size, view::root(&a));
+        ui.draw(&a.theme());
+        let has_switch = ui.find(Id::new("forecast-days")).is_ok();
+        let mut bounds = |k: &str| ui.find(Id::from(k.to_owned())).unwrap().bounds();
+        let card = bounds("postcard");
+        let hours = bounds("hourly-panel");
+        let mut previous_width: Option<f32> = None;
+        for k in ["humidity", "wind", "daylight"] {
+            let base = bounds(&format!("metric-{k}"));
+            let label = bounds(&format!("metric-{k}-label"));
+            let value = bounds(&format!("metric-{k}-value"));
+            assert!((base.center().x - label.center().x).abs() < 0.3);
+            assert!((base.center().x - value.center().x).abs() < 0.3);
+            if let Some(w) = previous_width {
+                assert!((base.width - w).abs() < 0.3);
+            }
+            previous_width = Some(base.width);
+        }
+        assert_eq!(has_switch, mode == Mode::Tabs);
+        if has_switch {
+            assert!(ui.find(Id::new("daily-6")).is_err());
+        } else {
+            let week = bounds("daily-0");
+            let last = ui.find(Id::new("daily-6")).unwrap();
+            let span = last.visible_bounds().expect("last forecast day visible");
+            assert!(
+                span.height >= last.bounds().height - 1.,
+                "{size:?} {span:?} vs {:?}",
+                last.bounds()
+            );
+            assert!(last.bounds().height > if mode == Mode::Split { 58. } else { 30. });
+            if mode == Mode::Split {
+                assert!(card.x + card.width < week.x + 1. && card.width > 450.);
+            } else {
+                assert!(week.y > hours.y + hours.height);
+            }
+        }
+        let g = probe(&mut ui, "forecast-view");
+        assert!(!g.is_overflowing_x() && g.bounds.width >= size.width - 1.);
+    }
+}

@@ -8,10 +8,7 @@ pub enum Mark {
     Humidity(u8),
     Wind(WindMark),
     Light(Light),
-    Thermal(Thermal),
     Precip(Precip),
-    High,
-    Low,
 }
 #[derive(Clone, Copy, PartialEq, Eq, Debug)]
 pub struct WindMark {
@@ -25,12 +22,6 @@ pub enum Light {
     Day,
     Dusk,
     NoEvent,
-}
-#[derive(Clone, Copy, PartialEq, Eq, Debug)]
-pub enum Thermal {
-    Cold,
-    Mild,
-    Hot,
 }
 #[derive(Clone, Copy, PartialEq, Eq, Debug)]
 pub enum Precip {
@@ -110,16 +101,6 @@ impl Mark {
         (Self::Light(mark), label, value)
     }
 
-    pub fn thermal(celsius: f32) -> Self {
-        Self::Thermal(if celsius < 4. {
-            Thermal::Cold
-        } else if celsius < 25. {
-            Thermal::Mild
-        } else {
-            Thermal::Hot
-        })
-    }
-
     pub fn precip(p: Option<u8>) -> Self {
         Self::Precip(match p {
             None => Precip::Unknown,
@@ -134,10 +115,7 @@ impl Mark {
             Self::Humidity(h) => usize::from(h.min(3)),
             Self::Wind(w) => 4 + usize::from(w.speed) * 9 + usize::from(w.bearing),
             Self::Light(l) => 40 + l as usize,
-            Self::Thermal(t) => 45 + t as usize,
-            Self::Precip(p) => 48 + p as usize,
-            Self::High => 52,
-            Self::Low => 53,
+            Self::Precip(p) => 45 + p as usize,
         }
     }
 
@@ -202,18 +180,6 @@ impl Mark {
                 }
                 Light::NoEvent => outlined("M5 22h22m-18 4h14m-11-11h8"),
             },
-            Self::Thermal(t) => {
-                let (color, y) = match t {
-                    Thermal::Cold => ("#8ccde4", 17),
-                    Thermal::Mild => ("#99d3b3", 12),
-                    Thermal::Hot => ("#f0a08a", 7),
-                };
-                format!(
-                    r##"<path d="M12 18V7a4 4 0 0 1 8 0v11a7 7 0 1 1-8 0Z" fill="#f5f7fb" {STROKE}/>
-                <path d="M16 {y}V23" fill="none" stroke="{color}" stroke-width="3.5" stroke-linecap="round"/><circle cx="16" cy="23" r="3.8" fill="{color}"/>
-                <path d="M23 10h4m-4 4h3" {STROKE}/>"##
-                )
-            }
             Self::Precip(p) => {
                 let fill = match p {
                     Precip::Unknown | Precip::Dry => "#f1f5fa",
@@ -228,17 +194,6 @@ impl Mark {
                 };
                 format!(r##"<path d="{DROP}" fill="{fill}" {STROKE}/>{inner}"##)
             }
-            Self::High | Self::Low => {
-                let (color, d) = if self == Self::High {
-                    ("#ffc7a6", "M16 22V10m-5 5 5-5 5 5")
-                } else {
-                    ("#b2def2", "M16 10v12m-5-5 5 5 5-5")
-                };
-                format!(
-                    r##"<circle cx="16" cy="16" r="11" fill="{color}" {STROKE}/>{}"##,
-                    line(d)
-                )
-            }
         };
         format!(
             r##"<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32">{body}</svg>"##
@@ -246,7 +201,7 @@ impl Mark {
     }
 }
 
-pub struct Marks([OnceCell<svg::Handle>; 54]);
+pub struct Marks([OnceCell<svg::Handle>; 49]);
 impl Marks {
     pub fn new() -> Self {
         Self(std::array::from_fn(|_| OnceCell::new()))
@@ -303,14 +258,9 @@ mod tests {
         ] {
             check(Mark::Light(l))
         }
-        for t in [-8., 12., 32.] {
-            check(Mark::thermal(t))
-        }
         for n in [None, Some(0), Some(25), Some(84)] {
             check(Mark::precip(n))
         }
-        check(Mark::High);
-        check(Mark::Low);
         assert!(keys.iter().all(|&x| x < Marks::new().0.len()));
         assert_eq!(Mark::wind(20., Some(360)).1, Some("N"));
         assert_eq!(Mark::wind(0., Some(90)).1, None);
