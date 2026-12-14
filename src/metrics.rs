@@ -295,7 +295,7 @@ mod tests {
         f.daily.sunset.fill(None);
         assert_eq!(
             Mark::daylight(&f),
-            (Mark::Light(Light::NoEvent), "Daylight".into(), "—".into())
+            (Mark::Light(Light::NoEvent), tr("Daylight"), "—".into())
         );
     }
 }

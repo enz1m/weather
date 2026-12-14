@@ -123,6 +123,7 @@ pub(crate) fn tr(source: &str) -> String {
         "Wind" => "weather-wind",
         "Sunrise" => "weather-sunrise",
         "Sunset" => "weather-sunset",
+        "Daylight" => "weather-daylight",
         "Previous hours" => "weather-previous-hours",
         "Next hours" => "weather-next-hours",
         "Precipitation %" => "weather-precipitation-percent",
