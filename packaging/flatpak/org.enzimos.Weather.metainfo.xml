@@ -61,6 +61,7 @@
   </screenshots>
   <content_rating type="oars-1.1"/>
   <releases>
+    <release version="0.5.1" date="2026-12-14"><description><p>Available in 10 more languages.</p></description></release>
     <release version="0.5.0" date="2026-12-13"><description><p>Find a city, compare hourly conditions and see the week ahead. Save favorite cities and review cached forecasts offline.</p></description></release>
   </releases>
 </component>
