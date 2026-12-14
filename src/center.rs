@@ -43,10 +43,7 @@ fn provision() -> Option<CenterProvision> {
     (private_key(&p.credential_path) && private_socket(&p.socket_path)).then_some(p)
 }
 pub(crate) fn diagnose() {
-    println!(
-        "Weather · MCP Center prerequisites: {} (metadata only; not a handshake). Sharing defaults to off.",
-        provision().is_some()
-    );
+    println!("{}", crate::i18n::diagnose(provision().is_some()));
 }
 
 #[derive(Deserialize)]
@@ -62,13 +59,19 @@ fn default_hours() -> u8 {
 fn metadata() -> AppMetadata {
     AppMetadata {
         id: APP_ID.into(),
-        name: "Weather".into(),
-        description: "Read the selected place’s cached weather without its name or coordinates."
-            .into(),
+        name: crate::i18n::tr("Weather"),
+        description: crate::i18n::tr(
+            "Read the selected place’s cached weather without its name or coordinates.",
+        ),
         version: env!("CARGO_PKG_VERSION").into(),
     }
 }
 fn registry() -> AppFunctionRegistry<Read> {
+    crate::i18n::localizer(vec![enzui_core::localization::Locale::default()])
+        .scope(localized_registry)
+}
+
+fn localized_registry() -> AppFunctionRegistry<Read> {
     let temp = json!({"type":"integer","minimum":-200,"maximum":200});
     let label = json!({"type":"string","minLength":1,"maxLength":32});
     let time = json!({"type":"integer","minimum":0,"maximum":4102444800i64});
@@ -106,8 +109,8 @@ fn registry() -> AppFunctionRegistry<Read> {
         }),
         &["state", "source", "license", "data"],
     );
-    let spec=FunctionSpec::new("selected_forecast","Read the selected forecast",
-        "Read Weather’s cached model estimate and up to six future hours (default three). Stale means old, not current. No place names, other places, coordinates or refresh. Credit Open-Meteo.",
+    let spec=FunctionSpec::new("selected_forecast",crate::i18n::tr("Read the selected forecast"),
+        crate::i18n::tr("Read Weather’s cached model estimate and up to six future hours (default three). Stale means old, not current. No place names, other places, coordinates or refresh. Credit Open-Meteo."),
         object(json!({"hours":{"type":"integer","minimum":0,"maximum":6}}),&[]),
         output,FunctionRisk::SensitiveRead,vec![ConsentScope::Once]).max_result_bytes(4096);
     AppFunctionRegistry::from_functions(vec![
@@ -271,7 +274,7 @@ impl Local {
             } else {
                 Err(enzui_agent::center::CenterFailure::new(
                     "invalid_arguments",
-                    "Use 0 to 6 whole hours.",
+                    crate::i18n::tr("Use 0 to 6 whole hours."),
                 ))
             };
             host.answer(call, reply)

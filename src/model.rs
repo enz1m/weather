@@ -196,8 +196,8 @@ pub fn wind(value: f32, us: bool) -> String {
 pub fn chance(n: Option<u8>) -> String {
     n.map_or_else(|| "—".into(), |p| format!("{p}%"))
 }
-pub fn condition(w: u8, day: bool) -> (&'static str, &'static str) {
-    match w {
+pub fn condition(w: u8, day: bool) -> (&'static str, String) {
+    let (key, name) = match w {
         0 => ("clear", if day { "Sunny" } else { "Clear" }),
         1 => ("fair", "Mostly clear"),
         2 => ("fair", "Partly cloudy"),
@@ -215,7 +215,8 @@ pub fn condition(w: u8, day: bool) -> (&'static str, &'static str) {
         95 => ("storm", "Thunderstorm"),
         96 | 99 => ("hail", "Hailstorm"),
         _ => ("cloud", "Unknown"),
-    }
+    };
+    (key, crate::i18n::tr(name))
 }
 fn temp_ok(x: f32) -> bool {
     (-125.0..=90.0).contains(&x)

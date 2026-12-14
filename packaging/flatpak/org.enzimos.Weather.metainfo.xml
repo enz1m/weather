@@ -4,8 +4,51 @@
   <metadata_license>MIT</metadata_license>
   <project_license>MIT</project_license>
   <name>Weather</name>
+  <name xml:lang="ar">الطقس</name>
+  <name xml:lang="de">Wetter</name>
+  <name xml:lang="es">Tiempo</name>
+  <name xml:lang="fr">Météo</name>
+  <name xml:lang="hu">Időjárás</name>
+  <name xml:lang="it">Meteo</name>
+  <name xml:lang="nl">Weer</name>
+  <name xml:lang="pl">Pogoda</name>
+  <name xml:lang="pt-BR">Clima</name>
+  <name xml:lang="sv">Väder</name>
   <summary>Check hourly and seven-day forecasts</summary>
-  <description><p>Find a city, compare hourly conditions and see the week ahead. Save favorite cities and review cached forecasts offline.</p><p>Search sends the submitted city name to Open-Meteo. Selecting a result or refreshing sends rounded city coordinates. The provider also sees your IP address. Favorites and forecasts stay in local app storage.</p></description>
+  <summary xml:lang="ar">اطّلع على توقعات كل ساعة وسبعة أيام</summary>
+  <summary xml:lang="de">Stündliche und 7-Tage-Vorhersagen anzeigen</summary>
+  <summary xml:lang="es">Consulta pronósticos por horas y de siete días</summary>
+  <summary xml:lang="fr">Consultez les prévisions horaires et sur sept jours</summary>
+  <summary xml:lang="hu">Óránkénti és hetnapos előrejelzések megtekintése</summary>
+  <summary xml:lang="it">Consulta le previsioni orarie e di sette giorni</summary>
+  <summary xml:lang="nl">Bekijk voorspellingen per uur en voor zeven dagen</summary>
+  <summary xml:lang="pl">Sprawdzaj prognozy godzinowe i na siedem dni</summary>
+  <summary xml:lang="pt-BR">Confira previsões por hora e para sete dias</summary>
+  <summary xml:lang="sv">Kontrollera timprognoser och sjudagarsprognoser</summary>
+  <description>
+    <p>Find a city, compare hourly conditions and see the week ahead. Save favorite cities and review cached forecasts offline.</p>
+    <p xml:lang="ar">ابحث عن مدينة وقارن الأحوال كل ساعة واطّلع على الأسبوع القادم. احفظ المدن المفضلة وراجع التوقعات المخزّنة مؤقتًا دون اتصال.</p>
+    <p xml:lang="de">Finden Sie einen Ort, vergleichen Sie stündliche Bedingungen und sehen Sie die kommende Woche. Speichern Sie Lieblingsorte und lesen Sie zwischengespeicherte Vorhersagen offline.</p>
+    <p xml:lang="es">Busca una ciudad, compara las condiciones por horas y consulta la semana. Guarda ciudades favoritas y revisa los pronósticos en caché sin conexión.</p>
+    <p xml:lang="fr">Trouvez une ville, comparez les conditions horaires et consultez la semaine à venir. Enregistrez vos villes favorites et consultez les prévisions en cache hors ligne.</p>
+    <p xml:lang="hu">Keressen várost, hasonlítsa össze az óránkénti időjárást és tekintse meg a következő hetet. Mentsen kedvenc városokat és tekintse át a gyorsítótárazott előrejelzéseket offline.</p>
+    <p xml:lang="it">Trova una città, confronta le condizioni orarie e scopri la settimana. Salva le città preferite e consulta le previsioni memorizzate nella cache offline.</p>
+    <p xml:lang="nl">Zoek een plaats, vergelijk de omstandigheden per uur en bekijk de komende week. Sla favoriete plaatsen op en bekijk gecachte voorspellingen offline.</p>
+    <p xml:lang="pl">Znajduj miasta, porównuj warunki co godzinę i sprawdzaj nadchodzący tydzień. Zapisuj ulubione miasta i przeglądaj prognozy z pamięci podręcznej offline.</p>
+    <p xml:lang="pt-BR">Encontre uma cidade, compare as condições por hora e veja a semana. Salve cidades favoritas e revise previsões em cache offline.</p>
+    <p xml:lang="sv">Hitta en ort, jämför förhållanden per timme och se veckan framåt. Spara favoritorter och granska cachade prognoser offline.</p>
+    <p>Search sends the submitted city name to Open-Meteo. Selecting a result or refreshing sends rounded city coordinates. The provider also sees your IP address. Favorites and forecasts stay in local app storage.</p>
+    <p xml:lang="ar">يرسل البحث اسم المدينة المُدخل إلى Open-Meteo. يرسل اختيار نتيجة أو التحديث إحداثيات المدينة المقرّبة. يرى المزوّد أيضًا عنوان IP الخاص بك. تبقى المفضلة والتوقعات في تخزين التطبيق المحلي.</p>
+    <p xml:lang="de">Die Suche sendet den eingegebenen Ortsnamen an Open-Meteo. Beim Auswählen eines Ergebnisses oder Aktualisieren werden gerundete Ortskoordinaten gesendet. Der Anbieter sieht auch Ihre IP-Adresse. Favoriten und Vorhersagen bleiben im lokalen App-Speicher.</p>
+    <p xml:lang="es">La búsqueda envía el nombre de la ciudad a Open-Meteo. Seleccionar un resultado o actualizar envía coordenadas redondeadas de la ciudad. El proveedor también ve tu dirección IP. Los favoritos y pronósticos permanecen en el almacenamiento local de la aplicación.</p>
+    <p xml:lang="fr">La recherche envoie le nom de la ville saisi à Open-Meteo. La sélection d’un résultat ou une actualisation envoie les coordonnées arrondies de la ville. Le fournisseur voit également votre adresse IP. Les favoris et prévisions restent dans le stockage local de l’application.</p>
+    <p xml:lang="hu">A keresés elküldi a megadott városnevet az Open-Meteo szolgáltatásnak. Eredmény kiválasztásakor vagy frissítéskor a város kerekített koordinátáit küldi el. A szolgáltató az IP-címét is látja. A kedvencek és előrejelzések az alkalmazás helyi tárhelyén maradnak.</p>
+    <p xml:lang="it">La ricerca invia il nome della città inserito a Open-Meteo. Selezionare un risultato o aggiornare invia le coordinate arrotondate della città. Il fornitore vede anche il tuo indirizzo IP. Preferiti e previsioni restano nell’archiviazione locale dell’app.</p>
+    <p xml:lang="nl">Zoeken stuurt de ingevoerde plaatsnaam naar Open-Meteo. Als u een resultaat selecteert of vernieuwt, worden afgeronde plaatscoördinaten verzonden. De aanbieder ziet ook uw IP-adres. Favorieten en voorspellingen blijven in de lokale app-opslag.</p>
+    <p xml:lang="pl">Wyszukiwanie przesyła wpisaną nazwę miasta do Open-Meteo. Wybranie wyniku lub odświeżenie przesyła zaokrąglone współrzędne miasta. Dostawca widzi także Twój adres IP. Ulubione i prognozy pozostają w lokalnej pamięci aplikacji.</p>
+    <p xml:lang="pt-BR">A busca envia o nome da cidade digitado ao Open-Meteo. Selecionar um resultado ou atualizar envia coordenadas arredondadas da cidade. O provedor também vê seu endereço IP. Favoritos e previsões permanecem no armazenamento local do app.</p>
+    <p xml:lang="sv">Sökningen skickar det angivna ortsnamnet till Open-Meteo. När du väljer ett resultat eller uppdaterar skickas avrundade ortskoordinater. Leverantören ser även din IP-adress. Favoriter och prognoser stannar i appens lokala lagring.</p>
+  </description>
   <developer id="io.github.enz1m"><name>enzUI contributors</name></developer>
   <launchable type="desktop-id">org.enzimos.Weather.desktop</launchable>
   <url type="homepage">https://github.com/enz1m/weather</url>

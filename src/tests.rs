@@ -696,7 +696,7 @@ fn every_scene_draws_and_respects_reduced_motion() {
                 let mut ui = iced_test::Simulator::with_size(
                     Default::default(),
                     Size::new(380., 170.),
-                    view::scene(&a, key, day, 380., condition(code, day).1),
+                    view::scene(&a, key, day, 380., &condition(code, day).1),
                 );
                 // Sample ahead of the extra wall-time redraw triggered by snapshot().
                 let start = Instant::now();

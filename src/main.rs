@@ -4,6 +4,7 @@ mod art;
 mod center;
 mod coast;
 mod deadline;
+mod i18n;
 mod model;
 mod provider;
 mod storage;
@@ -12,6 +13,11 @@ mod tests;
 mod view;
 const APP_ID: &str = "org.enzimos.Weather";
 fn main() -> iced::Result {
+    let localizer = i18n::from_environment();
+    localizer.clone().scope(|| run(localizer))
+}
+
+fn run(localizer: enzui_core::localization::Localizer) -> iced::Result {
     use enzui_widgets::{
         app_shell::{DesktopApplicationIdentity, ShellLayout},
         single_instance::{InstanceStart, SingleInstance},
@@ -41,23 +47,26 @@ fn main() -> iced::Result {
                     || jiff::tz::TimeZone::get("Europe/Oslo").is_err()
                     || !art::Art::all_animated()
                 {
-                    eprintln!("Check curl HTTPS support, timezone data and scene assets.");
+                    eprintln!(
+                        "{}",
+                        i18n::tr("Check curl HTTPS support, timezone data and scene assets.")
+                    );
                     std::process::exit(1)
                 }
-                println!(
-                    "Weather {} · HTTPS, timezone and 22 animated scenes ready · no requests made",
-                    env!("CARGO_PKG_VERSION")
-                );
+                println!("{}", i18n::cli_ready(env!("CARGO_PKG_VERSION")));
                 return Ok(());
             }
             "-h" | "--help" => {
                 println!(
-                    "Usage: enz-weather [--offline] [--standalone] [--light | --dark] [--reduce-motion] [--check | --check-local | --version]"
+                    "{}",
+                    i18n::tr(
+                        "Usage: enz-weather [--offline] [--standalone] [--light | --dark] [--reduce-motion] [--check | --check-local | --version]"
+                    )
                 );
                 return Ok(());
             }
             _ => {
-                eprintln!("Unknown option. Use enz-weather --help.");
+                eprintln!("{}", i18n::tr("Unknown option. Use enz-weather --help."));
                 std::process::exit(2)
             }
         }
@@ -70,7 +79,10 @@ fn main() -> iced::Result {
     if !(has("WAYLAND_DISPLAY") || has("WAYLAND_SOCKET") || cfg!(feature = "x11") && has("DISPLAY"))
     {
         eprintln!(
-            "Weather needs a graphical session. Use enz-weather --check for a headless self-check."
+            "{}",
+            i18n::tr(
+                "Weather needs a graphical session. Use enz-weather --check for a headless self-check."
+            )
         );
         std::process::exit(1)
     }
@@ -81,7 +93,7 @@ fn main() -> iced::Result {
         exit_on_close_request: false,
         ..id.window_settings(ShellLayout::TitlebarContent)
     });
-    enzui_widgets::app_setup::run(
+    enzui_widgets::app_setup::run_with_services(
         iced::application(
             move || {
                 let instance = owner
@@ -96,9 +108,10 @@ fn main() -> iced::Result {
             app::Weather::update,
             view::root,
         )
-        .title("Weather")
+        .title(|_: &app::Weather| i18n::tr("Weather"))
         .theme(app::Weather::theme)
         .subscription(app::Weather::subscription)
         .window(window),
+        enzui_widgets::app_setup::AppServices::default().localizer(localizer),
     )
 }
