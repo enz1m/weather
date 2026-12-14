@@ -1,7 +1,7 @@
 //! Small, bounded SVGs for values, not just for labels. Icons duplicate native text.
 use crate::{
     i18n::{self, tr},
-    model::Forecast as Forecast,
+    model::Forecast,
 };
 use iced::{Element, widget::svg};
 use std::cell::OnceCell;

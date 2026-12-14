@@ -131,7 +131,13 @@ pub fn root(a: &Weather) -> El<'_> {
                 }));
                 items.push(pinned("weather.refresh", move || {
                     if a.job.is_some() {
-                        icon("x", &tr("Cancel forecast refresh"), "cancel", Msg::Cancel, true)
+                        icon(
+                            "x",
+                            &tr("Cancel forecast refresh"),
+                            "cancel",
+                            Msg::Cancel,
+                            true,
+                        )
                     } else {
                         icon(
                             "refresh-cw",
@@ -143,7 +149,13 @@ pub fn root(a: &Weather) -> El<'_> {
                     }
                 }));
                 items.push(pinned("weather.places", move || {
-                    icon("search", &tr("Find a city"), "open-places", Msg::Places, true)
+                    icon(
+                        "search",
+                        &tr("Find a city"),
+                        "open-places",
+                        Msg::Places,
+                        true,
+                    )
                 }));
             }
             items.extend([
@@ -353,7 +365,12 @@ fn places(a: &Weather) -> El<'_> {
         );
         let front = container(
             column![
-                postcard(tr("Weather"), if w < 345. { 25. } else { 31. }, true, daylight),
+                postcard(
+                    tr("Weather"),
+                    if w < 345. { 25. } else { 31. },
+                    true,
+                    daylight
+                ),
                 postcard(tr("Choose a city"), 15., false, daylight)
             ]
             .spacing(3),
@@ -741,7 +758,12 @@ fn facts<'a>(a: &Weather, f: &Forecast, layout: ForecastLayout) -> El<'a> {
     let (sun, label, value) = Mark::daylight(f);
     panel(
         row![
-            cell("humidity", Mark::humidity(h), tr("Humidity"), format!("{h}%")),
+            cell(
+                "humidity",
+                Mark::humidity(h),
+                tr("Humidity"),
+                format!("{h}%")
+            ),
             cell("wind", wind_icon, tr("Wind"), speed),
             cell("daylight", sun, label, value)
         ]

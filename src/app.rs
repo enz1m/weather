@@ -464,7 +464,9 @@ impl Weather {
                         self.note = None;
                         self.save()
                     } else {
-                        self.note = Some(crate::i18n::tr("Eight saved places. Remove one to save another."))
+                        self.note = Some(crate::i18n::tr(
+                            "Eight saved places. Remove one to save another.",
+                        ))
                     }
                 }
             }
