@@ -1,5 +1,7 @@
 weather-app = Väder
 weather-find-city = Sök efter en ort
+weather-back = Tillbaka
+weather-cancel-refresh = Avbryt prognosuppdatering
 weather-use-celsius = Använd °C & km/h
 weather-use-fahrenheit = Använd °F & mph
 weather-follow-system-motion = Följ systemets animationer
@@ -66,6 +68,7 @@ weather-humidity = Luftfuktighet
 weather-wind = Vind
 weather-sunrise = Soluppgång
 weather-sunset = Solnedgång
+weather-daylight = Dagsljus
 weather-previous-hours = Föregående timmar
 weather-next-hours = Nästa timmar
 weather-precipitation-percent = Nederbörd %

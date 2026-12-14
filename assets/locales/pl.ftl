@@ -1,5 +1,7 @@
 weather-app = Pogoda
 weather-find-city = Znajdź miasto
+weather-back = Wstecz
+weather-cancel-refresh = Anuluj odświeżanie prognozy
 weather-use-celsius = Użyj °C i km/h
 weather-use-fahrenheit = Użyj °F i mph
 weather-follow-system-motion = Użyj ustawień animacji systemu
@@ -66,6 +68,7 @@ weather-humidity = Wilgotność
 weather-wind = Wiatr
 weather-sunrise = Wschód słońca
 weather-sunset = Zachód słońca
+weather-daylight = Światło dzienne
 weather-previous-hours = Poprzednie godziny
 weather-next-hours = Następne godziny
 weather-precipitation-percent = Opady %

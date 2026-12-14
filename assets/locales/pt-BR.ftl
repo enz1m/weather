@@ -1,5 +1,7 @@
 weather-app = Clima
 weather-find-city = Buscar uma cidade
+weather-back = Voltar
+weather-cancel-refresh = Cancelar atualização da previsão
 weather-use-celsius = Usar °C e km/h
 weather-use-fahrenheit = Usar °F e mph
 weather-follow-system-motion = Seguir as animações do sistema
@@ -66,6 +68,7 @@ weather-humidity = Umidade
 weather-wind = Vento
 weather-sunrise = Nascer do sol
 weather-sunset = Pôr do sol
+weather-daylight = Luz do dia
 weather-previous-hours = Horas anteriores
 weather-next-hours = Próximas horas
 weather-precipitation-percent = Precipitação %

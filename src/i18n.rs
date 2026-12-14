@@ -39,6 +39,8 @@ pub(crate) fn tr(source: &str) -> String {
     let key = match source {
         "Weather" => "weather-app",
         "Find a city" => "weather-find-city",
+        "Back" => "weather-back",
+        "Cancel forecast refresh" => "weather-cancel-refresh",
         "Use °C & km/h" => "weather-use-celsius",
         "Use °F & mph" => "weather-use-fahrenheit",
         "Follow system motion" => "weather-follow-system-motion",

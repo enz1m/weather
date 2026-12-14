@@ -1,5 +1,7 @@
 weather-app = الطقس
 weather-find-city = ابحث عن مدينة
+weather-back = رجوع
+weather-cancel-refresh = إلغاء تحديث التوقع
 weather-use-celsius = استخدم °C وkm/h
 weather-use-fahrenheit = استخدم °F وmph
 weather-follow-system-motion = اتبع حركة النظام
@@ -66,6 +68,7 @@ weather-humidity = الرطوبة
 weather-wind = الرياح
 weather-sunrise = الشروق
 weather-sunset = الغروب
+weather-daylight = ضوء النهار
 weather-previous-hours = الساعات السابقة
 weather-next-hours = الساعات التالية
 weather-precipitation-percent = نسبة الهطول ٪

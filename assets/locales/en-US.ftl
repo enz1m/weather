@@ -1,5 +1,7 @@
 weather-app = Weather
 weather-find-city = Find a city
+weather-back = Back
+weather-cancel-refresh = Cancel forecast refresh
 weather-use-celsius = Use °C & km/h
 weather-use-fahrenheit = Use °F & mph
 weather-follow-system-motion = Follow system motion
@@ -66,6 +68,7 @@ weather-humidity = Humidity
 weather-wind = Wind
 weather-sunrise = Sunrise
 weather-sunset = Sunset
+weather-daylight = Daylight
 weather-previous-hours = Previous hours
 weather-next-hours = Next hours
 weather-precipitation-percent = Precipitation %

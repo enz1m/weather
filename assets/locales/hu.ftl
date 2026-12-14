@@ -1,5 +1,7 @@
 weather-app = Időjárás
 weather-find-city = Város keresése
+weather-back = Vissza
+weather-cancel-refresh = Előrejelzés frissítésének megszakítása
 weather-use-celsius = °C és km/h használata
 weather-use-fahrenheit = °F és mph használata
 weather-follow-system-motion = Rendszeranimációk követése
@@ -66,6 +68,7 @@ weather-humidity = Páratartalom
 weather-wind = Szél
 weather-sunrise = Napkelte
 weather-sunset = Napnyugta
+weather-daylight = Nappali fény
 weather-previous-hours = Előző órák
 weather-next-hours = Következő órák
 weather-precipitation-percent = Csapadék %

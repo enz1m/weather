@@ -13,20 +13,6 @@ pub fn fmt(t: i64, tz: &TimeZone, pattern: &str) -> String {
         .map(|s| s.to_zoned(tz.clone()).strftime(pattern).to_string())
         .unwrap_or_else(|_| "—".into())
 }
-pub fn weekday(t: i64, tz: &TimeZone) -> String {
-    use enzui_core::{
-        calendar_semantics::CalendarLabels, civil_date::Weekday,
-        localization::LocalizedCalendarLabels,
-    };
-    Timestamp::from_second(t).map_or_else(
-        |_| "—".into(),
-        |instant| {
-            let at = instant.to_zoned(tz.clone());
-            let day = Weekday::from_index(at.weekday().to_monday_zero_offset() as usize);
-            LocalizedCalendarLabels.weekday_name(day)
-        },
-    )
-}
 pub fn query_ok(q: &str) -> bool {
     (2..=64).contains(&q.trim().chars().count())
         && clean(q, 96)

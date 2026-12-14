@@ -992,7 +992,7 @@ fn refresh_success_and_cooldown_are_silent_but_failure_keeps_cache() {
     a.now += 3600;
     click(&mut a, "refresh");
     reply(&mut a, Err(Error::Timeout));
-    assert_eq!(a.note, Some(Error::Timeout.message()));
+    assert_eq!(a.note, Some(crate::i18n::tr(Error::Timeout.message())));
     assert_eq!(a.saved.selected().unwrap().at, saved);
 }
 
@@ -1009,17 +1009,17 @@ fn weekday_respects_forecast_zone_and_desktop_language() {
         vec!["en-US".parse().unwrap()],
         "en-US".parse().unwrap(),
     );
-    assert_eq!(english.scope(|| weekday(now, &tz)), "Monday");
+    assert_eq!(english.scope(|| crate::i18n::weekday(now, &tz)), "Mon");
     assert_eq!(
-        english.scope(|| weekday(now, &jiff::tz::TimeZone::UTC)),
-        "Sunday"
+        english.scope(|| crate::i18n::weekday(now, &jiff::tz::TimeZone::UTC)),
+        "Sun"
     );
     let french = Localizer::new(
         Catalog::default(),
         vec!["fr-FR".parse().unwrap()],
         "en-US".parse().unwrap(),
     );
-    assert_eq!(french.scope(|| weekday(now, &tz)), "lundi");
+    assert_eq!(french.scope(|| crate::i18n::weekday(now, &tz)), "lun.");
 }
 
 #[test]

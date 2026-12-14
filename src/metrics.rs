@@ -1,5 +1,8 @@
 //! Small, bounded SVGs for values, not just for labels. Icons duplicate native text.
-use crate::model::{Forecast, fmt};
+use crate::{
+    i18n::{self, tr},
+    model::Forecast as Forecast,
+};
 use iced::{Element, widget::svg};
 use std::cell::OnceCell;
 
@@ -70,7 +73,7 @@ impl Mark {
         )
     }
 
-    pub fn daylight(f: &Forecast) -> (Self, &'static str, String) {
+    pub fn daylight(f: &Forecast) -> (Self, String, String) {
         let t = f.current.time;
         let d = &f.daily;
         let rise = d.sunrise[0];
@@ -95,8 +98,8 @@ impl Mark {
             Light::Night
         };
         let (mark, label, value) = match event {
-            Some((at, label)) => (stage, label, fmt(at, &f.tz(), "%H:%M")),
-            None => (Light::NoEvent, "Daylight", "—".into()),
+            Some((at, label)) => (stage, tr(label), i18n::time(at, &f.tz())),
+            None => (Light::NoEvent, tr("Daylight"), "—".into()),
         };
         (Self::Light(mark), label, value)
     }
@@ -275,24 +278,24 @@ mod tests {
         f.current.is_day = 0;
         assert!(matches!(
             Mark::daylight(&f),
-            (Mark::Light(Light::Dawn), "Sunrise", _)
+            (Mark::Light(Light::Dawn), ref label, _) if label == "Sunrise"
         ));
         f.current.time += 2 * 3600;
         f.current.is_day = 1;
         assert!(matches!(
             Mark::daylight(&f),
-            (Mark::Light(Light::Day), "Sunset", _)
+            (Mark::Light(Light::Day), ref label, _) if label == "Sunset"
         ));
         f.current.time += 5 * 3600;
         assert!(matches!(
             Mark::daylight(&f),
-            (Mark::Light(Light::Dusk), "Sunset", _)
+            (Mark::Light(Light::Dusk), ref label, _) if label == "Sunset"
         ));
         f.daily.sunrise.fill(None);
         f.daily.sunset.fill(None);
         assert_eq!(
             Mark::daylight(&f),
-            (Mark::Light(Light::NoEvent), "Daylight", "—".into())
+            (Mark::Light(Light::NoEvent), "Daylight".into(), "—".into())
         );
     }
 }

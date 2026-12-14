@@ -1,5 +1,7 @@
 weather-app = Weer
 weather-find-city = Plaats zoeken
+weather-back = Terug
+weather-cancel-refresh = Voorspelling vernieuwen annuleren
 weather-use-celsius = °C & km/h gebruiken
 weather-use-fahrenheit = °F & mph gebruiken
 weather-follow-system-motion = Systeemanimaties volgen
@@ -66,6 +68,7 @@ weather-humidity = Luchtvochtigheid
 weather-wind = Wind
 weather-sunrise = Zonsopkomst
 weather-sunset = Zonsondergang
+weather-daylight = Daglicht
 weather-previous-hours = Vorige uren
 weather-next-hours = Volgende uren
 weather-precipitation-percent = Neerslag %
