@@ -1,5 +1,9 @@
 # Weather changes
 
+## 0.5.2
+
+Refresh forecast artwork and layouts, including right-to-left layouts.
+
 ## 0.5.1
 
 Available in 10 more languages.
