@@ -175,11 +175,11 @@ pub(crate) fn tr(source: &str) -> String {
         }
         "Use 0 to 6 whole hours." => "weather-agent-invalid-hours",
         "Check curl HTTPS support, timezone data and scene assets." => "weather-check-failed",
-        "Usage: enz-weather [--offline] [--standalone] [--light | --dark] [--reduce-motion] [--check | --check-local | --version]" => {
+        "Usage: enzim-weather [--offline] [--standalone] [--light | --dark] [--reduce-motion] [--check | --check-local | --version]" => {
             "weather-cli-usage"
         }
-        "Unknown option. Use enz-weather --help." => "weather-unknown-option",
-        "Weather needs a graphical session. Use enz-weather --check for a headless self-check." => {
+        "Unknown option. Use enzim-weather --help." => "weather-unknown-option",
+        "Weather needs a graphical session. Use enzim-weather --check for a headless self-check." => {
             "weather-graphical-session"
         }
         other => return other.to_owned(),

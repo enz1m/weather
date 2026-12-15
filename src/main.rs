@@ -41,7 +41,7 @@ fn run(localizer: enzui_core::localization::Localizer) -> iced::Result {
             "--dark" => theme = Some(true),
             "--reduce-motion" => reduced = true,
             "--version" => {
-                println!("enz-weather {}", env!("CARGO_PKG_VERSION"));
+                println!("enzim-weather {}", env!("CARGO_PKG_VERSION"));
                 return Ok(());
             }
             "--check" => {
@@ -62,13 +62,13 @@ fn run(localizer: enzui_core::localization::Localizer) -> iced::Result {
                 println!(
                     "{}",
                     i18n::tr(
-                        "Usage: enz-weather [--offline] [--standalone] [--light | --dark] [--reduce-motion] [--check | --check-local | --version]"
+                        "Usage: enzim-weather [--offline] [--standalone] [--light | --dark] [--reduce-motion] [--check | --check-local | --version]"
                     )
                 );
                 return Ok(());
             }
             _ => {
-                eprintln!("{}", i18n::tr("Unknown option. Use enz-weather --help."));
+                eprintln!("{}", i18n::tr("Unknown option. Use enzim-weather --help."));
                 std::process::exit(2)
             }
         }
@@ -83,7 +83,7 @@ fn run(localizer: enzui_core::localization::Localizer) -> iced::Result {
         eprintln!(
             "{}",
             i18n::tr(
-                "Weather needs a graphical session. Use enz-weather --check for a headless self-check."
+                "Weather needs a graphical session. Use enzim-weather --check for a headless self-check."
             )
         );
         std::process::exit(1)

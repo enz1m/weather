@@ -1,5 +1,5 @@
 [package]
-name = "enz-weather"
+name = "enzim-weather"
 version = "0.5.3"
 edition = "2024"
 rust-version = "1.95"
