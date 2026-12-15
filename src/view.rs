@@ -24,12 +24,13 @@ use enzui_widgets::{
     title_bar::enz_title_bar,
     toolbar_icon::{ToolbarIconTokens, enz_toolbar_icon},
     view_switcher::{SwitcherPage, enz_view_switcher},
+    window_title::enz_window_title,
 };
 use iced::{
     Alignment, Color, Element, Fill, Font, Length,
     advanced::widget::Id,
     font,
-    widget::{Space, button, column, container, rich_text, row, rule, span, stack, svg, text},
+    widget::{Space, button, column, container, row, rule, stack, svg, text},
 };
 type El<'a> = Element<'a, Msg>;
 fn title<'a>(s: impl Into<String>, size: f32) -> El<'a> {
@@ -212,24 +213,17 @@ pub fn root(a: &Weather) -> El<'_> {
 
             match (a.page, &a.saved.current) {
                 (Page::Home, Some(p)) => {
-                    let emphasized = Font {
-                        weight: font::Weight::Semibold,
-                        ..Font::default()
-                    };
-                    let ink = palette(&a.theme()).text_muted;
-                    let location: iced::widget::text::Rich<'_, (), Msg> = rich_text![
-                        span(p.name.clone()).font(emphasized).size(16.),
-                        span("  "),
-                        span(p.country.clone()).size(12.).color(ink)
-                    ]
-                    .width(Fill)
-                    .wrapping(text::Wrapping::None)
-                    .ellipsis(text::Ellipsis::End);
+                    // The country sits under the city so a long city name
+                    // does not squeeze it to a few letters beside the actions.
+                    let location = enz_window_title(p.name.clone())
+                        .subtitle(p.country.clone())
+                        .centered(false)
+                        .into_element();
                     let location = container(location)
                         .id(Id::new("location-title"))
                         .width(Fill);
                     let full = format!("{}, {}", p.name, p.country);
-                    if full.chars().count() > 19 {
+                    if p.name.chars().count() > 18 || p.country.chars().count() > 26 {
                         bar = bar.push(
                             iced::widget::tooltip(
                                 location,

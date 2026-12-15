@@ -1141,7 +1141,7 @@ fn titlebar_keeps_long_city_and_native_actions_separate() {
                 assert!(b.y >= 0. && b.y + b.height <= top + 1.);
                 earlier = b.x + b.width;
             }
-            assert!(title.width > 44. && title.height <= 26.);
+            assert!(title.width > 44. && title.height <= 36.);
             assert!(ui.find("Weather").is_err());
             drop(ui);
             click(&mut a, "star");
