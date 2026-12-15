@@ -2,7 +2,7 @@
 
 Find a city, compare hourly conditions and see the week ahead. Save favorite cities and review cached forecasts offline.
 
-<img src="docs/screenshots/oslo.png" width="300" alt="Hourly forecast for Oslo from Open-Meteo"> <img src="docs/screenshots/dark.png" width="300" alt="City search in dark mode">
+<img src="docs/screenshots/light.png" width="300" alt="A sunny afternoon in Sydney"> <img src="docs/screenshots/dark.png" width="300" alt="Snow in Oslo in dark mode">
 
 ## Install
 
