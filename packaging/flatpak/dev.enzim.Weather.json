@@ -1,5 +1,5 @@
 {
-  "app-id": "org.enzimos.Weather",
+  "app-id": "dev.enzim.Weather",
   "branch": "stable",
   "runtime": "org.freedesktop.Platform",
   "runtime-version": "25.08",
@@ -23,12 +23,12 @@
       "build-commands": [
         "cargo build --locked --offline --release --jobs \"${FLATPAK_BUILDER_N_JOBS:-2}\"",
         "install -Dm755 target/release/enz-weather /app/bin/enz-weather",
-        "install -Dm644 packaging/flatpak/org.enzimos.Weather.desktop /app/share/applications/org.enzimos.Weather.desktop",
-        "install -Dm644 packaging/flatpak/org.enzimos.Weather.metainfo.xml /app/share/metainfo/org.enzimos.Weather.metainfo.xml",
-        "install -Dm644 assets/weather.svg /app/share/icons/hicolor/scalable/apps/org.enzimos.Weather.svg",
-        "install -Dm644 assets/weather.png /app/share/icons/hicolor/512x512/apps/org.enzimos.Weather.png",
-        "install -Dm644 LICENSE /app/share/licenses/org.enzimos.Weather/LICENSE",
-        "install -Dm644 assets/fonts/Fredoka-OFL.txt /app/share/licenses/org.enzimos.Weather/Fredoka-OFL.txt"
+        "install -Dm644 packaging/flatpak/dev.enzim.Weather.desktop /app/share/applications/dev.enzim.Weather.desktop",
+        "install -Dm644 packaging/flatpak/dev.enzim.Weather.metainfo.xml /app/share/metainfo/dev.enzim.Weather.metainfo.xml",
+        "install -Dm644 assets/weather.svg /app/share/icons/hicolor/scalable/apps/dev.enzim.Weather.svg",
+        "install -Dm644 assets/weather.png /app/share/icons/hicolor/512x512/apps/dev.enzim.Weather.png",
+        "install -Dm644 LICENSE /app/share/licenses/dev.enzim.Weather/LICENSE",
+        "install -Dm644 assets/fonts/Fredoka-OFL.txt /app/share/licenses/dev.enzim.Weather/Fredoka-OFL.txt"
       ],
       "sources": [
         {
@@ -39,7 +39,7 @@
         },
         {
           "type": "archive",
-          "url": "https://github.com/enz1m/weather/releases/download/v0.5.2/weather-cargo-vendor-0.5.2.tar.xz",
+          "url": "https://github.com/enz1m/weather/releases/download/v0.5.3/weather-cargo-vendor-0.5.3.tar.xz",
           "sha256": "22835e267b867d9af425ab1635e324d4e2aeef1ea28f116187f9f38151705249",
           "strip-components": 1
         },

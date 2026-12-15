@@ -6,7 +6,7 @@ Find a city, compare hourly conditions and see the week ahead. Save favorite cit
 
 ## Install
 
-With the [enzimOS remote](https://flatpak.enzim.dev/) configured, run `flatpak install enzimos org.enzimos.Weather`.
+With the [enzimOS remote](https://flatpak.enzim.dev/) configured, run `flatpak install enzimos dev.enzim.Weather`.
 
 ## Privacy and permissions
 

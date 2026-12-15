@@ -1,5 +1,9 @@
 # Weather changes
 
+## 0.5.3
+
+The app ID is now dev.enzim.Weather. Show the country under the city name.
+
 ## 0.5.2
 
 Refresh forecast artwork and layouts, including right-to-left layouts.

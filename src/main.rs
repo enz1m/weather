@@ -13,7 +13,7 @@ mod storage;
 #[cfg(test)]
 mod tests;
 mod view;
-const APP_ID: &str = "org.enzimos.Weather";
+const APP_ID: &str = "dev.enzim.Weather";
 fn main() -> iced::Result {
     let localizer = i18n::from_environment();
     localizer.clone().scope(|| run(localizer))
