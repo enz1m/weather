@@ -49,7 +49,7 @@
     <p xml:lang="pt-BR">A busca envia o nome da cidade digitado ao Open-Meteo. Selecionar um resultado ou atualizar envia coordenadas arredondadas da cidade. O provedor também vê seu endereço IP. Favoritos e previsões permanecem no armazenamento local do app.</p>
     <p xml:lang="sv">Sökningen skickar det angivna ortsnamnet till Open-Meteo. När du väljer ett resultat eller uppdaterar skickas avrundade ortskoordinater. Leverantören ser även din IP-adress. Favoriter och prognoser stannar i appens lokala lagring.</p>
   </description>
-  <developer id="io.github.enz1m"><name>enzUI contributors</name></developer>
+  <developer id="dev.enzim"><name>enzUI contributors</name></developer>
   <launchable type="desktop-id">dev.enzim.Weather.desktop</launchable>
   <url type="homepage">https://github.com/enz1m/weather</url>
   <url type="bugtracker">https://github.com/enz1m/weather/issues</url>
