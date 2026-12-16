@@ -61,6 +61,7 @@
   </screenshots>
   <content_rating type="oars-1.1"/>
   <releases>
+    <release version="0.5.5" date="2026-12-16"><description><p>Screen readers can now see and read the app.</p></description></release>
     <release version="0.5.4" date="2026-12-16"><description><p>The app command is now enzim-weather, and integration with the desktop uses the dev.enzim service names.</p></description></release>
     <release version="0.5.3" date="2026-12-15"><description><p>The app ID is now dev.enzim.Weather. Show the country under the city name.</p></description></release>
     <release version="0.5.2" date="2026-12-14"><description><p>Refresh forecast artwork and layouts, including right-to-left layouts.</p></description></release>

@@ -1,5 +1,9 @@
 # Weather changes
 
+## 0.5.5
+
+Screen readers can now see and read the app.
+
 ## 0.5.4
 
 The app command is now enzim-weather, and integration with the desktop uses the dev.enzim service names.
