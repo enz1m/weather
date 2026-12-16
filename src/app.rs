@@ -69,6 +69,7 @@ pub enum Msg {
     Move(bool),
     Key(Key, bool),
     Link(Credit),
+    Network(bool),
 }
 pub struct Weather {
     pub themes: ThemeIntegration,
@@ -90,6 +91,7 @@ pub struct Weather {
     pub note: Option<String>,
     pub store_warning: bool,
     pub job: Option<Job>,
+    online: Option<bool>,
     forced_reduce: bool,
     desktop: SingleInstance,
     store: Option<Store>,
@@ -146,37 +148,57 @@ impl Weather {
         } else {
             Task::none()
         };
+        let mut app = Self {
+            themes,
+            window: SIZE,
+            saved,
+            local: Default::default(),
+            menu: false,
+            confirm: false,
+            page,
+            info_from: Page::Places,
+            tab: 0,
+            hour: 0,
+            query: String::new(),
+            results: None,
+            art: Art::new(),
+            focused: true,
+            now: t,
+            offline,
+            note: None,
+            store_warning: store.is_none(),
+            job: None,
+            online: None,
+            forced_reduce: reduced,
+            desktop,
+            store,
+            serial: 0,
+            budget: Budget::default(),
+            #[cfg(test)]
+            live: false,
+        };
+        app.refresh_stale(t);
         (
-            Self {
-                themes,
-                window: SIZE,
-                saved,
-                local: Default::default(),
-                menu: false,
-                confirm: false,
-                page,
-                info_from: Page::Places,
-                tab: 0,
-                hour: 0,
-                query: String::new(),
-                results: None,
-                art: Art::new(),
-                focused: true,
-                now: t,
-                offline,
-                note: None,
-                store_warning: store.is_none(),
-                job: None,
-                forced_reduce: reduced,
-                desktop,
-                store,
-                serial: 0,
-                budget: Budget::default(),
-                #[cfg(test)]
-                live: false,
-            },
+            app,
             Task::batch([task.map(|e| Msg::Theme(Box::new(e))), initial]),
         )
+    }
+    /// Fetches the saved place's forecast when no fresh one is cached: at
+    /// startup and when the network comes back.
+    fn refresh_stale(&mut self, t: i64) {
+        if self.page != Page::Home || self.offline || self.job.is_some() {
+            return;
+        }
+        let Some(p) = self.saved.current.clone() else {
+            return;
+        };
+        if !self
+            .saved
+            .selected()
+            .is_some_and(|s| s.age(t) < FRESH || s.just_received(t))
+        {
+            self.start(Request::Weather(p))
+        }
     }
     pub fn theme(&self) -> iced::Theme {
         self.themes.iced_theme()
@@ -205,6 +227,7 @@ impl Weather {
             self.desktop.subscription(|_| Msg::Activate),
             iced::event::listen_with(events),
             self.local.subscriptions(),
+            enzui_core::system_status::network_subscription().map(|n| Msg::Network(n.available)),
             next.map_or_else(Subscription::none, crate::deadline::at),
             self.job
                 .as_ref()
@@ -334,11 +357,19 @@ impl Weather {
                 | Msg::Focused(_)
                 | Msg::Resize(_)
                 | Msg::Menu
+                | Msg::Network(_)
         ) {
             self.menu = false
         }
         match msg {
             Msg::Age => {}
+            Msg::Network(up) => {
+                let back = up && self.online == Some(false);
+                self.online = Some(up);
+                if back {
+                    self.refresh_stale(t)
+                }
+            }
             Msg::Received(tag, value) => self.accept(tag, value),
             Msg::Resize(s) => {
                 let last = self.hour + self.count() == 24;

@@ -1268,3 +1268,56 @@ fn roomy_windows_show_more_forecast_and_keep_metric_values_centered() {
         assert!(!g.is_overflowing_x() && g.bounds.width >= size.width - 1.);
     }
 }
+
+fn reopen(saved: &Saved, t: i64) -> (tempfile::TempDir, Weather) {
+    let tmp = tempfile::tempdir().unwrap();
+    let p = tmp.path().join("state.json");
+    let s = Store::open(p.clone()).unwrap().0;
+    s.write(saved).unwrap();
+    drop(s);
+    let a = Weather::init(
+        enzui_widgets::single_instance::SingleInstance::standalone(),
+        Some(false),
+        false,
+        false,
+        t,
+        Some(p),
+    )
+    .0;
+    (tmp, a)
+}
+#[test]
+fn startup_fetches_a_saved_place_without_a_fresh_forecast() {
+    let mut saved = sample(false).saved;
+    let (_tmp, a) = reopen(&saved, T + 60);
+    assert!(a.job.is_none(), "a fresh forecast needs no download");
+    let (_tmp, a) = reopen(&saved, T + FRESH + 60);
+    assert!(matches!(&a.job.as_ref().unwrap().request, Request::Weather(p) if *p == oslo()));
+    saved.cache.clear();
+    let (_tmp, mut a) = reopen(&saved, T);
+    assert_eq!(a.page, Page::Home);
+    assert!(matches!(&a.job.as_ref().unwrap().request, Request::Weather(p) if *p == oslo()));
+    reply(&mut a, Ok(Reply::Report(Box::new(report()))));
+    assert!(a.saved.selected().is_some());
+}
+#[test]
+fn reconnecting_fetches_a_missing_forecast() {
+    let mut saved = sample(false).saved;
+    saved.cache.clear();
+    let (_tmp, mut a) = reopen(&saved, T);
+    send(&mut a, Msg::Network(false));
+    reply(&mut a, Err(Error::Network));
+    assert!(a.job.is_none());
+    send(&mut a, Msg::Network(false));
+    assert!(a.job.is_none());
+    a.now += 60;
+    send(&mut a, Msg::Network(true));
+    assert!(
+        a.job.is_some(),
+        "the forecast is fetched when the network returns"
+    );
+    reply(&mut a, Ok(Reply::Report(Box::new(report()))));
+    send(&mut a, Msg::Network(false));
+    send(&mut a, Msg::Network(true));
+    assert!(a.job.is_none(), "a fresh forecast is not fetched again");
+}
