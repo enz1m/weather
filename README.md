@@ -2,6 +2,8 @@
 
 Find a city, compare hourly conditions and see the week ahead. Save favorite cities and review cached forecasts offline.
 
+[Weather guide](https://enzim.dev/docs/apps/weather)
+
 <img src="docs/screenshots/light.png" width="300" alt="A sunny afternoon in Sydney"> <img src="docs/screenshots/dark.png" width="300" alt="Snow in Oslo in dark mode">
 
 ## Install
