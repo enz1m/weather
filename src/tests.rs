@@ -1112,7 +1112,8 @@ fn titlebar_keeps_long_city_and_native_actions_separate() {
             send(&mut a, Msg::Resize(size));
             let p = a.saved.current.as_mut().unwrap();
             p.name = "Saint-Jean-de-la-Rivière-du-Nord".into();
-            p.country = "Very long display country for a narrow title band".into();
+            p.country = "United States".into();
+            p.country_code = Some("US".into());
             a.saved.cache[0].place = p.clone();
             visible(
                 &a,
@@ -1126,6 +1127,11 @@ fn titlebar_keeps_long_city_and_native_actions_separate() {
             );
             let mut ui = iced_test::Simulator::with_size(Default::default(), size, view::root(&a));
             ui.draw(&a.theme());
+            if size == app::MIN {
+                assert!(ui.find("USA").is_ok());
+            } else if size.width > 900. {
+                assert!(ui.find("United States").is_ok());
+            }
             let mut bounds = |k| ui.find(Id::new(k)).unwrap().bounds();
             let top = bounds("forecast-view").y;
             let title = bounds("location-title");
@@ -1320,4 +1326,15 @@ fn reconnecting_fetches_a_missing_forecast() {
     send(&mut a, Msg::Network(false));
     send(&mut a, Msg::Network(true));
     assert!(a.job.is_none(), "a fresh forecast is not fetched again");
+}
+
+#[test]
+fn country_codes_survive_search_and_older_saved_places() {
+    let place = oslo();
+    assert_eq!(place.country_code.as_deref(), Some("NO"));
+    let mut saved = serde_json::to_value(place).unwrap();
+    saved.as_object_mut().unwrap().remove("country_code");
+    saved["country"] = "Germany".into();
+    let restored: Place = serde_json::from_value(saved).unwrap();
+    assert_eq!(restored.short_country(), Some("DE"));
 }

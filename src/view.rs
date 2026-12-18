@@ -14,6 +14,7 @@ use enzui_widgets::{
     action_bar::ActionItem,
     app_shell::{ShellLayout, ShellTokens, enz_app_shell},
     button::{ButtonKind as Kind, ButtonSize, enz_button},
+    enz_text::{TextTone, enz_text},
     focus_button::{FocusStatus, focus_button},
     icon::{IconTone, enz_icon, enz_icon_from_handle},
     link::{LinkSize, enz_link},
@@ -24,7 +25,8 @@ use enzui_widgets::{
     title_bar::enz_title_bar,
     toolbar_icon::{ToolbarIconTokens, enz_toolbar_icon},
     view_switcher::{SwitcherPage, enz_view_switcher},
-    window_title::enz_window_title,
+    view_that_fits::enz_view_that_fits,
+    window_title::WindowTitleTokens,
 };
 use iced::{
     Alignment, Color, Element, Fill, Font, Length,
@@ -116,6 +118,27 @@ fn pinned<'a>(id: &'static str, control: impl Fn() -> El<'a> + 'a) -> ActionItem
     ActionItem::new(Descriptor::new(id).pinned(), move || {
         container(control()).center(32.).into()
     })
+}
+
+fn location_line(city: &str, country: Option<&str>, elide_city: bool) -> El<'static> {
+    let tokens = WindowTitleTokens::default();
+    let city = enz_text(city.to_owned())
+        .size_px(tokens.title_size)
+        .weight_rung(enzui_theme::WeightRung::Bold)
+        .single_line_elided();
+    let mut line = row![if elide_city { city.full_width() } else { city }]
+        .spacing(7.)
+        .align_y(Alignment::Center);
+    if let Some(country) = country {
+        line = line.push(
+            enz_text(country.to_owned())
+                .size_px(tokens.subtitle_size)
+                .weight_rung(enzui_theme::WeightRung::Medium)
+                .tone(TextTone::Muted)
+                .single_line_elided(),
+        );
+    }
+    line.into()
 }
 
 pub fn root(a: &Weather) -> El<'_> {
@@ -213,30 +236,25 @@ pub fn root(a: &Weather) -> El<'_> {
 
             match (a.page, &a.saved.current) {
                 (Page::Home, Some(p)) => {
-                    // The country sits under the city so a long city name
-                    // does not squeeze it to a few letters beside the actions.
-                    let location = enz_window_title(p.name.clone())
-                        .subtitle(p.country.clone())
-                        .centered(false)
-                        .into_element();
+                    let location = enz_view_that_fits(vec![
+                        Box::new(move || location_line(&p.name, Some(&p.country), false)),
+                        Box::new(move || location_line(&p.name, p.short_country(), false)),
+                        Box::new(move || location_line(&p.name, p.short_country(), true)),
+                    ])
+                    .into_element();
                     let location = container(location)
                         .id(Id::new("location-title"))
                         .width(Fill);
-                    let full = format!("{}, {}", p.name, p.country);
-                    if p.name.chars().count() > 18 || p.country.chars().count() > 26 {
-                        bar = bar.push(
-                            iced::widget::tooltip(
-                                location,
-                                container(text(full).size(12.))
-                                    .width(Length::Shrink.max(260.))
-                                    .padding(8.),
-                                iced::widget::tooltip::Position::Bottom,
-                            )
-                            .style(container::rounded_box),
-                        );
-                    } else {
-                        bar = bar.push(location);
-                    }
+                    bar = bar.push(
+                        iced::widget::tooltip(
+                            location,
+                            container(text(format!("{}, {}", p.name, p.country)).size(12.))
+                                .width(Length::Shrink.max(260.))
+                                .padding(8.),
+                            iced::widget::tooltip::Position::Bottom,
+                        )
+                        .style(container::rounded_box),
+                    );
                     bar.fluid_content(62.).into_element()
                 }
                 (Page::Info, _) => bar.title(tr("Data & privacy")).into_element(),

@@ -46,6 +46,8 @@ pub struct Place {
     pub name: String,
     pub region: String,
     pub country: String,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub country_code: Option<String>,
     pub lat: i32,
     pub lon: i32,
     pub zone: String,
@@ -62,6 +64,22 @@ impl Place {
     }
     pub fn coords(&self) -> (f64, f64) {
         (self.lat as f64 / 100., self.lon as f64 / 100.)
+    }
+    pub fn short_country(&self) -> Option<&str> {
+        let code = self
+            .country_code
+            .as_deref()
+            .filter(|s| s.len() == 2 && s.bytes().all(|b| b.is_ascii_uppercase()))
+            .or_else(|| {
+                // Older saved locations have only the English name from geocoding.
+                include_str!("../assets/countries.tsv")
+                    .lines()
+                    .find_map(|line| {
+                        let (code, name) = line.split_once('\t')?;
+                        (name == self.country).then_some(code)
+                    })
+            })?;
+        Some(if code == "US" { "USA" } else { code })
     }
     pub fn area(&self) -> String {
         if self.region.is_empty() || self.region == self.name || self.region == self.country {
@@ -85,6 +103,7 @@ struct Geo {
     latitude: f64,
     longitude: f64,
     country: Option<String>,
+    country_code: Option<String>,
     admin1: Option<String>,
     timezone: Option<String>,
 }
@@ -106,6 +125,7 @@ pub fn search_results(data: &[u8]) -> Option<Vec<Place>> {
                 id: g.id,
                 name: g.name,
                 country: g.country?,
+                country_code: g.country_code,
                 region: g.admin1.unwrap_or_default(),
                 lat: (100. * g.latitude).round() as i32,
                 lon: (100. * g.longitude).round() as i32,

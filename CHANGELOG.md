@@ -1,5 +1,9 @@
 # Weather changes
 
+## 0.5.7
+
+The title bar now shows the city and country side by side. When space is tight, the country name switches to a short code.
+
 ## 0.5.6
 
 Weather now fetches a missing or outdated forecast for your saved city when you open the app and retries when the network returns.
