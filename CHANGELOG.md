@@ -1,5 +1,9 @@
 # Weather changes
 
+## 0.5.6
+
+Weather now fetches a missing or outdated forecast for your saved city when you open the app and retries when the network returns.
+
 ## 0.5.5
 
 Screen readers can now see and read the app.
