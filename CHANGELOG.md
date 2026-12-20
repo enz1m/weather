@@ -1,3 +1,7 @@
+## 0.5.10 — 2026-12-20
+
+- Add headless Assistant support to read the selected place's cached forecast.
+
 # Weather changes
 
 ## 0.5.9
