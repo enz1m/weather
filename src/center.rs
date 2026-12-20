@@ -329,7 +329,8 @@ impl BackgroundApp for Background {
             BgMsg::TaskRefused => Task::none(),
             #[cfg(test)]
             BgMsg::TestForecast => {
-                self.test_reply = Some(snapshot(&self.app.saved, 0, 3));
+                let at = self.app.saved.cache.first().map_or(0, |s| s.at);
+                self.test_reply = Some(snapshot(&self.app.saved, at, 3));
                 Task::none()
             }
         }
@@ -431,12 +432,7 @@ mod tests;
 #[test]
 fn background_worker_delivers_tasks_serves_call_and_exits_on_idle() {
     let tasks = Arc::new(TaskHost::spawn().expect("task host"));
-    let (app, boot) = crate::app::Weather::new(
-        enzui_widgets::single_instance::SingleInstance::standalone(),
-        None,
-        false,
-        true,
-    );
+    let app = crate::tests::sample(false);
     let check = Task::perform(async {}, |()| BgMsg::TestForecast);
     let exit = run_background_loop(
         Background {
@@ -446,7 +442,7 @@ fn background_worker_delivers_tasks_serves_call_and_exits_on_idle() {
             allow_idle_without_host: true,
             test_reply: None,
         },
-        Task::batch([boot.map(BgMsg::App), check]),
+        check,
         &tasks,
         std::time::Duration::from_millis(80),
     )
@@ -454,6 +450,8 @@ fn background_worker_delivers_tasks_serves_call_and_exits_on_idle() {
     let BackgroundExit::Idle(bg) = exit else {
         panic!("expected BackgroundExit::Idle");
     };
-    assert!(bg.test_reply.is_some());
+    let reply = bg.test_reply.expect("forecast served");
+    assert_eq!(reply["state"], "fresh");
+    assert_eq!(reply["model"]["temperature"], -7);
     assert!(!tasks.has_work());
 }
