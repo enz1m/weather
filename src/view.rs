@@ -20,7 +20,7 @@ use enzui_widgets::{
     link::{LinkSize, enz_link},
     list_row_surface::enz_list_row_surface,
     scroll_view::enz_scroll_view,
-    text_field::{TextFieldSize, enz_text_field_owned},
+    text_field::TextFieldSize,
     theme_lookup::palette,
     title_bar::enz_title_bar,
     toolbar_icon::{ToolbarIconTokens, enz_toolbar_icon},
@@ -405,32 +405,22 @@ fn places(a: &Weather) -> El<'_> {
         .size(30., 16.)
         .hover_fill_inset(2.)
         .into_element();
-        let field = enz_text_field_owned("", tr("City name"), a.query.clone(), Msg::Query)
+        let field = enzui_widgets::search_field::enz_search_field(&a.query, Msg::Query)
+            .placeholder(tr("City name"))
             .id(Id::new("query"))
-            .aria_label(tr("City name"))
+            .responsive(false)
             .size(TextFieldSize::Lg)
-            .padding_x(5.)
-            .leading(
-                container(
-                    enz_icon("search")
-                        .size(16.)
-                        .tint_theme_tone(IconTone::Muted)
-                        .into_element(),
-                )
-                .padding(if i18n::rtl() {
-                    iced::padding::right(6)
-                } else {
-                    iced::padding::left(6)
-                }),
-            )
-            .trailing(action)
             .on_submit(if a.job.is_some() {
                 Msg::Cancel
             } else {
                 Msg::Submit
             })
             .into_element();
-        all = all.push(container(field).id(Id::new("search-frame")).width(Fill));
+        all = all.push(
+            container(row![field, action].spacing(4).align_y(Alignment::Center))
+                .id(Id::new("search-frame"))
+                .width(Fill),
+        );
         if empty {
             all=all.push(sub(tr("Search sends a city name to Open-Meteo. Choose a result to share its rounded city coordinates.")))
         }
