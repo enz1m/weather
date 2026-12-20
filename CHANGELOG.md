@@ -1,5 +1,9 @@
 # Weather changes
 
+## 0.5.9
+
+- Choose About Weather from the menu to see the app version, licence, website and source code.
+
 ## 0.5.8
 
 - This update includes enzUI support for clearing search fields and more even borders around full-width content.
