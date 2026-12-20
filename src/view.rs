@@ -142,6 +142,9 @@ fn location_line(city: &str, country: Option<&str>, elide_city: bool) -> El<'sta
 }
 
 pub fn root(a: &Weather) -> El<'_> {
+    crate::about::INFO.host(a.about_open, main_view(a), Msg::AppAbout)
+}
+fn main_view(a: &Weather) -> El<'_> {
     enz_app_shell(move || body(a))
         .layout(ShellLayout::TitlebarContent)
         .tokens(ShellTokens::default().gap(0.))
@@ -214,6 +217,9 @@ pub fn root(a: &Weather) -> El<'_> {
                     Msg::Info,
                 ),
             ]);
+            items.push(crate::about::INFO.action(Msg::AppAbout(
+                enzui_widgets::about_dialog::AboutAction::Show,
+            )));
             let mut bar = enz_title_bar()
                 .actions(items, Msg::Menu)
                 .action_inline_limit(0)

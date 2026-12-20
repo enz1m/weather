@@ -38,6 +38,7 @@ impl Credit {
 }
 #[derive(Clone, Debug)]
 pub enum Msg {
+    AppAbout(enzui_widgets::about_dialog::AboutAction),
     Age,
     Center(u64, Box<enzui_agent::center::ConnectorEvent>),
     CenterDeadline(u64),
@@ -76,6 +77,7 @@ pub struct Weather {
     pub window: Size,
     pub saved: Saved,
     pub(crate) local: crate::center::Local,
+    pub about_open: bool,
     pub menu: bool,
     pub confirm: bool,
     pub page: Page,
@@ -153,6 +155,7 @@ impl Weather {
             window: SIZE,
             saved,
             local: Default::default(),
+            about_open: false,
             menu: false,
             confirm: false,
             page,
@@ -394,6 +397,10 @@ impl Weather {
                 task = iced::window::latest()
                     .then(move |id| id.map_or_else(Task::none, |id| c.into_task(id)))
             }
+            Msg::AppAbout(event) => {
+                self.menu = false;
+                return event.update(&mut self.about_open);
+            }
             Msg::Menu => self.menu = !self.menu,
             Msg::HideMenu => {}
             Msg::Units => {
@@ -530,6 +537,7 @@ impl Weather {
                     self.hour.saturating_sub(1) / n * n
                 }
             }
+            Msg::Key(..) if self.about_open => return Task::none(),
             Msg::Key(key, ctrl) => {
                 let action = match key {
                     Key::Named(Named::Escape) if self.menu => Msg::HideMenu,
