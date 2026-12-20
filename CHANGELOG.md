@@ -1,5 +1,9 @@
 # Weather changes
 
+## 0.5.8
+
+- This update includes enzUI support for clearing search fields and more even borders around full-width content.
+
 ## 0.5.7
 
 The title bar now shows the city and country side by side. When space is tight, the country name switches to a short code.

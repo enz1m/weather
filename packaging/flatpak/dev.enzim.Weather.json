@@ -40,8 +40,8 @@
         },
         {
           "type": "archive",
-          "url": "https://github.com/enz1m/weather/releases/download/v0.5.6/weather-cargo-vendor-0.5.6.tar.xz",
-          "sha256": "6dc3a970a54d069e00b250a89096106351daa66bd79c83e4ac774caf172787d7",
+          "url": "https://github.com/enz1m/weather/releases/download/v0.5.8/weather-cargo-vendor-0.5.8.tar.xz",
+          "sha256": "2b033aa128abfbeaae8b4468b786c4b49d076275beebe992b2e78018c66c2fc7",
           "strip-components": 1
         },
         {
