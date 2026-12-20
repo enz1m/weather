@@ -4,17 +4,23 @@ use crate::{
     app::Msg,
     model::{EXPIRED, FRESH, Saved, condition, fmt},
 };
-use enzui_agent::center::{
-    AppFunction, AppFunctionRegistry, AppMetadata, CenterHost, CenterProvision, CenterTurn,
-    ConnectorEvent, ConsentScope, FunctionRisk, FunctionSpec, object_schema as object,
+use enzui_agent::center::background::{
+    BackgroundApp, BackgroundExit, DEFAULT_IDLE_EXIT, Disposition, run as run_background_loop,
 };
-use iced::Subscription;
+use enzui_agent::center::task_host::{TaskHost, TaskHostError};
+use enzui_agent::center::{
+    AppFunction, AppFunctionRegistry, AppMetadata, CenterHost, CenterProvision, CenterStatus,
+    CenterTurn, ConnectorEvent, ConsentScope, FunctionRisk, FunctionSpec,
+    object_schema as object,
+};
+use iced::{Subscription, Task};
 use serde::Deserialize;
 use serde_json::{Value, json};
 use std::{
     os::unix::fs::{FileTypeExt, MetadataExt},
     path::Path,
-    time::SystemTime,
+    sync::Arc,
+    time::{Instant, SystemTime},
 };
 
 fn private_socket(path: &Path) -> bool {
@@ -48,7 +54,7 @@ pub(crate) fn diagnose() {
 
 #[derive(Deserialize)]
 #[serde(deny_unknown_fields)]
-struct Read {
+pub(crate) struct Read {
     #[serde(default = "default_hours")]
     hours: u8,
 }
@@ -56,7 +62,11 @@ fn default_hours() -> u8 {
     3
 }
 
-fn metadata() -> AppMetadata {
+pub(crate) enum Request {
+    SelectedForecast(Read),
+}
+
+pub(crate) fn metadata() -> AppMetadata {
     AppMetadata {
         id: APP_ID.into(),
         name: crate::i18n::tr("Weather"),
@@ -66,12 +76,12 @@ fn metadata() -> AppMetadata {
         version: env!("CARGO_PKG_VERSION").into(),
     }
 }
-fn registry() -> AppFunctionRegistry<Read> {
+pub(crate) fn registry() -> AppFunctionRegistry<Request> {
     crate::i18n::localizer(vec![enzui_core::localization::Locale::default()])
         .scope(localized_registry)
 }
 
-fn localized_registry() -> AppFunctionRegistry<Read> {
+fn localized_registry() -> AppFunctionRegistry<Request> {
     let temp = json!({"type":"integer","minimum":-200,"maximum":200});
     let label = json!({"type":"string","minLength":1,"maxLength":32});
     let time = json!({"type":"integer","minimum":0,"maximum":4102444800i64});
@@ -110,11 +120,11 @@ fn localized_registry() -> AppFunctionRegistry<Read> {
         &["state", "source", "license", "data"],
     );
     let spec=FunctionSpec::new("selected_forecast",crate::i18n::tr("Read the selected forecast"),
-        crate::i18n::tr("Read Weather’s cached model estimate and up to six future hours (default three). Stale means old, not current. No place names, other places, coordinates or refresh. Credit Open-Meteo."),
+        crate::i18n::tr("Read Weather’s current cached conditions and up to six future hours (default three; use hours=0 for current only). Stale means old, not current. No place names, other places, coordinates or refresh. Credit Open-Meteo."),
         object(json!({"hours":{"type":"integer","minimum":0,"maximum":6}}),&[]),
         output,FunctionRisk::SensitiveRead,vec![ConsentScope::Once]).max_result_bytes(4096);
     AppFunctionRegistry::from_functions(vec![
-        AppFunction::typed(spec, |r: Read| r).expect("fixed forecast spec"),
+        AppFunction::typed(spec, Request::SelectedForecast).expect("fixed forecast spec"),
     ])
     .expect("Weather registry")
 }
@@ -174,16 +184,17 @@ pub(crate) struct Local {
     pub state: State,
     pub standalone: bool,
     generation: u64,
-    host: Option<Box<CenterHost<Read>>>,
+    host: Option<Box<CenterHost<Request>>>,
 }
 impl Local {
     pub fn inspect(&mut self) {
         if !self.standalone && self.host.is_none() && !cfg!(test) {
-            self.state = if provision().is_some() {
-                State::Off
+            if provision().is_some() {
+                self.state = State::Off;
+                self.enable();
             } else {
-                State::Hidden
-            };
+                self.state = State::Hidden;
+            }
         }
     }
     pub fn stop(&mut self) {
@@ -264,22 +275,185 @@ impl Local {
         if host.is_available() {
             self.state = State::Active
         }
-        if let CenterTurn::Call(call, read) = turn {
+        if let CenterTurn::Call(call, req) = turn {
             if !host.is_live(&call) {
                 let _ = host.poll_ended();
                 return;
             }
-            let reply = if read.hours <= 6 {
-                Ok(snapshot(saved, now, read.hours))
-            } else {
-                Err(enzui_agent::center::CenterFailure::new(
-                    "invalid_arguments",
-                    crate::i18n::tr("Use 0 to 6 whole hours."),
-                ))
+            let reply = match req {
+                Request::SelectedForecast(read) => {
+                    if read.hours <= 6 {
+                        Ok(snapshot(saved, now, read.hours))
+                    } else {
+                        Err(enzui_agent::center::CenterFailure::new(
+                            "invalid_arguments",
+                            crate::i18n::tr("Use 0 to 6 whole hours."),
+                        ))
+                    }
+                }
             };
             host.answer(call, reply)
         }
     }
 }
+
+#[derive(Clone, Debug)]
+enum BgMsg {
+    App(Msg),
+    TaskRefused,
+    #[cfg(test)]
+    TestForecast,
+}
+
+struct Background {
+    app: crate::app::Weather,
+    present: bool,
+    tasks: Arc<TaskHost<BgMsg>>,
+    #[cfg(test)]
+    allow_idle_without_host: bool,
+    #[cfg(test)]
+    test_reply: Option<Value>,
+}
+
+impl BackgroundApp for Background {
+    type Message = BgMsg;
+
+    fn update(&mut self, message: BgMsg) -> Task<BgMsg> {
+        match message {
+            BgMsg::App(msg) => {
+                if matches!(msg, Msg::Activate) {
+                    self.present = true;
+                }
+                self.app.update(msg).map(BgMsg::App)
+            }
+            BgMsg::TaskRefused => Task::none(),
+            #[cfg(test)]
+            BgMsg::TestForecast => {
+                self.test_reply = Some(snapshot(&self.app.saved, 0, 3));
+                Task::none()
+            }
+        }
+    }
+
+    fn subscription(&self) -> Subscription<BgMsg> {
+        Subscription::batch([
+            self.app.local.subscriptions().map(BgMsg::App),
+            self.app
+                .desktop
+                .subscription(|_| Msg::Activate)
+                .map(BgMsg::App),
+            self.tasks
+                .subscription(1, |res| res.unwrap_or(BgMsg::TaskRefused)),
+        ])
+    }
+
+    fn disposition(&self) -> Disposition {
+        if self.present {
+            return Disposition::Present;
+        }
+        let live_calls = self
+            .app
+            .local
+            .host
+            .as_ref()
+            .map_or(0, |h| h.live_calls());
+        if live_calls > 0 || self.tasks.has_work() {
+            return Disposition::Working;
+        }
+        let Some(host) = self.app.local.host.as_ref() else {
+            #[cfg(test)]
+            if self.allow_idle_without_host {
+                return Disposition::Idle;
+            }
+            return Disposition::Exit;
+        };
+        match host.status() {
+            CenterStatus::Stopped(_) | CenterStatus::Disconnected(_) => Disposition::Exit,
+            _ => Disposition::Idle,
+        }
+    }
+
+    fn wake_at(&self) -> Option<Instant> {
+        let deadline = self.app.local.host.as_ref()?.next_deadline()?;
+        let wait = deadline
+            .duration_since(SystemTime::now())
+            .unwrap_or_default();
+        Some(Instant::now() + wait)
+    }
+
+    fn wake(&mut self) -> Task<BgMsg> {
+        if let Some(host) = self.app.local.host.as_mut() {
+            let _ = host.poll_ended();
+        }
+        Task::none()
+    }
+
+    fn refused(&mut self, _error: TaskHostError) -> Task<BgMsg> {
+        Task::none()
+    }
+}
+
+pub(crate) fn run_background(
+    instance: enzui_widgets::single_instance::SingleInstance,
+) -> Result<Option<crate::app::Weather>, String> {
+    let tasks =
+        Arc::new(TaskHost::spawn().map_err(|error| format!("task host did not start: {error}"))?);
+    let (mut app, boot) = crate::app::Weather::new(instance, None, false, true);
+    app.local.inspect();
+    match run_background_loop(
+        Background {
+            app,
+            present: false,
+            tasks: Arc::clone(&tasks),
+            #[cfg(test)]
+            allow_idle_without_host: false,
+            #[cfg(test)]
+            test_reply: None,
+        },
+        boot.map(BgMsg::App),
+        &tasks,
+        DEFAULT_IDLE_EXIT,
+    )
+    .map_err(|error| error.to_string())?
+    {
+        BackgroundExit::Present(bg) => Ok(Some(bg.app)),
+        BackgroundExit::Idle(mut bg) | BackgroundExit::Exit(mut bg) => {
+            bg.app.local.stop();
+            Ok(None)
+        }
+    }
+}
+
 #[cfg(test)]
 mod tests;
+
+#[cfg(test)]
+#[test]
+fn background_worker_delivers_tasks_serves_call_and_exits_on_idle() {
+    let tasks = Arc::new(TaskHost::spawn().expect("task host"));
+    let (app, boot) = crate::app::Weather::new(
+        enzui_widgets::single_instance::SingleInstance::standalone(),
+        None,
+        false,
+        true,
+    );
+    let check = Task::perform(async {}, |()| BgMsg::TestForecast);
+    let exit = run_background_loop(
+        Background {
+            app,
+            present: false,
+            tasks: Arc::clone(&tasks),
+            allow_idle_without_host: true,
+            test_reply: None,
+        },
+        Task::batch([boot.map(BgMsg::App), check]),
+        &tasks,
+        std::time::Duration::from_millis(80),
+    )
+    .expect("background loop");
+    let BackgroundExit::Idle(bg) = exit else {
+        panic!("expected BackgroundExit::Idle");
+    };
+    assert!(bg.test_reply.is_some());
+    assert!(!tasks.has_work());
+}

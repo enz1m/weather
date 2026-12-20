@@ -95,7 +95,7 @@ pub struct Weather {
     pub job: Option<Job>,
     online: Option<bool>,
     forced_reduce: bool,
-    desktop: SingleInstance,
+    pub(crate) desktop: SingleInstance,
     store: Option<Store>,
     serial: u64,
     budget: Budget,

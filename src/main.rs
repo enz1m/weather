@@ -30,6 +30,7 @@ fn run(localizer: enzui_core::localization::Localizer) -> iced::Result {
     let mut offline = false;
     let mut standalone = false;
     let mut reduced = false;
+    let mut background = false;
     for arg in std::env::args().skip(1) {
         match arg.as_str() {
             "--offline" => offline = true,
@@ -37,6 +38,19 @@ fn run(localizer: enzui_core::localization::Localizer) -> iced::Result {
             "--check-local" => {
                 center::diagnose();
                 return Ok(());
+            }
+            "--export-agent-manifest" => {
+                use std::io::Write;
+                let bytes = enzui_agent::center::installed::manifest(
+                    &center::registry(),
+                    center::metadata(),
+                )
+                .expect("valid Weather tool catalog");
+                std::io::stdout().write_all(&bytes).expect("write catalog");
+                return Ok(());
+            }
+            "--agent-background" => {
+                background = true;
             }
             "--light" => theme = Some(false),
             "--dark" => theme = Some(true),
@@ -74,10 +88,23 @@ fn run(localizer: enzui_core::localization::Localizer) -> iced::Result {
             }
         }
     }
-    let owner = match SingleInstance::start(APP_ID) {
+    let mut owner = match SingleInstance::start(APP_ID) {
         InstanceStart::Forwarded => return Ok(()),
-        InstanceStart::Owner(o, _) => std::sync::Mutex::new(Some(o)),
+        InstanceStart::Owner(o, _) => Some(o),
     };
+    let presented = if background {
+        match center::run_background(owner.take().expect("owned instance")) {
+            Ok(Some(app)) => Some(app),
+            Ok(None) => return Ok(()),
+            Err(error) => {
+                eprintln!("enzim-weather: background mode: {error}");
+                std::process::exit(1);
+            }
+        }
+    } else {
+        None
+    };
+    let boot = std::sync::Mutex::new(Some((owner, presented)));
     let has = |name: &str| std::env::var_os(name).is_some_and(|s| !s.is_empty());
     if !(has("WAYLAND_DISPLAY") || has("WAYLAND_SOCKET") || cfg!(feature = "x11") && has("DISPLAY"))
     {
@@ -99,11 +126,15 @@ fn run(localizer: enzui_core::localization::Localizer) -> iced::Result {
     enzui_widgets::app_setup::run_with_services(
         iced::application(
             move || {
-                let instance = owner
+                let (inst, pres) = boot
                     .lock()
                     .unwrap_or_else(std::sync::PoisonError::into_inner)
                     .take()
-                    .unwrap_or_else(SingleInstance::standalone);
+                    .unwrap_or((None, None));
+                if let Some(app) = pres {
+                    return (app, iced::Task::none());
+                }
+                let instance = inst.unwrap_or_else(SingleInstance::standalone);
                 let (mut weather, task) = app::Weather::new(instance, theme, reduced, offline);
                 weather.local.standalone = standalone;
                 (weather, task)

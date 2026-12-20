@@ -10,6 +10,8 @@
   "command": "enzim-weather",
   "finish-args": [
     "--socket=wayland",
+    "--filesystem=xdg-run/enzui:ro",
+    "--filesystem=~/.local/state/enzui/apps/dev.enzim.Weather.credential.json:ro",
     "--talk-name=org.a11y.Bus",
     "--device=dri",
     "--share=network"
@@ -24,6 +26,8 @@
       "build-commands": [
         "cargo build --locked --offline --release --jobs \"${FLATPAK_BUILDER_N_JOBS:-2}\"",
         "install -Dm755 target/release/enzim-weather /app/bin/enzim-weather",
+        "mkdir -p /app/share/enzui/agent-apps",
+        "/app/bin/enzim-weather --export-agent-manifest > /app/share/enzui/agent-apps/dev.enzim.Weather.json",
         "install -Dm644 packaging/flatpak/dev.enzim.Weather.desktop /app/share/applications/dev.enzim.Weather.desktop",
         "install -Dm644 packaging/flatpak/dev.enzim.Weather.metainfo.xml /app/share/metainfo/dev.enzim.Weather.metainfo.xml",
         "install -Dm644 assets/weather.svg /app/share/icons/hicolor/scalable/apps/dev.enzim.Weather.svg",
