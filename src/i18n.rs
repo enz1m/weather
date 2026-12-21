@@ -3,7 +3,40 @@ use enzui_core::localization::{self, CatalogBuilder, Localizer};
 include!(concat!(env!("OUT_DIR"), "/embedded_locales.rs"));
 
 pub(crate) fn from_environment() -> Localizer {
-    localizer(localization::preferred_locales())
+    from_env_reader(|key| std::env::var(key).ok())
+}
+
+fn explicit_category_locale_from_env(
+    category: localization::LocaleCategory,
+    read: impl Fn(&str) -> Option<String>,
+) -> Option<localization::Locale> {
+    if read("ENZUI_LOCALE")
+        .and_then(|tag| tag.parse::<localization::Locale>().ok())
+        .is_some()
+    {
+        return None;
+    }
+    ["LC_ALL", category.variable()]
+        .into_iter()
+        .filter_map(&read)
+        .find_map(|value| localization::Locale::from_posix(&value).ok())
+}
+
+fn from_env_reader(read: impl Fn(&str) -> Option<String>) -> Localizer {
+    let preferred = read("ENZUI_LOCALE")
+        .and_then(|tag| tag.parse().ok())
+        .map_or_else(
+            || localization::preferred_locales_from_env(&read),
+            |locale| vec![locale],
+        );
+    let localizer = localizer(preferred);
+    for category in localization::LocaleCategory::ALL {
+        let _ = localizer.set_category_locale(
+            category,
+            explicit_category_locale_from_env(category, &read),
+        );
+    }
+    localizer
 }
 
 pub(crate) fn localizer(locales: Vec<localization::Locale>) -> Localizer {
@@ -17,14 +50,7 @@ pub(crate) fn localizer(locales: Vec<localization::Locale>) -> Localizer {
             eprintln!("warning: skipping invalid locale {locale:?}: {error}");
         }
     }
-    let localizer = Localizer::new(catalog.build(), locales, localization::Locale::default());
-    for category in localization::LocaleCategory::ALL {
-        let _ = localizer.set_category_locale(
-            category,
-            localization::category_locale_from_env(category, |key| std::env::var(key).ok()),
-        );
-    }
-    localizer
+    Localizer::new(catalog.build(), locales, localization::Locale::default())
 }
 
 pub(crate) fn tr(source: &str) -> String {
@@ -462,5 +488,21 @@ mod tests {
                 }
             });
         }
+    }
+
+    #[test]
+    fn german_language_uses_24_hour_time_despite_english_lang() {
+        let localizer = from_env_reader(|key| match key {
+            "LANGUAGE" => Some("de".to_owned()),
+            "LANG" => Some("en_US.UTF-8".to_owned()),
+            _ => None,
+        });
+        let utc = jiff::tz::TimeZone::UTC;
+        // 2026-12-21T16:30:00Z
+        let ts = 1797870600_i64;
+        localizer.scope(|| {
+            assert_eq!(time(ts, &utc), "16:30");
+            assert_eq!(compact_hour(ts, &utc), "16");
+        });
     }
 }

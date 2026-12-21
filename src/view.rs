@@ -747,15 +747,29 @@ fn hero<'a>(a: &'a Weather, f: &Forecast, w: f32) -> El<'a> {
 fn facts<'a>(a: &Weather, f: &Forecast, layout: ForecastLayout) -> El<'a> {
     let cell = |key: &'static str, glyph, label: String, data: String| {
         let size = (layout.current / 23.).clamp(14., 18.);
+        let compact_label = layout.current < 460. && label.chars().count() > 11;
+        let icon_size = if compact_label {
+            16.
+        } else if layout.current < 350. {
+            21.
+        } else {
+            24.
+        };
+        let label_el: El<'_> = if compact_label {
+            text(label)
+                .size(10.5)
+                .wrapping(text::Wrapping::None)
+                .style(|t: &iced::Theme| text::Style {
+                    color: Some(palette(t).text_muted),
+                })
+                .into()
+        } else {
+            fine(label)
+        };
         let r = container(
-            row![
-                a.art
-                    .marks
-                    .icon(glyph, if layout.current < 350. { 21. } else { 24. }),
-                fine(label)
-            ]
-            .spacing(4)
-            .align_y(Alignment::Center),
+            row![a.art.marks.icon(glyph, icon_size), label_el]
+                .spacing(if compact_label { 2 } else { 4 })
+                .align_y(Alignment::Center),
         )
         .id(Id::from(format!("metric-{key}-label")));
         let r = container(r).center_x(Fill);
