@@ -1,3 +1,7 @@
+## 0.5.12 — 2026-12-22
+
+- Times follow the language of the app, and the German sunset card fits.
+
 ## 0.5.10 — 2026-12-20
 
 - Add headless Assistant support to read the selected place's cached forecast.
