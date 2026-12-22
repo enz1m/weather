@@ -408,7 +408,13 @@ fn places(a: &Weather) -> El<'_> {
                 .label(tr("Cancel city search"))
                 .id(Id::new("cancel"))
         } else {
-            enz_toolbar_icon("search", Msg::Submit)
+            // The field already carries the magnifier.
+            let go = if i18n::rtl() {
+                "arrow-left"
+            } else {
+                "arrow-right"
+            };
+            enz_toolbar_icon(go, Msg::Submit)
                 .label(tr("Search for this city"))
                 .id(Id::new("submit"))
         }
