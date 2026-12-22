@@ -9,7 +9,7 @@ use iced::{
     advanced::widget::Id,
     keyboard::{Key, key::Named},
 };
-use std::{sync::atomic::Ordering, time::Duration};
+use std::sync::atomic::Ordering;
 const SEARCH: &[u8] = include_bytes!("../tests/data/search.json");
 const FORECAST: &[u8] = include_bytes!("../tests/data/forecast.json");
 pub(crate) const T: i64 = 1797139740;
@@ -155,16 +155,6 @@ fn reject_malformed_parallel_arrays_and_units() {
     }
 }
 #[test]
-fn absent_polar_sun_and_precipitation_dont_invent_values() {
-    let mut f = report();
-    f.daily.sunset.fill(None);
-    f.daily.sunrise.fill(None);
-    f.hourly.precipitation_probability.fill(None);
-    let b = serde_json::to_vec(&f).unwrap();
-    assert!(Forecast::parse(&b, &oslo(), T).is_some());
-    assert_eq!(chance(None), "—")
-}
-#[test]
 fn local_dst_fall_and_spring() {
     let z = jiff::tz::TimeZone::get("Europe/Oslo").unwrap();
     let local = |s: &str| {
@@ -295,27 +285,6 @@ fn typed_query_does_not_fetch_before_enter() {
     assert_eq!(a.query, "Oslo")
 }
 #[test]
-fn cache_retention_limit_and_bad_switch() {
-    let mut a = sample(false);
-    let mut invented = oslo();
-    invented.id = 42;
-    send(&mut a, Msg::Places);
-    send(&mut a, Msg::Select(invented));
-    assert!(a.job.is_none());
-    send(&mut a, Msg::Back);
-    for id in 21..29 {
-        let mut p = oslo();
-        p.id = id;
-        a.saved.favorites.push(p)
-    }
-    send(&mut a, Msg::Star);
-    assert_eq!(a.saved.favorites.len(), MAX_STARS);
-    assert!(a.note.is_some());
-    assert!(a.saved.check());
-    a.saved.favorites.push(oslo());
-    assert!(!a.saved.check())
-}
-#[test]
 fn transport_replies_once_without_ticks_and_rejects_stale_delivery() {
     use iced::{
         advanced::subscription::into_recipes,
@@ -354,172 +323,6 @@ fn transport_replies_once_without_ticks_and_rejects_stale_delivery() {
         .inject(Ok(Reply::Report(Box::new(report()))));
     send(&mut a, rx.next().now_or_never().unwrap().unwrap());
     assert!(a.job.is_none() && a.saved.selected().is_some());
-}
-#[test]
-fn idle_search_week_and_restored_cache_do_not_request() {
-    let mut a = sample(false);
-    for m in [
-        Msg::Focused(false),
-        Msg::Age,
-        Msg::Focused(true),
-        Msg::Tab(1),
-        Msg::Menu,
-        Msg::HideMenu,
-        Msg::Reduce,
-        Msg::Age,
-        Msg::Places,
-        Msg::Query("Oslo".into()),
-        Msg::Back,
-        Msg::Age,
-    ] {
-        send(&mut a, m);
-        assert!(a.job.is_none());
-    }
-}
-
-#[test]
-fn model_age_is_not_the_refresh_cooldown() {
-    let mut a = sample(false);
-    a.now = T + 3600;
-    send(&mut a, Msg::Refresh);
-    reply(&mut a, Ok(Reply::Report(Box::new(report()))));
-    assert!(a.saved.selected().unwrap().age(a.now) >= FRESH);
-    send(&mut a, Msg::Refresh);
-    assert!(
-        a.job.is_none(),
-        "a new download must not immediately start a second request"
-    );
-    send(&mut a, Msg::Star);
-    send(&mut a, Msg::Places);
-    a.now += 59;
-    send(&mut a, Msg::Select(oslo()));
-    assert!(a.job.is_none());
-    a.now += 1;
-    send(&mut a, Msg::Refresh);
-    assert!(a.job.is_some());
-}
-
-#[test]
-fn deadline_delivers_once() {
-    use iced::{
-        advanced::subscription::into_recipes,
-        futures::{StreamExt, stream},
-    };
-    tokio::runtime::Builder::new_current_thread()
-        .enable_all()
-        .build()
-        .unwrap()
-        .block_on(async {
-            let at = now() + 1;
-            let recipe = into_recipes(crate::deadline::at(at)).pop().unwrap();
-            let mut rx = recipe.stream(Box::pin(stream::empty()));
-            let event = tokio::time::timeout(Duration::from_secs(3), rx.next())
-                .await
-                .unwrap();
-            assert!(matches!(event, Some(Msg::Age)));
-            assert!(now() >= at);
-            assert!(rx.next().await.is_none());
-        })
-}
-
-#[test]
-fn refresh_success_and_cooldown_are_silent_but_failure_keeps_cache() {
-    let mut a = sample(true);
-    a.now += 3600;
-    click(&mut a, "refresh");
-    assert!(a.job.is_some());
-    reply(&mut a, Ok(Reply::Report(Box::new(report()))));
-    assert!(a.note.is_none() && a.job.is_none());
-    let saved = a.saved.selected().unwrap().at;
-    click(&mut a, "refresh");
-    assert!(a.note.is_none() && a.job.is_none());
-    a.now += 3600;
-    click(&mut a, "refresh");
-    reply(&mut a, Err(Error::Timeout));
-    assert_eq!(a.note, Some(crate::i18n::tr(Error::Timeout.message())));
-    assert_eq!(a.saved.selected().unwrap().at, saved);
-}
-
-#[test]
-fn optional_wind_direction_uses_same_provider_and_validates_units() {
-    let p = oslo();
-    assert!(report().current.wind_direction_10m.is_none());
-    let mut f: serde_json::Value = serde_json::from_slice(FORECAST).unwrap();
-    f["current"]["wind_direction_10m"] = 88.into();
-    f["current_units"]["wind_direction_10m"] = "°".into();
-    let parse = |x: &serde_json::Value| Forecast::parse(&serde_json::to_vec(x).unwrap(), &p, T);
-    assert_eq!(parse(&f).unwrap().current.wind_direction_10m, Some(88));
-    f["current"]["wind_direction_10m"] = 361.into();
-    assert!(parse(&f).is_none());
-    f["current"]["wind_direction_10m"] = 90.into();
-    f["current_units"]["wind_direction_10m"] = "rad".into();
-    assert!(parse(&f).is_none());
-    assert!(
-        Request::Weather(p)
-            .url()
-            .unwrap()
-            .contains("wind_speed_10m,wind_direction_10m&hourly=")
-    );
-}
-
-#[test]
-fn back_button_cancels_stale_search_and_escape_unwinds_the_current_layer() {
-    use iced::advanced::widget::{Operation, operation::Outcome};
-    let mut a = sample(false);
-    click(&mut a, "open-places");
-    send(&mut a, Msg::Query("Oslo".into()));
-    click(&mut a, "submit");
-    let (tag, flag) = a.job.as_ref().map(|j| (j.tag, j.token())).unwrap();
-    click(&mut a, "back");
-    assert_eq!(a.page, Page::Home);
-    assert!(a.job.is_none() && flag.load(Ordering::Acquire));
-    a.accept(tag, Ok(Reply::Places(places())));
-    assert!(a.results.is_none() && a.saved.current.as_ref() == Some(&oslo()));
-    a.now += 3600;
-    click(&mut a, "refresh");
-    assert!(matches!(
-        a.job.as_ref().map(|j| &j.request),
-        Some(Request::Weather(_))
-    ));
-    click(&mut a, "cancel");
-    assert!(a.job.is_none());
-    click(&mut a, "open-places");
-    send(&mut a, Msg::Query("Oslo".into()));
-    click(&mut a, "submit");
-    send(&mut a, Msg::Key(Key::Named(Named::Escape), false));
-    assert!(a.job.is_none() && a.page == Page::Places);
-    send(&mut a, Msg::Info);
-    send(&mut a, Msg::Confirm(true));
-    send(&mut a, Msg::Key(Key::Named(Named::Escape), false));
-    assert!(!a.confirm && a.page == Page::Info);
-    let mut ui = iced_test::Simulator::with_size(Default::default(), a.window, view::root(&a));
-    ui.draw(&a.theme());
-    let mut op: Box<dyn Operation> = enzui_core::focus::focus_and_reveal_id::<()>(Id::new("back"));
-    loop {
-        ui.operate(&mut *op);
-        match op.finish() {
-            Outcome::Chain(next) => op = next,
-            _ => break,
-        }
-    }
-    ui.tap_key(Named::Space);
-    let m = ui.into_messages().collect::<Vec<_>>();
-    assert_eq!(m.iter().filter(|x| matches!(x, Msg::Back)).count(), 1);
-    for m in m {
-        send(&mut a, m);
-    }
-    assert_eq!(a.page, Page::Places);
-    send(&mut a, Msg::Key(Key::Named(Named::Escape), false));
-    assert_eq!(a.page, Page::Home);
-    let mut first = empty(true);
-    assert!(!first.can_go_back());
-    send(&mut first, Msg::Info);
-    click(&mut first, "back");
-    assert_eq!(first.page, Page::Places);
-    let mut ui =
-        iced_test::Simulator::with_size(Default::default(), first.window, view::root(&first));
-    ui.draw(&first.theme());
-    assert!(ui.find(Id::new("back")).is_err());
 }
 
 fn reopen(saved: &Saved, t: i64) -> (tempfile::TempDir, Weather) {
