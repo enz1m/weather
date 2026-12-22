@@ -31,10 +31,8 @@ fn from_env_reader(read: impl Fn(&str) -> Option<String>) -> Localizer {
         );
     let localizer = localizer(preferred);
     for category in localization::LocaleCategory::ALL {
-        let _ = localizer.set_category_locale(
-            category,
-            explicit_category_locale_from_env(category, &read),
-        );
+        let _ = localizer
+            .set_category_locale(category, explicit_category_locale_from_env(category, &read));
     }
     localizer
 }

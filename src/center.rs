@@ -10,8 +10,7 @@ use enzui_agent::center::background::{
 use enzui_agent::center::task_host::{TaskHost, TaskHostError};
 use enzui_agent::center::{
     AppFunction, AppFunctionRegistry, AppMetadata, CenterHost, CenterProvision, CenterStatus,
-    CenterTurn, ConnectorEvent, ConsentScope, FunctionRisk, FunctionSpec,
-    object_schema as object,
+    CenterTurn, ConnectorEvent, ConsentScope, FunctionRisk, FunctionSpec, object_schema as object,
 };
 use iced::{Subscription, Task};
 use serde::Deserialize;
@@ -343,12 +342,7 @@ impl BackgroundApp for Background {
         if self.present {
             return Disposition::Present;
         }
-        let live_calls = self
-            .app
-            .local
-            .host
-            .as_ref()
-            .map_or(0, |h| h.live_calls());
+        let live_calls = self.app.local.host.as_ref().map_or(0, |h| h.live_calls());
         if live_calls > 0 || self.tasks.has_work() {
             return Disposition::Working;
         }
@@ -410,4 +404,3 @@ pub(crate) fn run_background(
 
 #[cfg(test)]
 mod tests;
-
