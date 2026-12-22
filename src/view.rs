@@ -89,7 +89,7 @@ fn btn<'a>(s: impl Into<String>, id: &'static str, msg: Msg, accent: bool) -> El
 fn icon<'a>(glyph: &'static str, label: &str, id: &'static str, msg: Msg, on: bool) -> El<'a> {
     enz_toolbar_icon(glyph, msg)
         .aria_label(label.to_owned())
-        .tooltip(label.to_owned())
+        .tooltip("")
         .enabled(on)
         .id(Id::new(id))
         .into_element()
@@ -238,7 +238,8 @@ fn main_view(a: &Weather) -> El<'_> {
                     enz_toolbar_icon("navigation.back", Msg::Back)
                         .size(30., 16.)
                         .hover_fill_inset(2.)
-                        .label(tr("Back"))
+                        .aria_label(tr("Back"))
+                        .tooltip("")
                         .id(Id::new("back"))
                         .into_element(),
                 );
@@ -405,7 +406,8 @@ fn places(a: &Weather) -> El<'_> {
     if !a.offline {
         let action = if a.job.is_some() {
             enz_toolbar_icon("x", Msg::Cancel)
-                .label(tr("Cancel city search"))
+                .aria_label(tr("Cancel city search"))
+                .tooltip("")
                 .id(Id::new("cancel"))
         } else {
             // The field already carries the magnifier.
@@ -415,7 +417,8 @@ fn places(a: &Weather) -> El<'_> {
                 "arrow-right"
             };
             enz_toolbar_icon(go, Msg::Submit)
-                .label(tr("Search for this city"))
+                .aria_label(tr("Search for this city"))
+                .tooltip("")
                 .id(Id::new("submit"))
         }
         .size(30., 16.)
