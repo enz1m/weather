@@ -751,6 +751,12 @@ fn hero<'a>(a: &'a Weather, f: &Forecast, w: f32) -> El<'a> {
 fn facts<'a>(a: &Weather, f: &Forecast, layout: ForecastLayout) -> El<'a> {
     let cell = |key: &'static str, glyph, label: String, data: String| {
         let size = (layout.current / 23.).clamp(14., 18.);
+        // Larger text needs the width where the longest value is.
+        let portion = if px(1.) > 1. {
+            label.chars().count().max(data.chars().count()) as u16
+        } else {
+            1
+        };
         let compact_label = layout.current < 460. && label.chars().count() > 11;
         let icon_size = if compact_label {
             16.
@@ -781,7 +787,7 @@ fn facts<'a>(a: &Weather, f: &Forecast, layout: ForecastLayout) -> El<'a> {
             container(container(title(data, size)).id(Id::from(format!("metric-{key}-value"))))
                 .center_x(Fill);
         container(column![r, val].spacing(3).width(Fill))
-            .width(Length::FillPortion(1))
+            .width(Length::FillPortion(portion))
             .id(Id::from(format!("metric-{key}")))
     };
     let h = f.current.relative_humidity_2m;
