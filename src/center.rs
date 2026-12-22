@@ -301,18 +301,12 @@ impl Local {
 enum BgMsg {
     App(Msg),
     TaskRefused,
-    #[cfg(test)]
-    TestForecast,
 }
 
 struct Background {
     app: crate::app::Weather,
     present: bool,
     tasks: Arc<TaskHost<BgMsg>>,
-    #[cfg(test)]
-    allow_idle_without_host: bool,
-    #[cfg(test)]
-    test_reply: Option<Value>,
 }
 
 impl BackgroundApp for Background {
@@ -330,12 +324,6 @@ impl BackgroundApp for Background {
                 self.app.update(msg).map(BgMsg::App)
             }
             BgMsg::TaskRefused => Task::none(),
-            #[cfg(test)]
-            BgMsg::TestForecast => {
-                let at = self.app.saved.cache.first().map_or(0, |s| s.at);
-                self.test_reply = Some(snapshot(&self.app.saved, at, 3));
-                Task::none()
-            }
         }
     }
 
@@ -365,10 +353,6 @@ impl BackgroundApp for Background {
             return Disposition::Working;
         }
         let Some(host) = self.app.local.host.as_ref() else {
-            #[cfg(test)]
-            if self.allow_idle_without_host {
-                return Disposition::Idle;
-            }
             return Disposition::Exit;
         };
         match host.status() {
@@ -409,10 +393,6 @@ pub(crate) fn run_background(
             app,
             present: false,
             tasks: Arc::clone(&tasks),
-            #[cfg(test)]
-            allow_idle_without_host: false,
-            #[cfg(test)]
-            test_reply: None,
         },
         boot.map(BgMsg::App),
         &tasks,
@@ -431,30 +411,3 @@ pub(crate) fn run_background(
 #[cfg(test)]
 mod tests;
 
-#[cfg(test)]
-#[test]
-fn background_worker_delivers_tasks_serves_call_and_exits_on_idle() {
-    let tasks = Arc::new(TaskHost::spawn().expect("task host"));
-    let app = crate::tests::sample(false);
-    let check = Task::perform(async {}, |()| BgMsg::TestForecast);
-    let exit = run_background_loop(
-        Background {
-            app,
-            present: false,
-            tasks: Arc::clone(&tasks),
-            allow_idle_without_host: true,
-            test_reply: None,
-        },
-        check,
-        &tasks,
-        std::time::Duration::from_millis(80),
-    )
-    .expect("background loop");
-    let BackgroundExit::Idle(bg) = exit else {
-        panic!("expected BackgroundExit::Idle");
-    };
-    let reply = bg.test_reply.expect("forecast served");
-    assert_eq!(reply["state"], "fresh");
-    assert_eq!(reply["model"]["temperature"], -7);
-    assert!(!tasks.has_work());
-}

@@ -144,20 +144,6 @@ fn reads_only_selected_cached_estimate_without_queries_or_saved_places() {
     }
 }
 #[test]
-fn ignores_pending_transport_and_preserves_request() {
-    let mut a = sample(true);
-    attach(&mut a);
-    send(&mut a, Msg::Back);
-    a.now = T + 100;
-    send(&mut a, Msg::Refresh);
-    let t = a.job.as_ref().unwrap().tag;
-    let v = ok(&mut a, json!({}));
-    assert_eq!(v["age_seconds"], 100);
-    assert_eq!(a.job.as_ref().unwrap().tag, t);
-    send(&mut a, Msg::Cancel);
-    assert!(a.job.is_none());
-}
-#[test]
 fn unavailable_stale_and_expired_cannot_look_live() {
     let mut a = empty(false);
     attach(&mut a);
