@@ -35,9 +35,13 @@ use iced::{
     widget::{Space, button, column, container, row, rule, stack, svg, text},
 };
 type El<'a> = Element<'a, Msg>;
+/// A text size of this app at the desktop text size.
+fn px(size: f32) -> f32 {
+    enzui_theme::text_scale::effective().apply_px(size)
+}
 fn title<'a>(s: impl Into<String>, size: f32) -> El<'a> {
     text(s.into())
-        .size(size)
+        .size(px(size))
         .font(Font {
             weight: font::Weight::Semibold,
             ..Font::default()
@@ -48,7 +52,7 @@ fn title<'a>(s: impl Into<String>, size: f32) -> El<'a> {
 }
 fn sub<'a>(s: impl Into<String>) -> El<'a> {
     text(s.into())
-        .size(12)
+        .size(px(12.))
         .style(|t| text::Style {
             color: Some(palette(t).text_muted),
         })
@@ -56,7 +60,7 @@ fn sub<'a>(s: impl Into<String>) -> El<'a> {
 }
 fn fine<'a>(s: impl Into<String>) -> El<'a> {
     text(s.into())
-        .size(11)
+        .size(px(11.))
         .wrapping(text::Wrapping::None)
         .ellipsis(text::Ellipsis::End)
         .style(|t| text::Style {
@@ -254,7 +258,7 @@ fn main_view(a: &Weather) -> El<'_> {
                     bar = bar.push(
                         iced::widget::tooltip(
                             location,
-                            container(text(format!("{}, {}", p.name, p.country)).size(12.))
+                            container(text(format!("{}, {}", p.name, p.country)).size(px(12.)))
                                 .width(Length::Shrink.max(260.))
                                 .padding(8.),
                             iced::widget::tooltip::Position::Bottom,
@@ -567,7 +571,7 @@ fn favorite<'a>(a: &'a Weather, saved: bool) -> El<'a> {
         });
     iced::widget::tooltip(
         star,
-        container(text(label).size(12.)).padding(5),
+        container(text(label).size(px(12.))).padding(5),
         iced::widget::tooltip::Position::Top,
     )
     .style(iced::widget::container::rounded_box)
@@ -757,7 +761,7 @@ fn facts<'a>(a: &Weather, f: &Forecast, layout: ForecastLayout) -> El<'a> {
         };
         let label_el: El<'_> = if compact_label {
             text(label)
-                .size(10.5)
+                .size(px(10.5))
                 .wrapping(text::Wrapping::None)
                 .style(|t: &iced::Theme| text::Style {
                     color: Some(palette(t).text_muted),
@@ -845,7 +849,7 @@ fn hourly<'a>(a: &Weather, f: &Forecast, layout: ForecastLayout) -> El<'a> {
         );
         let hover = iced::widget::tooltip(
             col,
-            container(text(tip).size(13)).padding(7),
+            container(text(tip).size(px(13.))).padding(7),
             iced::widget::tooltip::Position::Top,
         )
         .style(iced::widget::container::rounded_box);
@@ -900,7 +904,7 @@ fn week<'a>(a: &Weather, f: &Forecast, layout: ForecastLayout) -> El<'a> {
     let mut c = column![].spacing(if layout.mode == Mode::Tabs { 3 } else { 1 });
     let glyph_size = (layout.daily_row * 0.62).clamp(23., 44.);
     let text_size = (12. + (layout.daily_row - 28.) / 10.).clamp(13., 17.);
-    let date_width = (text_size * 4.8).ceil().max(63.);
+    let date_width = px((text_size * 4.8).ceil().max(63.));
     let tz = f.tz();
     for i in 0..7 {
         let date = format!(
@@ -917,7 +921,7 @@ fn week<'a>(a: &Weather, f: &Forecast, layout: ForecastLayout) -> El<'a> {
         .spacing(5)
         .align_y(Alignment::Center)
         .mirrored(i18n::rtl());
-        if layout.daily >= 357. {
+        if layout.daily >= px(357.) {
             r = r.push(container(fine(condition(d.weather_code[i], true).1)).width(Fill))
         } else {
             r = r.push(Space::new().width(Fill))
@@ -934,15 +938,15 @@ fn week<'a>(a: &Weather, f: &Forecast, layout: ForecastLayout) -> El<'a> {
                     .spacing(2)
                     .align_y(Alignment::Center),
                 )
-                .align_right(43),
+                .align_right(px(43.)),
             )
-            .push(container(sub(temp(d.temperature_2m_min[i], a.saved.us))).align_right(39))
+            .push(container(sub(temp(d.temperature_2m_min[i], a.saved.us))).align_right(px(39.)))
             .push(
                 container(title(
                     temp(d.temperature_2m_max[i], a.saved.us),
                     text_size + 1.,
                 ))
-                .align_right(39),
+                .align_right(px(39.)),
             );
         if i > 0 {
             c = c.push(rule::horizontal(1))
