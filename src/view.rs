@@ -714,6 +714,10 @@ fn hero<'a>(a: &'a Weather, f: &Forecast, w: f32) -> El<'a> {
     let unit = if us { "F" } else { "C" };
     let t = temp(c.temperature_2m, us);
     let scale = (w / 380.).clamp(0.79, 1.45);
+    // The picture keeps its size, so the lines beside the temperature grow only as far as they fit.
+    let line = scale * px(1.).clamp(1., 1.3);
+    let one_line = w * 0.87 / name.chars().count().max(1) as f32;
+    let name_size = (20. * line).min(one_line).max(20. * scale);
     let text = column![
         container(
             row![
@@ -727,10 +731,10 @@ fn hero<'a>(a: &'a Weather, f: &Forecast, w: f32) -> El<'a> {
             .mirrored(i18n::rtl()),
         )
         .id(Id::new("temperature-unit")),
-        postcard(&name, 20. * scale, true, day),
+        postcard(&name, name_size, true, day),
         postcard(
             i18n::feels_like(&temp(c.apparent_temperature, us)),
-            14. * scale,
+            14. * line,
             false,
             day
         ),
@@ -739,7 +743,7 @@ fn hero<'a>(a: &'a Weather, f: &Forecast, w: f32) -> El<'a> {
                 &temp(d.temperature_2m_max[0], us),
                 &temp(d.temperature_2m_min[0], us)
             ),
-            13. * scale,
+            13. * line,
             true,
             day
         )
@@ -756,7 +760,8 @@ fn hero<'a>(a: &'a Weather, f: &Forecast, w: f32) -> El<'a> {
 }
 fn facts<'a>(a: &Weather, f: &Forecast, layout: ForecastLayout) -> El<'a> {
     let cell = |key: &'static str, glyph, label: String, data: String| {
-        let size = (layout.current / 23.).clamp(14., 18.);
+        // Larger text already grows the values, so narrow cells start smaller.
+        let size = (layout.current / 23. / px(1.)).clamp(14., 18.);
         // Larger text needs the width where the longest value is.
         let portion = if px(1.) > 1. {
             label.chars().count().max(data.chars().count()) as u16
