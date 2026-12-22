@@ -900,6 +900,7 @@ fn week<'a>(a: &Weather, f: &Forecast, layout: ForecastLayout) -> El<'a> {
     let mut c = column![].spacing(if layout.mode == Mode::Tabs { 3 } else { 1 });
     let glyph_size = (layout.daily_row * 0.62).clamp(23., 44.);
     let text_size = (12. + (layout.daily_row - 28.) / 10.).clamp(13., 17.);
+    let date_width = (text_size * 4.8).ceil().max(63.);
     let tz = f.tz();
     for i in 0..7 {
         let date = format!(
@@ -909,7 +910,7 @@ fn week<'a>(a: &Weather, f: &Forecast, layout: ForecastLayout) -> El<'a> {
         );
         let mut r = row![
             container(title(date, text_size))
-                .width(63)
+                .width(date_width)
                 .id(Id::new("daily-date")),
             container(glyph(a, d.weather_code[i], true, glyph_size)).id(Id::new("daily-glyph"))
         ]
