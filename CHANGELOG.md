@@ -1,3 +1,11 @@
+## 0.5.13 — 2026-12-23
+
+- Weather values, the wind direction and the day column stay whole at larger text sizes.
+- The city search field shows that it opens a list.
+- Everything in the app grows with the text size you choose in Settings.
+- Menus are calmer and wide enough for their text, and tooltips appear only where an icon needs explaining.
+- The new texts are available in all supported languages.
+
 ## 0.5.12 — 2026-12-22
 
 - Times follow the language of the app, and the German sunset card fits.
