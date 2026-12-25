@@ -56,15 +56,15 @@
   <screenshots>
     <screenshot type="default">
       <caption>Weather showing a sunny day</caption>
-      <image>https://raw.githubusercontent.com/enz1m/weather/767584cd249ab5fffc8d3da4048c01da9d8445e5/docs/screenshots/window-light.png</image>
+      <image>https://raw.githubusercontent.com/enz1m/weather/6ad2e0acd3b21394ac330875525baa2fc91d4f07/docs/screenshots/window-light.png</image>
     </screenshot>
     <screenshot>
       <caption>Weather in dark mode</caption>
-      <image>https://raw.githubusercontent.com/enz1m/weather/767584cd249ab5fffc8d3da4048c01da9d8445e5/docs/screenshots/window-dark.png</image>
+      <image>https://raw.githubusercontent.com/enz1m/weather/6ad2e0acd3b21394ac330875525baa2fc91d4f07/docs/screenshots/window-dark.png</image>
     </screenshot>
     <screenshot>
       <caption>A thunderstorm</caption>
-      <image>https://raw.githubusercontent.com/enz1m/weather/767584cd249ab5fffc8d3da4048c01da9d8445e5/docs/screenshots/storm.png</image>
+      <image>https://raw.githubusercontent.com/enz1m/weather/6ad2e0acd3b21394ac330875525baa2fc91d4f07/docs/screenshots/storm.png</image>
     </screenshot>
   </screenshots>
   <content_rating type="oars-1.1"/>
