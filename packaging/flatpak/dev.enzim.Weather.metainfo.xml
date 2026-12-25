@@ -54,10 +54,18 @@
   <url type="homepage">https://github.com/enz1m/weather</url>
   <url type="bugtracker">https://github.com/enz1m/weather/issues</url>
   <screenshots>
-    <screenshot type="default"><caption>A sunny afternoon in Sydney</caption><image>https://raw.githubusercontent.com/enz1m/weather/main/docs/screenshots/light.png</image></screenshot>
-    <screenshot><caption>Snow in Oslo in dark mode</caption><image>https://raw.githubusercontent.com/enz1m/weather/main/docs/screenshots/dark.png</image></screenshot>
-    <screenshot><caption>Seven-day forecast for Tokyo</caption><image>https://raw.githubusercontent.com/enz1m/weather/main/docs/screenshots/green.png</image></screenshot>
-    <screenshot><caption>Saved cities</caption><image>https://raw.githubusercontent.com/enz1m/weather/main/docs/screenshots/purple.png</image></screenshot>
+    <screenshot type="default">
+      <caption>Weather showing a sunny day</caption>
+      <image>https://raw.githubusercontent.com/enz1m/weather/767584cd249ab5fffc8d3da4048c01da9d8445e5/docs/screenshots/window-light.png</image>
+    </screenshot>
+    <screenshot>
+      <caption>Weather in dark mode</caption>
+      <image>https://raw.githubusercontent.com/enz1m/weather/767584cd249ab5fffc8d3da4048c01da9d8445e5/docs/screenshots/window-dark.png</image>
+    </screenshot>
+    <screenshot>
+      <caption>A thunderstorm</caption>
+      <image>https://raw.githubusercontent.com/enz1m/weather/767584cd249ab5fffc8d3da4048c01da9d8445e5/docs/screenshots/storm.png</image>
+    </screenshot>
   </screenshots>
   <content_rating type="oars-1.1"/>
   <releases>
