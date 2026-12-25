@@ -69,6 +69,9 @@
   </screenshots>
   <content_rating type="oars-1.1"/>
   <releases>
+    <release version="0.5.14" date="2026-12-26">
+      <description><p>Text fields have an edit menu, and text and glass are drawn more cleanly.</p></description>
+    </release>
     <release version="0.5.13" date="2026-12-23">
       <description><p>Weather values, the wind direction and the day column stay whole at larger text sizes. The city search field shows that it opens a list. Everything in the app grows with the text size you choose in Settings. Menus are calmer and wide enough for their text, and tooltips appear only where an icon needs explaining. The new texts are available in all supported languages.</p></description>
     </release>

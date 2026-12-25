@@ -1,3 +1,7 @@
+## 0.5.14 — 2026-12-26
+
+- Text fields have an edit menu, and text and glass are drawn more cleanly.
+
 ## 0.5.13 — 2026-12-23
 
 - Weather values, the wind direction and the day column stay whole at larger text sizes.

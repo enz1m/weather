@@ -935,7 +935,7 @@ dependencies = [
 
 [[package]]
 name = "enzim-weather"
-version = "0.5.13"
+version = "0.5.14"
 dependencies = [
  "async-io",
  "dirs",
