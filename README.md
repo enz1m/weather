@@ -4,7 +4,22 @@ Find a city, compare hourly conditions and see the week ahead. Save favorite cit
 
 [Weather guide](https://enzim.dev/docs/apps/weather)
 
-<img src="docs/screenshots/light.png" width="300" alt="A sunny afternoon in Sydney"> <img src="docs/screenshots/dark.png" width="300" alt="Snow in Oslo in dark mode">
+<table>
+  <tr>
+    <td align="center"><a href="docs/screenshots/window-light.png"><img src="docs/screenshots/window-light.png" width="260" alt="Weather showing a sunny day, light"></a><br><sub>Light</sub></td>
+    <td align="center"><a href="docs/screenshots/window-dark.png"><img src="docs/screenshots/window-dark.png" width="260" alt="Weather showing a sunny day, dark"></a><br><sub>Dark</sub></td>
+    <td align="center"><a href="docs/screenshots/storm.png"><img src="docs/screenshots/storm.png" width="260" alt="Weather: a thunderstorm"></a><br><sub>A thunderstorm</sub></td>
+  </tr>
+</table>
+
+<table>
+  <tr>
+    <td align="center"><a href="docs/screenshots/desktop-folds.webp"><img src="docs/screenshots/desktop-folds.webp" width="390" alt="Weather and Clock"></a><br><sub>Weather and Clock</sub></td>
+    <td align="center"><a href="docs/screenshots/desktop-terracotta.webp"><img src="docs/screenshots/desktop-terracotta.webp" width="390" alt="Weather and Clock, terracotta colours"></a><br><sub>Weather and Clock, terracotta colours</sub></td>
+  </tr>
+</table>
+
+Click a screenshot to enlarge. The screenshots show example data. Forecasts from Open-Meteo.
 
 ## Install
 
