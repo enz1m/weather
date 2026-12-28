@@ -1,3 +1,7 @@
+## 0.5.16 — 2026-12-28
+
+- Forecast updates show the local time.
+
 ## 0.5.15 — 2026-12-26
 
 - In full screen, the app reaches every edge of the screen.
