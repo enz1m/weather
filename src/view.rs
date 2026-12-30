@@ -966,7 +966,7 @@ fn week<'a>(a: &Weather, f: &Forecast, layout: ForecastLayout) -> El<'a> {
                     temp(d.temperature_2m_max[i], a.saved.us),
                     text_size + 1.,
                 ))
-                .align_right(px(39.)),
+                .align_right(px(((text_size + 1.) * 3.4).ceil().max(39.))),
             );
         if i > 0 {
             c = c.push(rule::horizontal(1))
