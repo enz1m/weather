@@ -69,6 +69,9 @@
   </screenshots>
   <content_rating type="oars-1.1"/>
   <releases>
+    <release version="0.5.17" date="2026-12-30">
+      <description><p>The first window uses your chosen light or dark colors immediately. The app also redraws more reliably with software rendering.</p></description>
+    </release>
     <release version="0.5.16" date="2026-12-28">
       <description><p>Forecast updates show the local time.</p></description>
     </release>

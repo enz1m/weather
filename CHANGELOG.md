@@ -1,3 +1,7 @@
+## 0.5.17 — 2026-12-30
+
+- The first window uses your chosen light or dark colors immediately. The app also redraws more reliably with software rendering.
+
 ## 0.5.16 — 2026-12-28
 
 - Forecast updates show the local time.
