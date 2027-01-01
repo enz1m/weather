@@ -1,3 +1,7 @@
+## 0.5.19 — 2027-01-01
+
+- Menus and controls follow your desktop appearance more closely.
+
 ## 0.5.18 — 2026-12-30
 
 - The daily forecast leaves room for negative temperatures.
